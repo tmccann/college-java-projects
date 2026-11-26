@@ -52,6 +52,7 @@ public class Controller {
 
 	// menu
 	public void menu() {
+		//use while loop so menu persists when logged in
 		while (login) {
 			currentChoice = userIO.showMenu();
 
@@ -68,7 +69,7 @@ public class Controller {
 			case "3":
 				logout();
 				break;
-			//default anything else
+			//defualt anything else
 			default:
 				System.out.println("Invalid Choice");
 
