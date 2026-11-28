@@ -6,8 +6,8 @@ import java.util.Set;
 
 public class UserIO {
 
-	Scanner userInput;
-	LinkedHashMap<String, String> options;
+	private Scanner userInput;
+	private LinkedHashMap<String, String> options;
 
 	public UserIO() {
 

@@ -2,10 +2,10 @@ package glencaldyPackage;
 
 abstract class User {
 	//fields
-	String userID;
-	String firstName;
-	String surname;
-	String password;
+	private String userID;
+	private String firstName;
+	private String surname;
+	private String password;
 	
 	public User(String userID, String name,String surname, String password) {
 		this.userID = userID;
@@ -14,13 +14,17 @@ abstract class User {
 		this.password = password;
 	}
 	
+	
+	public String getUserID() {
+		return userID;
+	}
 	public String getFirstName() {
 		return firstName;
 	}
 	
 	
 	public String getsurname() {
-		return password;
+		return surname;
 	}
 	
 	
