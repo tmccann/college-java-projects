@@ -12,20 +12,29 @@ public class Controller {
 	private User currentUser;
 	private String currentChoice;
 	private boolean login;
+	private boolean running;
 
 	public Controller() {
 		register = new UserRegister();
 		userIO = new UserIO();
 		login = false;
-
+		running = true;
 	}
 
 	// start initiate code
 	public void start() {
-		register.addUser("T001", "tommy", "test123");
-		while (!login) {
-			login();
+		register.addMember("tommy", "mccann","test123");
+		register.addStaff("john","doe", "test234");
+		
+		
+		while(running) {
+			while (!login && running) {
+				login();
+			}
+			menu();
 		}
+		System.out.println("Goodbye");
+	
 	}
 
 	// Method to log in
@@ -42,7 +51,7 @@ public class Controller {
 		// if userId or password do not match stored display invalid message
 		if (login) {
 			System.out.println("welcome " + currentUser.getFirstName());
-			menu();
+			System.out.println(currentUser.getUserType());
 			// else if they match
 		} else {
 			System.out.println("invalid details");
@@ -68,6 +77,10 @@ public class Controller {
 			//3 log out
 			case "3":
 				logout();
+				break;
+			case "4":
+				logout();
+				running = false;
 				break;
 			//defualt anything else
 			default:

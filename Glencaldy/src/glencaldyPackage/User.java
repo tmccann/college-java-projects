@@ -1,14 +1,16 @@
 package glencaldyPackage;
 
-import java.io.Serializable;
-
-public class User implements Serializable{
+abstract class User {
 	//fields
+	String userID;
 	String firstName;
+	String surname;
 	String password;
 	
-	public User(String name,String password) {
+	public User(String userID, String name,String surname, String password) {
+		this.userID = userID;
 		this.firstName = name;
+		this.surname = surname;
 		this.password = password;
 	}
 	
@@ -26,6 +28,8 @@ public class User implements Serializable{
 		
 		return typedPassword.equals(password);
 	}
+	
+	 public abstract String getUserType();
 		
 
 

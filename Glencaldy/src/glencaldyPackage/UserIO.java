@@ -24,6 +24,7 @@ public class UserIO {
 		System.out.println("1. Search Catalogue");
 		System.out.println("2. Reserve Item");
 		System.out.println("3. Log Out");
+		System.out.println("4. Exit");
 
 		String choice = userInput.nextLine();
 		return choice;
