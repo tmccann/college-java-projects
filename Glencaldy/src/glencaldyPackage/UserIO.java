@@ -1,15 +1,18 @@
 package glencaldyPackage;
 
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Scanner;
+import java.util.Set;
 
 public class UserIO {
 
 	Scanner userInput;
+	LinkedHashMap<String, String> options;
 
 	public UserIO() {
 
 		userInput = new Scanner(System.in);
+		options = new LinkedHashMap<String, String>();
 	}
 
 	public String getLoginInput(String type) {
@@ -20,14 +23,37 @@ public class UserIO {
 
 	public String showMenu() {
 
-		System.out.println("Please select an option");
-		System.out.println("1. Search Catalogue");
-		System.out.println("2. Reserve Item");
-		System.out.println("3. Log Out");
-		System.out.println("4. Exit");
+		Set<String> keys = options.keySet();
+		for (String key : keys) {
+			System.out.println(key + ": " + options.get(key));
 
+		}
+		System.out.println("");
+		System.out.println("");
+		System.out.println("Please enter you choice:");
 		String choice = userInput.nextLine();
-		return choice;
+		if (options.containsKey(choice)) {
+			return choice;
+		} else
+			return "";
+
+	}
+
+	public void createMenu(User currentUser) {
+		//create new menu when user changes
+		options.clear();
+		options.put("1", "Search Catalogue");
+		if (currentUser.canReserve()) {
+			options.put("2", "Reserve Item");
+		}
+		options.put("3", "Change Password");
+		if (currentUser.isAdmin()) {
+			options.put("8", "Admin Menu");
+
+		}
+		options.put("9", "logout");
+		options.put("x", "Exit");
+
 	}
 
 }

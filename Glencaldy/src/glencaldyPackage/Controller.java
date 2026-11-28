@@ -51,7 +51,7 @@ public class Controller {
 		// if userId or password do not match stored display invalid message
 		if (login) {
 			System.out.println("welcome " + currentUser.getFirstName());
-			System.out.println(currentUser.getUserType());
+			userIO.createMenu(currentUser);
 			// else if they match
 		} else {
 			System.out.println("invalid details");
@@ -68,21 +68,29 @@ public class Controller {
 			switch (currentChoice) {
 			//1 search catalogue
 			case "1":
-				System.out.println("Search catalogue");
+				System.out.println("Search Catalogue");
 				break;
-			//2 reserve item
 			case "2":
 				System.out.println("Reserve Item");
 				break;
-			//3 log out
+			
 			case "3":
+				System.out.println("Change Password");
+				break;
+			//2 reserve item
+		
+			case "8":
+				System.out.println("Admin Menu");
+				break;
+			//3 log out
+			case "9":
 				logout();
 				break;
-			case "4":
+			case "x":
 				logout();
 				running = false;
 				break;
-			//defualt anything else
+			//default anything else
 			default:
 				System.out.println("Invalid Choice");
 

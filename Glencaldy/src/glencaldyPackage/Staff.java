@@ -11,5 +11,15 @@ public class Staff extends User {
 		
 		return "staff";
 	}
+	
+	@Override
+	public boolean canReserve() {
+		return true;
+	}
+	
+	@Override
+	public boolean isAdmin() {
+		return true;
+	}
 
 }

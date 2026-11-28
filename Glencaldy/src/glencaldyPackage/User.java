@@ -31,7 +31,9 @@ abstract class User {
 	
 	 public abstract String getUserType();
 		
-
+	 public abstract boolean canReserve();
+	 
+	 public abstract boolean isAdmin();
 
 	
 }

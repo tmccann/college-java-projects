@@ -11,5 +11,15 @@ public class Member extends User {
 		
 		return "member";
 	}
+	
+	@Override
+	public boolean canReserve() {
+		return false;
+	}
+	
+	@Override
+	public boolean isAdmin() {
+		return false;
+	}
 
 }
