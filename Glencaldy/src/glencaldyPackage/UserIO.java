@@ -1,5 +1,6 @@
 package glencaldyPackage;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.Scanner;
 import java.util.Set;
@@ -9,7 +10,7 @@ public class UserIO {
 
 	private Scanner userInput;
 	private LinkedHashMap<String, String> options;
-	private TreeMap<String, String> searchOptions;
+
 
 	public UserIO() {
 
@@ -17,7 +18,7 @@ public class UserIO {
 		options = new LinkedHashMap<String, String>();
 	}
 
-	public String getLoginInput(String type) {
+	public String getInput(String type) {
 		System.out.println("please input your " + type);
 		String input = userInput.nextLine();
 		return input;
@@ -42,7 +43,7 @@ public class UserIO {
 	}
 
 	public void createMenu(User currentUser) {
-		//create new menu when user changes
+		// create new menu when user changes
 		options.clear();
 		options.put("1", "Search Catalogue");
 		if (currentUser.canReserve()) {
@@ -57,16 +58,13 @@ public class UserIO {
 		options.put("x", "Exit");
 
 	}
-	
-	//search menu 
-	public void searchMenu() {
-		
+
+	// search menu
+	public void displayResult(ArrayList<Media> searchResult) {
+		for (Media item : searchResult) {
+			System.out.printf("%-10sT001 %-40s %s%n", item.getStockID(), item.getTitle(), item.getPublisher());
+
+		}
 	}
-	
-	
-	
-	
-	
-	
 
 }

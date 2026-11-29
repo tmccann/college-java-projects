@@ -1,5 +1,7 @@
 package glencaldyPackage;
 
+import java.util.ArrayList;
+
 //controls the flow of the application.
 //The conductor of operations within the application. coordinates everything but doesn't do the work
 public class Controller {
@@ -7,6 +9,7 @@ public class Controller {
 	// Objects the controller uses
 	private UserRegister register;
 	private UserIO userIO;
+	private Catalogue catalogue;
 
 	// current state of session
 	private User currentUser;
@@ -17,14 +20,24 @@ public class Controller {
 	public Controller() {
 		register = new UserRegister();
 		userIO = new UserIO();
+		catalogue = new Catalogue();
 		login = false;
 		running = true;
 	}
 
 	// start initiate code
 	public void start() {
+		//test users hard coded 
 		register.addMember("tommy", "mccann","test123");
 		register.addStaff("john","doe", "test234");
+		//test books hard coded
+		catalogue.addBook("Learning Java", "Pearson", 2500);
+		catalogue.addBook("Java for Beginners", "O'Reilly", 1999);
+		catalogue.addBook("Gardening Basics", "Collins", 1200);
+		//test videos hard coded 
+		catalogue.addVideo("Basic Electronics", "BBC", 899);
+	    catalogue.addVideo("The Java Story", "Warner", 1050);
+	    catalogue.addVideo("Space Explorers", "Universal", 1500);
 		
 		
 		while(running) {
@@ -81,8 +94,8 @@ public class Controller {
 	// Method to log in
 	private void login() {
 		// ask user to input id and password
-		String userID = userIO.getLoginInput("userID");
-		String password = userIO.getLoginInput("password");
+		String userID = userIO.getInput("userID");
+		String password = userIO.getInput("password");
 		// ask register to find user
 		currentUser = register.findUser(userID);
 		// if passwords matches users stored details
@@ -108,9 +121,11 @@ public class Controller {
 	
 	//search catalogue
 	private void searchCatalogue() {
-		System.out.println("search catalogue method");
+		String searchTerm = userIO.getInput("serach term");
+		ArrayList<Media> result = catalogue.searchMedia(searchTerm);
+		userIO.displayResult(result);
 	}
 	
-
+	
 
 }

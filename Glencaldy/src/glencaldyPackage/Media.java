@@ -15,4 +15,21 @@ public class Media {
 		this.costPrice = costPrice;
 
 	}
+	
+	public String getStockID() {
+		return stockID;
+	}
+	public String getTitle() {
+		return title;
+	}
+	
+	
+	public String getPublisher() {
+		return publisher;
+	}
+	
+	public int getCostPrice() {
+		return costPrice;
+	}
+	
 }

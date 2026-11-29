@@ -1,5 +1,6 @@
 package glencaldyPackage;
 
+import java.util.ArrayList;
 import java.util.TreeMap;
 
 public class Catalogue {
@@ -20,7 +21,7 @@ public class Catalogue {
 
 	public void addVideo(String title, String publisher, int costPrice) {
 		String stockID = generateID();
-		Media newMedia = new Book(stockID, title, publisher, costPrice);
+		Media newMedia = new Video(stockID, title, publisher, costPrice);
 		media.put(stockID, newMedia);
 	}
 	
@@ -37,5 +38,23 @@ public class Catalogue {
 		return stockID;
 
 	}
+	
+	public ArrayList<Media> searchMedia(String searchTerm) {
+		
+		ArrayList<Media> searchResult = new ArrayList<Media>();
+		for(Media item : media.values()) {
+			
+			String currentItem = item.getTitle();
+			if(currentItem.contains(searchTerm)) {
+				
+				searchResult.add(item);
+				System.out.println("does contain");
+			}	
+			
+		}
+		return searchResult;
+	}
+
+
 
 }
