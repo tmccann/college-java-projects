@@ -3,11 +3,13 @@ package glencaldyPackage;
 import java.util.LinkedHashMap;
 import java.util.Scanner;
 import java.util.Set;
+import java.util.TreeMap;
 
 public class UserIO {
 
 	private Scanner userInput;
 	private LinkedHashMap<String, String> options;
+	private TreeMap<String, String> searchOptions;
 
 	public UserIO() {
 
@@ -55,5 +57,16 @@ public class UserIO {
 		options.put("x", "Exit");
 
 	}
+	
+	//search menu 
+	public void searchMenu() {
+		
+	}
+	
+	
+	
+	
+	
+	
 
 }

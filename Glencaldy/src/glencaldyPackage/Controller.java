@@ -37,30 +37,8 @@ public class Controller {
 	
 	}
 
-	// Method to log in
-	public void login() {
-		// ask user to input id and password
-		String userID = userIO.getLoginInput("userID");
-		String password = userIO.getLoginInput("password");
-		// ask register to find user
-		currentUser = register.findUser(userID);
-		// if passwords matches users stored details
-		if (currentUser != null) {
-			login = currentUser.validatePassword(password);
-		}
-		// if userId or password do not match stored display invalid message
-		if (login) {
-			System.out.println("welcome " + currentUser.getFirstName());
-			userIO.createMenu(currentUser);
-			// else if they match
-		} else {
-			System.out.println("invalid details");
-		}
-
-	}
-
 	// menu
-	public void menu() {
+	private void menu() {
 		//use while loop so menu persists when logged in
 		while (login) {
 			currentChoice = userIO.showMenu();
@@ -68,7 +46,7 @@ public class Controller {
 			switch (currentChoice) {
 			//1 search catalogue
 			case "1":
-				System.out.println("Search Catalogue");
+				searchCatalogue();
 				break;
 			case "2":
 				System.out.println("Reserve Item");
@@ -96,12 +74,43 @@ public class Controller {
 
 			}
 		}
+		
+		
+	}
+	
+	// Method to log in
+	private void login() {
+		// ask user to input id and password
+		String userID = userIO.getLoginInput("userID");
+		String password = userIO.getLoginInput("password");
+		// ask register to find user
+		currentUser = register.findUser(userID);
+		// if passwords matches users stored details
+		if (currentUser != null) {
+			login = currentUser.validatePassword(password);
+		}
+		// if userId or password do not match stored display invalid message
+		if (login) {
+			System.out.println("welcome " + currentUser.getFirstName());
+			userIO.createMenu(currentUser);
+			// else if they match
+		} else {
+			System.out.println("invalid details");
+		}
+
 	}
 
 	// logout
-	public void logout() {
+	private void logout() {
 		currentUser = null;
 		login = false;
 	}
+	
+	//search catalogue
+	private void searchCatalogue() {
+		System.out.println("search catalogue method");
+	}
+	
+
 
 }

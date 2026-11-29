@@ -6,7 +6,7 @@ public class UserRegister {
 
 	// TreeMap used over has as it keeps the list order in tack
 	private TreeMap<String, User> users;
-	private String userID;
+
 
 	public UserRegister() {
 
@@ -22,7 +22,7 @@ public class UserRegister {
 	}
 	
 	public void addStaff(String firstName, String surname, String password) {
-		userID = generateID();
+		String userID = generateID();
 		// generate a unique ID for a new user
 		User newUser = new Staff(userID, firstName, surname, password);
 		users.put(userID, newUser);
@@ -43,10 +43,7 @@ public class UserRegister {
 
 	}
 	
-	public String getUserID() {
-		
-		return userID;
-	}
+	
 
 	
 
