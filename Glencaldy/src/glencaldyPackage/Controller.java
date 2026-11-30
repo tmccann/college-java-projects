@@ -27,53 +27,52 @@ public class Controller {
 
 	// start initiate code
 	public void start() {
-		//test users hard coded 
-		register.addMember("tommy", "mccann","test123");
-		register.addStaff("john","doe", "test234");
-		//test books hard coded
+		// test users hard coded
+		register.addMember("tommy", "mccann", "test123");
+		register.addStaff("john", "doe", "test234");
+		// test books hard coded
 		catalogue.addBook("Learning Java", "Pearson", 2500);
 		catalogue.addBook("Java for Beginners", "O'Reilly", 1999);
 		catalogue.addBook("Gardening Basics", "Collins", 1200);
-		//test videos hard coded 
+		// test videos hard coded
 		catalogue.addVideo("Basic Electronics", "BBC", 899);
-	    catalogue.addVideo("The Java Story", "Warner", 1050);
-	    catalogue.addVideo("Space Explorers", "Universal", 1500);
-		
-		
-		while(running) {
+		catalogue.addVideo("The Java Story", "Warner", 1050);
+		catalogue.addVideo("Space Explorers", "Universal", 1500);
+
+		while (running) {
 			while (!login && running) {
 				login();
 			}
 			menu();
 		}
 		System.out.println("Goodbye");
-	
+
 	}
 
 	// menu
 	private void menu() {
-		//use while loop so menu persists when logged in
+		// use while loop so menu persists when logged in
 		while (login) {
 			currentChoice = userIO.showMenu();
 
 			switch (currentChoice) {
-			//1 search catalogue
+			// 1 search catalogue
 			case "1":
 				searchCatalogue();
 				break;
 			case "2":
 				System.out.println("Reserve Item");
 				break;
-			
+
 			case "3":
 				System.out.println("Change Password");
 				break;
-			//2 reserve item
-		
+			// 2 reserve item
+
 			case "8":
 				System.out.println("Admin Menu");
 				break;
-			//3 log out
+			// 3 log out
 			case "9":
 				logout();
 				break;
@@ -81,16 +80,15 @@ public class Controller {
 				logout();
 				running = false;
 				break;
-			//default anything else
+			// default anything else
 			default:
 				System.out.println("Invalid Choice");
 
 			}
 		}
-		
-		
+
 	}
-	
+
 	// Method to log in
 	private void login() {
 		// ask user to input id and password
@@ -118,14 +116,33 @@ public class Controller {
 		currentUser = null;
 		login = false;
 	}
-	
-	//search catalogue
+
+	// search catalogue
 	private void searchCatalogue() {
 		String searchTerm = userIO.getInput("serach term");
 		ArrayList<Media> result = catalogue.searchMedia(searchTerm);
-		userIO.displayResult(result);
+		if (result.size() > 0) {
+			boolean canReserve = currentUser.canReserve();
+			userIO.displayResult(canReserve, result);
+			if (canReserve) {
+				int count = 0;
+				int selectedNum = userIO.reserveMenu(count);
+				while(selectedNum > result.size() || selectedNum <= 0) {
+					count++;
+					selectedNum = userIO.reserveMenu(count);
+				}
+				ArrayList<Media> selected = new ArrayList<Media>();
+				selected.add(result.get(selectedNum - 1));
+				System.out.println(selected);
+			}
+		} else {
+			System.out.println("nothing found");
+		}
+		
 	}
 	
-	
-
+	public void Reserve() {
+		// check if book is already reserved 
+		//if it is se
+	}
 }

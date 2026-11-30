@@ -48,7 +48,6 @@ public class Catalogue {
 			if(currentItem.contains(searchTerm)) {
 				
 				searchResult.add(item);
-				System.out.println("does contain");
 			}	
 			
 		}

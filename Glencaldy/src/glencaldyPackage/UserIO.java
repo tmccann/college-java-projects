@@ -60,11 +60,29 @@ public class UserIO {
 	}
 
 	// search menu
-	public void displayResult(ArrayList<Media> searchResult) {
+	public void displayResult(boolean canReserve,ArrayList<Media> searchResult) {
+		int itemCount = 0;
 		for (Media item : searchResult) {
-			System.out.printf("%-10sT001 %-40s %s%n", item.getStockID(), item.getTitle(), item.getPublisher());
-
+			itemCount++;
+			if(canReserve) {
+				System.out.printf("%s %-10s %-40s %s%n", itemCount, item.getStockID(), item.getTitle(), item.getPublisher());
+			}else {
+				System.out.printf("%s %-10s %-40s %s%n", itemCount, item.getStockID(), item.getTitle(), item.getPublisher());
+			}
 		}
+	}
+	
+	public int reserveMenu(int count) {
+		if(count > 0) {
+			System.out.println("Invalid selection please re enter");
+		}else {
+			System.out.println("select the number of the book you like to reserve ");
+		}
+		int selected = userInput.nextInt();
+		userInput.skip("\n");	
+		
+		return selected;
+		
 	}
 
 }
