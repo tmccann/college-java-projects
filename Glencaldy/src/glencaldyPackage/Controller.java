@@ -10,6 +10,7 @@ public class Controller {
 	private UserRegister register;
 	private UserIO userIO;
 	private Catalogue catalogue;
+	private ReservationLog reservationLog;
 
 	// current state of session
 	private User currentUser;
@@ -21,6 +22,7 @@ public class Controller {
 		register = new UserRegister();
 		userIO = new UserIO();
 		catalogue = new Catalogue();
+		reservationLog = new ReservationLog();
 		login = false;
 		running = true;
 	}
@@ -38,7 +40,9 @@ public class Controller {
 		catalogue.addVideo("Basic Electronics", "BBC", 899);
 		catalogue.addVideo("The Java Story", "Warner", 1050);
 		catalogue.addVideo("Space Explorers", "Universal", 1500);
-
+		
+		//test reservation data hard coded 
+		
 		while (running) {
 			while (!login && running) {
 				login();
@@ -133,7 +137,8 @@ public class Controller {
 				}
 				ArrayList<Media> selected = new ArrayList<Media>();
 				selected.add(result.get(selectedNum - 1));
-				System.out.println(selected);
+				reserveMedia(selected);
+				
 			}
 		} else {
 			System.out.println("nothing found");
@@ -141,8 +146,17 @@ public class Controller {
 		
 	}
 	
-	public void Reserve() {
-		// check if book is already reserved 
-		//if it is se
+	public void reserveMedia(ArrayList<Media> selected) {
+		
+		Media item = selected.get(0);
+		reservationLog.addReservation(currentUser, item);
+		System.out.print("found record: ");
+		//test reserve 
+		ReservationRecord test = reservationLog.findRecord("T00000001");
+		System.out.println("record " + test.getReservationID() + " exists");
+		ReservationRecord test2 = reservationLog.findRecord("T00000002");
+		System.out.println(test2);
+
 	}
+	
 }
