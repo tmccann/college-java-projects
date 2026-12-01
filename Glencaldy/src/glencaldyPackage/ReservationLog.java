@@ -15,11 +15,12 @@ public class ReservationLog {
 	
 	}
 
-	public void addReservation(User user, Media media) {
+	public ReservationRecord addReservation(User user, Media media) {
 		String reservationID = generateID();
 		// generate a unique ID for a new user
 		ReservationRecord newReservation  = new ReservationRecord(reservationID, user, media);
 		records.put(reservationID, newReservation);
+		return newReservation;
 	}
 
 	// generate ID private method as only used by ReservationLog

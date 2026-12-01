@@ -12,6 +12,7 @@ public class Controller {
 	private UserIO userIO;
 	private Catalogue catalogue;
 	private SessionLog sessionLog;
+	private ReservationLog reservationLog;
 
 	// current state of session
 	private User currentUser;
@@ -29,6 +30,7 @@ public class Controller {
 		register = new UserRegister();
 		catalogue = new Catalogue();
 		sessionLog = new SessionLog();
+		reservationLog = new ReservationLog();
 
 		// Starting state: nobody logged in, program running
 		loggedIn = false;
@@ -190,7 +192,8 @@ public class Controller {
 
 	private void reserveItem(Media selectedMedia) {
 		
-		userIO.showMessage("you wish to rerserve: " + selectedMedia.getTitle());
+		ReservationRecord record = reservationLog.addReservation(currentUser, selectedMedia);
+		System.out.println("your reservation number is: " + record.getReservationID());
 	}
 
 }
