@@ -21,16 +21,17 @@ public class UserIO {
 	public String getInput(String inputMessage) {
 		System.out.println(inputMessage);
 		String input = userInput.nextLine();
+		System.out.println("");
 		return input;
 	}
 	
 	public void showMessage(String outputMessage) {
 		System.out.println(outputMessage);
+		System.out.println("");
 	}
 	
 
 	public void showMenu(LinkedHashMap<String, String> userMenu) {
-		System.out.println("menu running ");
 		Set<String> keys = userMenu.keySet();
 		for (String key : keys) {
 			System.out.println(key + ": " + userMenu.get(key));
@@ -42,7 +43,6 @@ public class UserIO {
 	}
 	
  
-
 	
 
 //	// search menu

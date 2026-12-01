@@ -46,7 +46,6 @@ public class Catalogue {
 			
 			String currentItem = item.getTitle();
 			if(currentItem.contains(searchTerm)) {
-				
 				searchResult.add(item);
 			}	
 			

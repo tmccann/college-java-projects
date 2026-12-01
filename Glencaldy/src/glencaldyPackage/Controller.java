@@ -1,5 +1,6 @@
 package glencaldyPackage;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 
 //controls the flow of the application.
@@ -25,6 +26,7 @@ public class Controller {
 		// create the objects controller works with
 		userIO = new UserIO();
 		register = new UserRegister();
+		catalogue = new Catalogue();
 
 		// Starting state: nobody logged in, program running
 		loggedIn = false;
@@ -35,7 +37,7 @@ public class Controller {
 
 		// TEST ONLY: remove when loading from file
 		TestData.loadUsers(register);
-
+		TestData.loadMedia(catalogue);
 	}
 
 	// Start
@@ -44,12 +46,11 @@ public class Controller {
 		while (running) {
 			while (!loggedIn && running) {
 				login();
-				
+
 			}
 			userIO.showMenu(userMenu);
 			String usersChoice = getMenuChoice();
 			handleChoice(usersChoice);
-			
 
 		}
 
@@ -68,7 +69,7 @@ public class Controller {
 		}
 		// if userId or password do not match stored display invalid message
 		if (loggedIn) {
-			currentUser=foundUser;
+			currentUser = foundUser;
 			buildUserMenu();
 			System.out.println("welcome " + currentUser.getFirstName());
 			// else if they match
@@ -81,16 +82,16 @@ public class Controller {
 	// logout
 	private void logout() {
 		currentUser = null;
-		loggedIn= false;
+		loggedIn = false;
 	}
 
 	private void buildUserMenu() {
 		// create new menu when user changes
 		userMenu.clear();
-	
+
 		if (currentUser.canReserve()) {
 			userMenu.put("1", "Search and Reserve Items");
-		}else {
+		} else {
 			userMenu.put("1", "Search Items");
 		}
 		userMenu.put("2", "Change Password");
@@ -98,49 +99,87 @@ public class Controller {
 		userMenu.put("9", "logout");
 		userMenu.put("x", "Exit"); // for testing only
 	}
-	
+
 	private String getMenuChoice() {
-		
+
 		String choice = userIO.getInput("Please select an option: ");
-		while(userMenu.containsKey(choice) == false) {
+		while (userMenu.containsKey(choice) == false) {
 			choice = userIO.getInput("Invalid choice please try again : ");
-			
+
 		}
 		return choice;
 	}
 
 	private void handleChoice(String choice) {
 		// use while loop so menu persists when logged in
-	
 
-			switch (choice) {
-			// 1 search catalogue
-			case "1":
-				System.out.println("search catalogue");
-				break;
-			case "2":
-				System.out.println("Change Password");
-				break;
-			// 2 reserve item
+		switch (choice) {
+		// 1 search catalogue
+		case "1":
+			searchCatalogue();
+			break;
+		case "2":
+			System.out.println("Change Password");
+			break;
+		// 2 reserve item
 
-			case "8":
-				System.out.println("Admin Menu");
-				break;
-			// 3 log out
-			case "9":
-				userIO.showMessage("Thank you for using Glencaldy Library");
-				logout();
-				break;
-			case "x":
-				userIO.showMessage("Thank you for using Glencaldy Library");
-				logout();
-				running = false;
-				break;
-			// default anything else
-			default:
-				System.out.println("Invalid Choice");
+		case "8":
+			System.out.println("Admin Menu");
+			break;
+		// 3 log out
+		case "9":
+			userIO.showMessage("Thank you for using Glencaldy Library");
+			logout();
+			break;
+		case "x":
+			userIO.showMessage("Thank you for using Glencaldy Library");
+			logout();
+			running = false;
+			break;
+		// default anything else
+		default:
+			System.out.println("Invalid Choice");
 
 		}
+	}
+
+	// search catalogue
+	private void searchCatalogue() {
+		String searchTerm = userIO.getInput("Please insert a search term: ");
+		ArrayList<Media> result = catalogue.searchMedia(searchTerm);
+		LinkedHashMap<String, String> formattedResult = new LinkedHashMap<String, String>();
+		int count = 0;
+		boolean canReserve = currentUser.canReserve();
+		// if results has length
+		if (result.size() > 0) {
+			for (Media item : result) {
+				count++;
+				String resultString = String.format("%-10s %-40s %s", item.getStockID(), item.getTitle(),
+						item.getPublisher());
+				formattedResult.put(String.valueOf(count), resultString);
+
+			}
+			userIO.showMenu(formattedResult);
+			if (canReserve) {
+				String userSelection = userIO.getInput("Enter the item number you wich to reserve");
+
+				while (formattedResult.containsKey(userSelection) == false) {
+					userSelection = userIO.getInput("please select a valid number");
+				}
+				int userSelectInt = Integer.parseInt(userSelection) - 1;
+				Media selectedMedia = result.get(userSelectInt);
+				reserveItem(selectedMedia);
+
+			}
+		} else {
+			userIO.showMessage("No items found for " + searchTerm);
+		}
+
+	}
+
+	private void reserveItem(Media selectedMedia) {
+		
+		userIO.showMessage("you wish to rerserve: " + selectedMedia.getTitle());
 	}
 
 }
