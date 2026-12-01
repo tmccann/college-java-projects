@@ -11,15 +11,16 @@ public class Controller {
 	private UserRegister register;
 	private UserIO userIO;
 	private Catalogue catalogue;
-	private ReservationLog reservationLog;
+	private SessionLog sessionLog;
 
 	// current state of session
 	private User currentUser;
 	private boolean loggedIn;
 	private boolean running;
+	private SessionRecord currentSession;
 	// menu options
 	private LinkedHashMap<String, String> userMenu;
-
+	
 	// constructor
 	public Controller() {
 
@@ -27,6 +28,7 @@ public class Controller {
 		userIO = new UserIO();
 		register = new UserRegister();
 		catalogue = new Catalogue();
+		sessionLog = new SessionLog();
 
 		// Starting state: nobody logged in, program running
 		loggedIn = false;
@@ -63,12 +65,18 @@ public class Controller {
 		String password = userIO.getInput("please input your password");
 		// ask register to find user
 		User foundUser = register.findUser(userID);
-		// if passwords matches users stored details
+		// Always ask for the password, even if the user ID isn't found.
+		// Saying "user not found" would let someone work out which IDs exist,
+		// so both cases get the same "invalid details" message.
 		if (foundUser != null) {
 			loggedIn = foundUser.validatePassword(password);
 		}
 		// if userId or password do not match stored display invalid message
 		if (loggedIn) {
+			currentSession = sessionLog.addSession(currentUser);
+			System.out.println(currentSession.getSessionID());
+			System.out.println(currentSession.getLogInDate());
+			System.out.println(currentSession.getLogInTime());
 			currentUser = foundUser;
 			buildUserMenu();
 			System.out.println("welcome " + currentUser.getFirstName());
@@ -114,7 +122,7 @@ public class Controller {
 		// use while loop so menu persists when logged in
 
 		switch (choice) {
-		// 1 search catalogue
+		// 1 search catalog
 		case "1":
 			searchCatalogue();
 			break;
@@ -130,10 +138,13 @@ public class Controller {
 		case "9":
 			userIO.showMessage("Thank you for using Glencaldy Library");
 			logout();
+			currentSession.setLogOutTime();
+			System.out.println(currentSession.getLogOutTime());
 			break;
 		case "x":
 			userIO.showMessage("Thank you for using Glencaldy Library");
 			logout();
+			currentSession.setLogOutTime();
 			running = false;
 			break;
 		// default anything else

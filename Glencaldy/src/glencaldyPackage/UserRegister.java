@@ -4,7 +4,8 @@ import java.util.TreeMap;
 
 public class UserRegister {
 
-	// TreeMap used over has as it keeps the list order in tack
+	// TreeMap used over HashMap as it returns entries in sorted key order,
+	// so users are listed in ID order
 	private TreeMap<String, User> users;
 
 

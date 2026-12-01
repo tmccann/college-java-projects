@@ -1,9 +1,41 @@
 package glencaldyPackage;
-//creates and stores sessionRecord generating a unique ID for each
+
+import java.util.TreeMap;
+
 public class SessionLog {
 	
+	//session reccords
+	private TreeMap<String, SessionRecord> sessionRecords;
+	
 	public SessionLog() {
-		// TODO Auto-generated constructor stub
+		
+		sessionRecords = new TreeMap<String, SessionRecord>();
+		
 	}
+	
+	public SessionRecord addSession(User user) {
+		String sessionID = generateID();
+		// generate a unique ID for a new user
+		SessionRecord newSession  = new SessionRecord(sessionID, user);
+		sessionRecords.put(sessionID, newSession);
+		return newSession;
+		
+	}
+	
+	// generate ID private method as only used by ReservationLog
+	private String generateID() {
+
+		String sessionID = "T" + String.format("%08d", sessionRecords.size() + 1);
+
+		return sessionID;
+
+	}
+	
+	public SessionRecord findSession(String sessionID) {
+		SessionRecord sessionRecord = sessionRecords.get(sessionID);
+		return sessionRecord;
+	}
+	
+	
 
 }
