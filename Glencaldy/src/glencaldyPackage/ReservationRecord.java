@@ -8,7 +8,7 @@ public class ReservationRecord {
 	private User user;
 	private Media media;
 	private LocalDate reservationDate;
-	private LocalDate fufilledDate;
+	private LocalDate fulfilledDate;
 	
 	public ReservationRecord(String reservationID, User user, Media media) {
 		this.reservationID = reservationID;
@@ -18,7 +18,18 @@ public class ReservationRecord {
 
 	}
 	
-	public String  getReservationID() {
+	public String getReservationID() {
 		return reservationID;
 	}
+	
+	public Media getMedia() {
+		return media;
+	}
+	
+	public boolean isOpen() {
+		return fulfilledDate == null;
+	}
+
+	
+	
 }

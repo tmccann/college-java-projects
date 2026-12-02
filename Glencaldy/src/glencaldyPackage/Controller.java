@@ -21,10 +21,9 @@ public class Controller {
 	private SessionRecord currentSession;
 	// menu options
 	private LinkedHashMap<String, String> userMenu;
-	
+
 	// constructor
 	public Controller() {
-
 		// create the objects controller works with
 		userIO = new UserIO();
 		register = new UserRegister();
@@ -52,6 +51,7 @@ public class Controller {
 				login();
 
 			}
+
 			userIO.showMenu(userMenu);
 			String usersChoice = getMenuChoice();
 			handleChoice(usersChoice);
@@ -76,15 +76,12 @@ public class Controller {
 		// if userId or password do not match stored display invalid message
 		if (loggedIn) {
 			currentSession = sessionLog.addSession(currentUser);
-			System.out.println(currentSession.getSessionID());
-			System.out.println(currentSession.getLogInDate());
-			System.out.println(currentSession.getLogInTime());
 			currentUser = foundUser;
 			buildUserMenu();
-			System.out.println("welcome " + currentUser.getFirstName());
+			userIO.showMessage("welcome " + currentUser.getFirstName());;
 			// else if they match
 		} else {
-			System.out.println("invalid details");
+			userIO.showMessage("invalid details");
 		}
 
 	}
@@ -129,19 +126,18 @@ public class Controller {
 			searchCatalogue();
 			break;
 		case "2":
-			System.out.println("Change Password");
+			userIO.showMessage("Change Password");
 			break;
 		// 2 reserve item
 
 		case "8":
-			System.out.println("Admin Menu");
+			userIO.showMessage("Admin Menu");
 			break;
 		// 3 log out
 		case "9":
 			userIO.showMessage("Thank you for using Glencaldy Library");
 			logout();
 			currentSession.setLogOutTime();
-			System.out.println(currentSession.getLogOutTime());
 			break;
 		case "x":
 			userIO.showMessage("Thank you for using Glencaldy Library");
@@ -151,7 +147,7 @@ public class Controller {
 			break;
 		// default anything else
 		default:
-			System.out.println("Invalid Choice");
+			userIO.showMessage("Invalid Choice");
 
 		}
 	}
@@ -174,7 +170,7 @@ public class Controller {
 			}
 			userIO.showMenu(formattedResult);
 			if (canReserve) {
-				String userSelection = userIO.getInput("Enter the item number you wich to reserve");
+				String userSelection = userIO.getInput("Enter the item number you wish to reserve");
 
 				while (formattedResult.containsKey(userSelection) == false) {
 					userSelection = userIO.getInput("please select a valid number");
@@ -191,9 +187,15 @@ public class Controller {
 	}
 
 	private void reserveItem(Media selectedMedia) {
-		
-		ReservationRecord record = reservationLog.addReservation(currentUser, selectedMedia);
-		System.out.println("your reservation number is: " + record.getReservationID());
+
+		if (reservationLog.isReserved(selectedMedia) == false) {
+			ReservationRecord record = reservationLog.addReservation(currentUser, selectedMedia);
+			userIO.showMessage(selectedMedia.getTitle() + " has been reserved.");
+			userIO.showMessage("Your reservation number is: " + record.getReservationID());
+		}else {
+			userIO.showMessage("sorry " + selectedMedia.getTitle() + " is already rseserved");
+		}
+
 	}
 
 }
