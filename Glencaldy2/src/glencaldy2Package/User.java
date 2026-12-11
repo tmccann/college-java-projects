@@ -1,0 +1,65 @@
+package glencaldy2Package;
+
+import java.io.Serializable;
+
+public abstract class User implements Serializable  {
+	
+	private static final long serialVersionUID = 1L;
+	
+	//fields
+	private String userID;
+	private String firstName;
+	private String surname;
+	private String password;
+	private int maxBorrow;
+	
+	
+	protected User(String userID, String firstName,String surname, String password, int maxBorrow) {
+		this.userID = userID;
+		this.firstName = firstName;
+		this.surname = surname;
+		this.password = password;
+		this.maxBorrow = maxBorrow;
+	
+	}
+
+	
+	public String getUserID() {
+		return userID;
+	}
+	public String getFirstName() {
+		return firstName;
+	}
+	
+	
+	public String getsurname() {
+		return surname;
+	}
+	
+	public int getMaxBorrow() {
+		return maxBorrow;
+	}
+	
+	
+	public boolean validatePassword(String typedPassword) {
+		
+		return typedPassword.equals(password);
+	}
+	
+	public String getDetails() {
+		 
+		return userID + " | "  + firstName + " | " + surname + " | " + maxBorrow + " | " ;
+		
+
+	}
+	
+	 public abstract String getUserType();
+		
+	 public abstract boolean canReserve();
+	 
+	 public abstract boolean isAdmin();
+	 
+
+
+
+}
