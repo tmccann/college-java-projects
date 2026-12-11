@@ -1,14 +1,16 @@
 package glencaldyPackage;
 
-import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.LinkedHashMap;
 import java.util.TreeMap;
 
-//controls the flow of the application.
-//The conductor of operations within the application. coordinates everything but doesn't do the work
+//controls the flow of the application
+//decides what happens next depending on user input and information received
 
+
+
+// ===== fields and constructors =====
 public class Controller {
 
 	// Objects the controller uses
@@ -19,6 +21,7 @@ public class Controller {
 	private Form form;
 	private DataStore dataStore;
 	private SessionLog sessionLog;
+	private Catalogue catalogue;
 	
 	// current state of session
 	private boolean loggedIn;
@@ -27,12 +30,15 @@ public class Controller {
 	
 	public Controller() {
 		
+		
+		//create objects the controller works with
 		register = new UserRegister();
 		menu = new Menu();
 		userIO = new UserIO();
 		form = new Form(userIO);
 		dataStore = new DataStore();
 		sessionLog = new SessionLog();
+		catalogue = new Catalogue();	
 		
 		// initial values
 		running = true;
@@ -52,13 +58,9 @@ public class Controller {
 
 	}
 
-	// loadUser from file
-	private void saveUsers() {
-		dataStore.saveUsers(register.getUsers());
-		
-	}
 
-	// Start the main loop that keeps program running
+//===== Main loop =====
+	//The main loop that keeps program running 
 	public void start() {
 		while (running) {
 			// returns the program to login screen when user logs out
@@ -67,12 +69,71 @@ public class Controller {
 				login();
 
 			}
-			//show menu header
 			
-			menuInteraction();
+			
+			handleCurrentMenu();
 		}
 	}
+	
+	private void handleCurrentMenu() {
+		//get menu type 
+		String currentMenu = menu.getCurrentMenuType();
+		//get menu title 
+		//System.out.println(currentMenu);
+		String title = menu.getMenuTitle(currentMenu);
+		//show menu header 
+		userIO.showMessage("*********" + title + "*********" );
+		
+		// display menu
+		userIO.showMenu(menu.getOptions());
+		
 
+		// get valid choice from user
+		String menuChoice = getMenuChoice();
+		
+
+		switch (currentMenu) {
+
+		case "mainMenuOptions":
+			
+			
+			handleMainMenuChoice(menuChoice);
+			break;
+
+		case "manageUsers":
+			
+			handleUserManagerChoice(menuChoice);
+			break;
+
+		case "userType":
+			handleUserTypeChoice(menuChoice);
+			break;
+
+		default:
+			//fail return to main menu display message of which menu failed 
+			
+			userIO.showMessage("something went wrong when trying to reach " + currentMenu);
+			menu.returnToMainMenu();
+			break;
+			
+		}
+
+	}
+	
+	// gets user input validates and returns the value
+	private String getMenuChoice() {
+		// ask user to input there choice
+		String choice = userIO.getInput("Please select an option: ");
+		// loop persists until valid choice is made using the menu keys to validate
+		while (!menu.menuHasKey(choice)) {
+			choice = userIO.getInput("Invalid choice please try again : ");
+
+		}
+		return choice;
+	}
+	
+//===== Login  and logout =====
+	
 	/** coordinate login process including build the appropriate menu */
 
 	private void login() {
@@ -96,7 +157,19 @@ public class Controller {
 			
 		}
 	}
-
+	
+	
+	// logout user and close session
+	private void logout() {
+		// to do close Session
+		// remove user
+		currentUser = null;
+		// set loggedIN to false
+		loggedIn = false;
+		currentSession.setLogOutTime();
+	}
+	
+	
 	// get users details and validate with stored records
 	private User validateUser() {
 		// ask user to input userID and password
@@ -113,79 +186,122 @@ public class Controller {
 		return null;
 
 	}
+	
 
-	// logout user and close session
-	private void logout() {
-		// to do close Session
-		// remove user
-		currentUser = null;
-		// set loggedIN to false
-		loggedIn = false;
-		currentSession.setLogOutTime();
+
+//===== Menu handlers =====
+	
+	// runs the action for the chosen option
+	private void handleMainMenuChoice(String choice) {
+	
+		switch (choice) {
+		// 1 search catalog and reserve if the user is allowed
+		case "1":
+			System.out.println("search selected ");
+			break;
+
+		case "2":
+			changePassword();
+			break;
+			
+		case "3":
+			viewLoginHistory();
+			break;
+			
+		case "7":
+
+			menu.buildNumberedMenu("ManageUsers");
+			break;
+
+		case "8":
+			break;
+		// 9 log out
+		// TODO move into single method
+		case "9":
+			userIO.showMessage("Thank you for using Glencaldy Library");
+			logout();
+			
+			break;
+		// TODO REMOVE WHEN APPLICATION COMPLETE
+		case "x":
+			userIO.showMessage("Thank you for using Glencaldy Library");
+			logout();
+		//currentSession.setLogOutTime();
+			running = false;
+			break;
+		// default anything else
+		// ************** should never run as validation is done before value reaches
+		// switch ********************
+		// ************* safety net only********************
+		default:
+			userIO.showMessage("Invalid Choice");
+		}
 	}
+	
+	
+	// runs the action for the chosen option
+	private void handleUserManagerChoice(String choice) {
 
-	private void menuInteraction() {
-		//get menu type 
-		String currentMenu = menu.getCurrentMenuType();
-		//get menu title 
-//		System.out.println(currentMenu);
-		String title = menu.getMenuTitle(currentMenu);
-		//show menu header 
-		userIO.showMessage("*********" + title + "*********" );
-		
-		// display menu
-		userIO.showMenu(menu.getOptions());
-		
+		switch (choice) {
 
-		// get valid choice from user
-		String menuChoice = getMenuChoice();
-		
-		//display menu header 
-		// run users choice
+		case "1":
 
-		switch (currentMenu) {
-
-		case "userOptionsMenu":
+			menu.buildNumberedMenu("userType");
+			break;
 			
-			
-			handleChoice(menuChoice);
+		case "2":
+			userIO.showMessage("record loan");
+			break;
+		case "3":
+
+			userIO.showMessage("record return");
 			break;
 
-		case "manageUsers":
+		case "4":
+			userIO.showMessage(register.toString());
+
+			break;
+		// 9 log out
+		// TODO move into single method
+		case "5":
+			menu.returnToMainMenu();
+			// TODO will return to main menu
+
+		default:
+			userIO.showMessage("Invalid Choice");
+		}
+	}
+	
+	private void handleUserTypeChoice(String choice) {
+		
+		switch (choice) {
+		case "1":
+			addUser("member", 0);
 			
-			handleUserManagerChoice(menuChoice);
 			break;
 
-		case "userType":
-			handleUseTypeChoice(menuChoice);
+		case "2":
+			addUser("member", 4);
+			break;
+
+		case "3":
+			addUser("staff", 6);
+			break;
+
+		case "4":
+			addUser("staff", 6);
 			break;
 
 		default:
-			//fail return to main menu display message of which menu failed 
-			
-			userIO.showMessage("something went wrong when trying to reach " + currentMenu);
-			menu.returnToMainMenu();
+			// do something
 			break;
-			
 		}
+	}
 
-	}
 	
-	
-	//retrieves the correct from by type and handles all details 
-	private void addUser(String formType, int maxBorrow) {
-		// get required details from form passing in account type 
-		LinkedHashMap<String, String> answers = form.getDetails(formType);
-		// create the user passing formDetails and max borrow value 
-		User addedUser = register.createUser(answers, maxBorrow);
-		userIO.showMessage(addedUser.getFirstName() +" " + addedUser.getUserID() + " added as " + addedUser.getUserType() + " userID:" + addedUser.getUserID());
-		saveUsers();
-		menu.returnToMainMenu();
-	}
-	
-	
+//===== User functions =====
+
 	private void changePassword() {
-		
 		//ask for current password
 		String typedPassword  = userIO.getInput("Please input current password");
 		//if current password doesn't match exit 
@@ -226,64 +342,8 @@ public class Controller {
 		
 	}
 
-	// gets user input validates and returns the value
-	private String getMenuChoice() {
-		// ask user to input there choice
-		String choice = userIO.getInput("Please select an option: ");
-		// loop persists until valid choice is made using the menu keys to validate
-		while (!menu.menuHasKey(choice)) {
-			choice = userIO.getInput("Invalid choice please try again : ");
 
-		}
-		return choice;
-	}
 
-	// runs the action for the chosen option
-	private void handleChoice(String choice) {
-	
-		switch (choice) {
-		// 1 search catalog and reserve if the user is allowed
-		case "1":
-			System.out.println("search selected ");
-			break;
-
-		case "2":
-			changePassword();
-			break;
-			
-		case "3":
-			viewLoginHistory();
-			break;
-			
-		case "7":
-
-			menu.buildNumberedMenu("ManageUsers");
-			break;
-
-		case "8":
-			break;
-		// 9 log out
-		// TODO move into single method
-		case "9":
-			userIO.showMessage("Thank you for using Glencaldy Library");
-			logout();
-			
-			break;
-		// TODO REMOVE WHEN APPLICATION COMPLETE
-		case "x":
-			userIO.showMessage("Thank you for using Glencaldy Library");
-			logout();
-//			currentSession.setLogOutTime();
-			running = false;
-			break;
-		// default anything else
-		// ************** should never run as validation is done before value reaches
-		// switch ********************
-		// ************* safety net only********************
-		default:
-			userIO.showMessage("Invalid Choice");
-		}
-	}
 	
 	private void viewLoginHistory() {
 		TreeMap<String, SessionRecord> usersSession = sessionLog.getAllUserSessions(currentUser);
@@ -315,64 +375,27 @@ public class Controller {
 		}
 		userIO.showMessage(recordsString);
 	}
-	// runs the action for the chosen option
-	private void handleUserManagerChoice(String choice) {
 
-		switch (choice) {
-
-		case "1":
-
-			menu.buildNumberedMenu("userType");
-			break;
-
-		// TODO change password
-		// change password
-		case "2":
-			userIO.showMessage("record loan");
-			break;
-		case "3":
-
-			userIO.showMessage("record return");
-			break;
-
-		case "4":
-			userIO.showMessage(register.toString());
-
-			break;
-		// 9 log out
-		// TODO move into single method
-		case "5":
-			menu.returnToMainMenu();
-			// TODO will return to main menu
-
-		default:
-			userIO.showMessage("Invalid Choice");
-		}
+//===== Admin: users =====
+	//retrieves the correct from by type and handles all details 
+	private void addUser(String formType, int maxBorrow) {
+		// get required details from form passing in account type 
+		LinkedHashMap<String, String> answers = form.getDetails(formType);
+		// create the user passing formDetails and max borrow value 
+		User addedUser = register.createUser(answers, maxBorrow);
+		userIO.showMessage(addedUser.getFirstName() +" " + addedUser.getUserID() + " added as " + addedUser.getUserType() + " userID:" + addedUser.getUserID());
+		saveUsers();
+		menu.returnToMainMenu();
 	}
-
-	private void handleUseTypeChoice(String choice) {
-
-		switch (choice) {
-		case "1":
-			addUser("member", 0);
-			break;
-
-		case "2":
-			addUser("member", 4);
-			break;
-
-		case "3":
-			addUser("steff", 6);
-			break;
-
-		case "4":
-			addUser("staff", 6);
-			break;
-
-		default:
-			// do something
-			break;
-		}
+	
+	
+//===== Admin: stock =====
+	
+//===== Helpers =====
+	// loadUser from file
+	private void saveUsers() {
+		dataStore.saveUsers(register.getUsers());
+		
 	}
 
 }

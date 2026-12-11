@@ -6,7 +6,7 @@ import java.util.LinkedHashMap;
 public class Menu {
 
 	// added
-	private LinkedHashMap<String, String> userOptionsMenu;
+	private LinkedHashMap<String, String> mianMenuOptions;
 	private LinkedHashMap<String, String> currentMenu;
 	private LinkedHashMap<String, String> menuTitle;
 	private String[] manageUserOptions = { "Add new user", "Record loan", "Record return", "List all users", "back" };
@@ -15,12 +15,12 @@ public class Menu {
 	private String currentMenuType;
 
 	public Menu() {
-		userOptionsMenu = new LinkedHashMap<String, String>();
+		mianMenuOptions = new LinkedHashMap<String, String>();
 		
 		//build hashMap to hold menu titles 
 		menuTitle = new LinkedHashMap<String, String>();
 		
-		menuTitle.put("userOptionsMenu", "Main menu");
+		menuTitle.put("mainMenuOptions", "Main menu");
 		menuTitle.put("manageUsers", "User Management");
 		menuTitle.put("userType", "User Type");
 		
@@ -29,33 +29,33 @@ public class Menu {
 
 	public void buildOptionsMenu(boolean canReserve, boolean isAdmin, String userType) {
 		// create new menu when user changes
-		userOptionsMenu.clear();
+		mianMenuOptions.clear();
 		
 		// if the user can reserve have reserve in the menu
 
 		if (canReserve) {
-			userOptionsMenu.put("1", "Search and Reserve Items");
+			mianMenuOptions.put("1", "Search and Reserve Items");
 		} else {
-			userOptionsMenu.put("1", "Search Items");
+			mianMenuOptions.put("1", "Search Items");
 		}
 
-		userOptionsMenu.put("2", "Change Password");
+		mianMenuOptions.put("2", "Change Password");
 		
-		userOptionsMenu.put("3", "View Login History");
+		mianMenuOptions.put("3", "View Login History");
 
 		// if the user is admin have manage stock and manage user the menu
 		if (isAdmin) {
-			userOptionsMenu.put("7", "Manage Users");
-			userOptionsMenu.put("8", "Manage Stock"); // for testing only
+			mianMenuOptions.put("7", "Manage Users");
+			mianMenuOptions.put("8", "Manage Stock"); // for testing only
 		}
-		userOptionsMenu.put("9", "logout");
+		mianMenuOptions.put("9", "logout");
 		if(userType.equals("admin") || userType.equals("staff") ) {
-		userOptionsMenu.put("x", "Exit"); // for testing only
+		mianMenuOptions.put("x", "Exit"); // for testing only
 		}
 		// currentMenu set to userMenu so get options is reusable
 		currentMenu = new LinkedHashMap<String, String>();
-		currentMenu = userOptionsMenu;
-		currentMenuType = "userOptionsMenu";
+		currentMenu = mianMenuOptions;
+		currentMenuType = "mainMenuOptions";
 	}
 
 	public LinkedHashMap<String, String> getOptions() {
@@ -127,8 +127,8 @@ public class Menu {
 			
 	
 	public void returnToMainMenu() {
-		currentMenu = userOptionsMenu;
-		currentMenuType = "userOptionsMenu";
+		currentMenu = mianMenuOptions;
+		currentMenuType = "mainMenuOptions";
 	}
 	
 
