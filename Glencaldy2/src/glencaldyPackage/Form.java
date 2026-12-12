@@ -9,7 +9,7 @@ import java.util.LinkedHashMap;
 public class Form {
 
 	private LinkedHashMap<String, String> answers;
-	private String[] base = { "first name", "surname" };
+	private String[] userBase = { "first name", "surname" };
 	private String[] member = { "date of birth", "address", "town", "postcode", "telephone", "password" };
 	private String[] staff = { "staff ID", "staff Email", "internal extention","isAdmin", "password" };
 	private UserIO userIO;
@@ -21,10 +21,21 @@ public class Form {
 
 	}
 	
+	public LinkedHashMap<String, String> selectForm(String formType) {
+		System.out.println(formType);
+		if(formType.equals("member") || formType.equals("staff")) {
+			getUserDetails(formType);
+		}
+		else {
+			getStockDetails();
+		}
+		return answers;
+	}
 	
-	public LinkedHashMap<String, String> getDetails(String type) {
+	
+	public void getUserDetails(String type) {
 		answers.clear();
-		askQuestions(base);
+		askQuestions(userBase);
 		if(type.equals("member") || type.equals("casual")) {
 			
 			askQuestions(member);
@@ -32,7 +43,11 @@ public class Form {
 			askQuestions(staff);
 		}
 		
-		return answers;
+	}
+	
+	public void getStockDetails(){
+		answers.clear();
+		
 	}
 
 

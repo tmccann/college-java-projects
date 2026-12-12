@@ -10,7 +10,7 @@ public class Menu {
 	private LinkedHashMap<String, String> currentMenu;
 	private LinkedHashMap<String, String> menuTitle;
 	private String[] manageUserOptions = { "Add new user", "Record loan", "Record return", "List all users", "back" };
-	private String[] manageStockOptions = { "Add new stock itme", "Edit stock item", "List all stock", "back" };
+	private String[] manageStockOptions = { "Add new stock item", "Edit stock item", "List all stock", "back" };
 	private String[] userType = { "casual", "full", "staff", "admin" };
 	private String currentMenuType;
 

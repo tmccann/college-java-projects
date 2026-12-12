@@ -44,7 +44,6 @@ public class Controller {
 		running = true;
 		loggedIn = false;
 		register.setUsers(dataStore.loadUsers());
-		String noUsers = register.getAllUsersDetails();
 		if(register.getUsers().size() == 0) {
 			userIO.showMessage("No user records found, loading default users");
 			TestData.loadUsers(register);
@@ -108,13 +107,15 @@ public class Controller {
 		case "userType":
 			handleUserTypeChoice(menuChoice);
 			break;
-
+			
+		case "manageStock":
+			handleStockManagerChoice(menuChoice);
+			break;
 		default:
 			//fail return to main menu display message of which menu failed 
 			
 			userIO.showMessage("something went wrong when trying to reach " + currentMenu);
 			menu.returnToMainMenu();
-			break;
 			
 		}
 
@@ -279,7 +280,8 @@ public class Controller {
 
 		case "1":
 			//TODO add new Stock
-			System.out.println("add new stock");
+			System.out.println(choice);
+			addStock();
 			break;
 			//TODO edit stock item
 		case "2":
@@ -319,7 +321,6 @@ public class Controller {
 
 		default:
 			// do something
-			break;
 		}
 	}
 
@@ -414,7 +415,7 @@ public class Controller {
 	//retrieves the correct from by type and handles all details 
 	private void addUser(String formType, int maxBorrow) {
 		// get required details from form passing in account type 
-		LinkedHashMap<String, String> answers = form.getDetails(formType);
+		LinkedHashMap<String, String> answers = form.selectForm(formType);
 		// create the user passing formDetails and max borrow value 
 		User addedUser = register.createUser(answers, maxBorrow);
 		userIO.showMessage(addedUser.getFirstName() +" " + addedUser.getUserID() + " added as " + addedUser.getUserType() + " userID:" + addedUser.getUserID());
@@ -424,6 +425,14 @@ public class Controller {
 	
 	
 //===== Admin: stock =====
+	
+	private void addStock() {
+		System.out.println("add stock selected");
+		//select media type 
+		//get details 
+		//pass details
+		menu.returnToMainMenu();
+	}
 	
 //===== Helpers =====
 	// loadUser from file
