@@ -11,7 +11,12 @@ public class Form {
 	private LinkedHashMap<String, String> answers;
 	private String[] userBase = { "first name", "surname" };
 	private String[] member = { "date of birth", "address", "town", "postcode", "telephone", "password" };
-	private String[] staff = { "staff ID", "staff Email", "internal extention","isAdmin", "password" };
+	private String[] staff = { "staff ID", "staff Email", "internal extention", "isAdmin", "password" };
+	private String[] stockBase = { "title", "publisher", "cost Price" };
+	private String[] book = { "isbn", "author", "subject area", "number of pages" };
+	private String[] journal = { "issn", "issue number", "date of issue", "subject area", "number of pages" };
+	private String[] video = { "running time", "video format", "genre", "storage case type" };
+	private String[] compactDisc = { "running time", "cd type", "number of tracks", "artist", "storage case type" };
 	private UserIO userIO;
 
 	public Form(UserIO userIO) {
@@ -20,69 +25,91 @@ public class Form {
 		this.userIO = userIO;
 
 	}
-	
+
 	public LinkedHashMap<String, String> selectForm(String formType) {
 		System.out.println(formType);
-		if(formType.equals("member") || formType.equals("staff")) {
+		if (formType.equals("member") || formType.equals("staff")) {
 			getUserDetails(formType);
-		}
-		else {
-			getStockDetails();
+
+		} else {
+			getStockDetails(formType);
 		}
 		return answers;
 	}
-	
-	
-	public void getUserDetails(String type) {
+
+	public void getUserDetails(String formType) {
+		String prompt = "Enter the user's";
 		answers.clear();
-		askQuestions(userBase);
-		if(type.equals("member") || type.equals("casual")) {
-			
-			askQuestions(member);
-		}else {
-			askQuestions(staff);
+		askQuestions(userBase, prompt);
+		if (formType.equals("member") || formType.equals("casual")) {
+
+			askQuestions(member, prompt);
+		} else {
+			askQuestions(staff, prompt);
 		}
-		
+
 	}
-	
-	public void getStockDetails(){
+
+	public void getStockDetails(String formType) {
+		String prompt = "Enter the " + formType + "'s ";
 		answers.clear();
-		
+		askQuestions(stockBase, prompt);
+		switch (formType) {
+
+		case "book":
+
+			askQuestions(book, prompt);
+			break;
+
+		case "journal":
+
+			askQuestions(journal, prompt);
+			break;
+
+		case "video":
+
+			askQuestions(video, prompt);
+			break;
+		case "compactDisc":
+
+			askQuestions(compactDisc, prompt);
+			break;
+
+		}
+
 	}
 
-
-	public void askQuestions (String[] questions) {
-		String prompt = "Enter the new users ";
+	public void askQuestions(String[] questions, String prompt) {
 		String questionToKey;
 		String answer;
-		for(String question: questions) {
-			//isDmin works as a key but need clearer question
-			if(question.equals("isAdmin")) {
+		for (String question : questions) {
+			// isDmin works as a key but need clearer question
+			if (question.equals("isAdmin")) {
 				answer = userIO.getInput("Is the new user an admin? (yes/no)");
-				while(!answer.equals("yes") && !answer.equals("no") ) {
+				while (!answer.equals("yes") && !answer.equals("no")) {
 					answer = userIO.getInput("Invalid please enter yes or no");
 				}
-			}else {
-			answer = userIO.getInput(prompt + question);
+			} else {
+				answer = userIO.getInput(prompt + question);
 			}
-			while(answer.length() == 0) {
+			while (answer.length() == 0) {
 				userIO.showMessage("invalid input");
 				answer = userIO.getInput(prompt + question);
 			}
-			while(question.equals("date of birth") && !isValidDate(answer)) {
+			while (question.contains("date") && !isValidDate(answer)) {
 				userIO.showMessage("invalid input");
 				answer = userIO.getInput(prompt + question);
 			}
-			if(question.contains(" ")) {
+			if (question.contains(" ")) {
 				questionToKey = formatKey(question);
-			}else {
+			} else {
 				questionToKey = question;
 			}
-			answers.put(questionToKey,answer);
-			
+			answers.put(questionToKey, answer);
+
 		}
 	}
-	
+
 	public String formatKey(String key) {
 
 		String[] splitWords = key.split(" ");
@@ -94,15 +121,12 @@ public class Form {
 		return formatKey;
 	}
 
-	private boolean isValidDate(String dateStr) {
+	public static boolean isValidDate(String dateStr) {
 		try {
-			DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/uuuu")
-					.withResolverStyle(ResolverStyle.STRICT);
-			LocalDate.parse(dateStr, formatter);
+			LocalDate.parse(dateStr, DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT));
 			return true;
 		} catch (DateTimeParseException e) {
 			return false;
 		}
 	}
-
 }

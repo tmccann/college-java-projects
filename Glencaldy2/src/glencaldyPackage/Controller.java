@@ -78,19 +78,14 @@ public class Controller {
 		//get menu type 
 		String currentMenu = menu.getCurrentMenuType();
 		//get menu title 
-		//System.out.println(currentMenu);
 		String title = menu.getMenuTitle(currentMenu);
 		//show menu header 
 		userIO.showMessage("*********" + title + "*********" );
-		
 		// display menu
 		userIO.showMenu(menu.getOptions());
 		
-
 		// get valid choice from user
 		String menuChoice = getMenuChoice();
-		
-
 		switch (currentMenu) {
 
 		case "mainMenuOptions":
@@ -110,6 +105,10 @@ public class Controller {
 			
 		case "manageStock":
 			handleStockManagerChoice(menuChoice);
+			break;
+			
+		case "stockType":
+			handleStockTypeChoice(menuChoice);
 			break;
 		default:
 			//fail return to main menu display message of which menu failed 
@@ -280,8 +279,7 @@ public class Controller {
 
 		case "1":
 			//TODO add new Stock
-			System.out.println(choice);
-			addStock();
+			menu.buildNumberedMenu("stockType");
 			break;
 			//TODO edit stock item
 		case "2":
@@ -323,6 +321,32 @@ public class Controller {
 			// do something
 		}
 	}
+	
+private void handleStockTypeChoice(String choice) {
+		
+		switch (choice) {
+		case "1":
+			addStock("book");
+			
+			break;
+
+		case "2":
+			addStock("journal");
+			break;
+
+		case "3":
+			addStock("video");
+			break;
+
+		case "4":
+			addStock("cd");
+			break;
+
+		default:
+			// do something
+		}
+	}
+
 
 	
 //===== User functions =====
@@ -414,7 +438,7 @@ public class Controller {
 //===== Admin: users =====
 	//retrieves the correct from by type and handles all details 
 	private void addUser(String formType, int maxBorrow) {
-		// get required details from form passing in account type 
+		// get required details for form passing in form type 
 		LinkedHashMap<String, String> answers = form.selectForm(formType);
 		// create the user passing formDetails and max borrow value 
 		User addedUser = register.createUser(answers, maxBorrow);
@@ -426,12 +450,12 @@ public class Controller {
 	
 //===== Admin: stock =====
 	
-	private void addStock() {
-		System.out.println("add stock selected");
-		//select media type 
+	private void addStock(String formType) {
+		// get required details for form passing in form type 
+		LinkedHashMap<String, String> answers = form.selectForm(formType);
 		//get details 
 		//pass details
-		menu.returnToMainMenu();
+		
 	}
 	
 //===== Helpers =====

@@ -6,16 +6,17 @@ import java.util.LinkedHashMap;
 public class Menu {
 
 	// added
-	private LinkedHashMap<String, String> mianMenuOptions;
+	private LinkedHashMap<String, String> mainMenuOptions;
 	private LinkedHashMap<String, String> currentMenu;
 	private LinkedHashMap<String, String> menuTitle;
 	private String[] manageUserOptions = { "Add new user", "Record loan", "Record return", "List all users", "back" };
 	private String[] manageStockOptions = { "Add new stock item", "Edit stock item", "List all stock", "back" };
 	private String[] userType = { "casual", "full", "staff", "admin" };
+	private String[] stockType= {"book", "journal", "video", "cd"};
 	private String currentMenuType;
 
 	public Menu() {
-		mianMenuOptions = new LinkedHashMap<String, String>();
+		mainMenuOptions = new LinkedHashMap<String, String>();
 		
 		//build hashMap to hold menu titles 
 		menuTitle = new LinkedHashMap<String, String>();
@@ -24,38 +25,39 @@ public class Menu {
 		menuTitle.put("manageUsers", "User Management");
 		menuTitle.put("manageStock", "Stock Management");
 		menuTitle.put("userType", "User Type");
+		menuTitle.put("stockType", "User Type");
 		
 
 	}
 
 	public void buildOptionsMenu(boolean canReserve, boolean isAdmin, String userType) {
 		// create new menu when user changes
-		mianMenuOptions.clear();
+		mainMenuOptions.clear();
 		
 		// if the user can reserve have reserve in the menu
 
 		if (canReserve) {
-			mianMenuOptions.put("1", "Search and Reserve Items");
+			mainMenuOptions.put("1", "Search and Reserve Items");
 		} else {
-			mianMenuOptions.put("1", "Search Items");
+			mainMenuOptions.put("1", "Search Items");
 		}
 
-		mianMenuOptions.put("2", "Change Password");
+		mainMenuOptions.put("2", "Change Password");
 		
-		mianMenuOptions.put("3", "View Login History");
+		mainMenuOptions.put("3", "View Login History");
 
 		// if the user is admin have manage stock and manage user the menu
 		if (isAdmin) {
-			mianMenuOptions.put("7", "Manage Users");
-			mianMenuOptions.put("8", "Manage Stock"); // for testing only
+			mainMenuOptions.put("7", "Manage Users");
+			mainMenuOptions.put("8", "Manage Stock"); // for testing only
 		}
-		mianMenuOptions.put("9", "logout");
+		mainMenuOptions.put("9", "logout");
 		if(userType.equals("admin") || userType.equals("staff") ) {
-		mianMenuOptions.put("x", "Exit"); // for testing only
+		mainMenuOptions.put("x", "Exit"); // for testing only
 		}
 		// currentMenu set to userMenu so get options is reusable
 		currentMenu = new LinkedHashMap<String, String>();
-		currentMenu = mianMenuOptions;
+		currentMenu = mainMenuOptions;
 		currentMenuType = "mainMenuOptions";
 	}
 
@@ -86,10 +88,8 @@ public class Menu {
 
 	public void buildNumberedMenu(String type) {
 		// use type string to select desired options
-		String[] selectedOptions;
+		String[] selectedOptions = null;
 		currentMenu = new LinkedHashMap<String, String>();
-		// if type equals user
-		System.out.println(type);
 		switch (type) {
 
 		case "manageUsers":
@@ -104,6 +104,11 @@ public class Menu {
 		case "userType":
 			selectedOptions = userType;
 			currentMenuType = "userType";
+			break;
+			
+		case "stockType":
+			selectedOptions = stockType;
+			currentMenuType = "stockType";
 			break;
 
 		default:
@@ -128,7 +133,7 @@ public class Menu {
 			
 	
 	public void returnToMainMenu() {
-		currentMenu = mianMenuOptions;
+		currentMenu = mainMenuOptions;
 		currentMenuType = "mainMenuOptions";
 	}
 	
