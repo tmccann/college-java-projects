@@ -22,6 +22,7 @@ public class Menu {
 		
 		menuTitle.put("mainMenuOptions", "Main menu");
 		menuTitle.put("manageUsers", "User Management");
+		menuTitle.put("manageStock", "Stock Management");
 		menuTitle.put("userType", "User Type");
 		
 
@@ -88,7 +89,7 @@ public class Menu {
 		String[] selectedOptions;
 		currentMenu = new LinkedHashMap<String, String>();
 		// if type equals user
-
+		System.out.println(type);
 		switch (type) {
 
 		case "manageUsers":

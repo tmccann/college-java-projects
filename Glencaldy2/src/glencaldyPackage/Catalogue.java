@@ -13,13 +13,22 @@ public class Catalogue {
 		media = new TreeMap<String, Media>();
 	}
 
-	//creates the correct media type and returns
-	public void addMedia() {
-		
+	public void addBook(String title, String publisher, int costPrice) {
+		String stockID = generateID();
+		Media newMedia = new Book(stockID, title, publisher, costPrice);
+		media.put(stockID, newMedia);
+	}
+
+	public void addVideo(String title, String publisher, int costPrice) {
+		String stockID = generateID();
+		Media newMedia = new Video(stockID, title, publisher, costPrice);
+		media.put(stockID, newMedia);
 	}
 	
-	public void findMedia() {
-		
+	
+	public Media findMedia(String stockID) {
+		Media item= media.get(stockID);
+		return item;
 	}
 
 	private String generateID() {
@@ -30,7 +39,19 @@ public class Catalogue {
 
 	}
 	
-	
+	public ArrayList<Media> searchMedia(String searchTerm) {
+		
+		ArrayList<Media> searchResult = new ArrayList<Media>();
+		for(Media item : media.values()) {
+			
+			String currentItem = item.getTitle();
+			if(currentItem.contains(searchTerm)) {
+				searchResult.add(item);
+			}	
+			
+		}
+		return searchResult;
+	}
 
 
 

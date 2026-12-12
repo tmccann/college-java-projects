@@ -210,13 +210,13 @@ public class Controller {
 			
 		case "7":
 
-			menu.buildNumberedMenu("ManageUsers");
+			menu.buildNumberedMenu("manageUsers");
 			break;
 
 		case "8":
+			menu.buildNumberedMenu("manageStock");
 			break;
-		// 9 log out
-		// TODO move into single method
+		
 		case "9":
 			userIO.showMessage("Thank you for using Glencaldy Library");
 			logout();
@@ -226,12 +226,10 @@ public class Controller {
 		case "x":
 			userIO.showMessage("Thank you for using Glencaldy Library");
 			logout();
-		//currentSession.setLogOutTime();
 			running = false;
 			break;
 		// default anything else
-		// ************** should never run as validation is done before value reaches
-		// switch ********************
+		// ************** should never run as validation is done before value reaches switch ********************
 		// ************* safety net only********************
 		default:
 			userIO.showMessage("Invalid Choice");
@@ -248,30 +246,57 @@ public class Controller {
 
 			menu.buildNumberedMenu("userType");
 			break;
-			
+		
 		case "2":
-			userIO.showMessage("record loan");
+			//TODO loan record
+			System.out.println("record loan");	
 			break;
 		case "3":
-
-			userIO.showMessage("record return");
+			
+			//TODO record return
+			System.out.println("record return");
 			break;
 
 		case "4":
+			//TODO show all users
 			userIO.showMessage(register.toString());
-
 			break;
-		// 9 log out
-		// TODO move into single method
+	
 		case "5":
 			menu.returnToMainMenu();
-			// TODO will return to main menu
-
+			break;
+			
 		default:
 			userIO.showMessage("Invalid Choice");
 		}
 	}
 	
+
+	// runs the action for the chosen option
+	private void handleStockManagerChoice(String choice) {
+
+		switch (choice) {
+
+		case "1":
+			//TODO add new Stock
+			System.out.println("add new stock");
+			break;
+			//TODO edit stock item
+		case "2":
+			System.out.println("Edit stock item");
+			break;
+			//TODO list all stock items
+		case "3":
+			System.out.println("List all stock");
+			break;
+			
+		case "4":
+			menu.returnToMainMenu();
+			break;
+		default:
+			userIO.showMessage("Invalid Choice");
+		}
+	}
 	private void handleUserTypeChoice(String choice) {
 		
 		switch (choice) {
@@ -301,6 +326,8 @@ public class Controller {
 	
 //===== User functions =====
 
+	// checks current password, then asks for new one twice, password is saved when both match
+	//a maximum of 3 attempts is given to avoid the user getting stuck in this task
 	private void changePassword() {
 		//ask for current password
 		String typedPassword  = userIO.getInput("Please input current password");
@@ -310,7 +337,7 @@ public class Controller {
 			return;
 		}
 			//initialize count for 3 tries 
-			int count = 0;
+			int count = 1;
 			//prompt user for new password
 			String typedPassword1 =userIO.getInput("Please input new password");
 			//prompt to retype password	
@@ -341,6 +368,8 @@ public class Controller {
 	
 		
 	}
+
+	
 
 
 
@@ -374,6 +403,11 @@ public class Controller {
 			
 		}
 		userIO.showMessage(recordsString);
+	}
+	
+	//TODO view load history
+	private void viewLoanHistory() {
+		
 	}
 
 //===== Admin: users =====
