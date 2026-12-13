@@ -21,6 +21,7 @@ public class Controller {
 	private DataStore dataStore;
 	private SessionLog sessionLog;
 	private Catalogue catalogue;
+	private ReservationLog reservationLog;
 
 	// current state of session
 	private boolean loggedIn;
@@ -37,6 +38,7 @@ public class Controller {
 		dataStore = new DataStore();
 		sessionLog = new SessionLog();
 		catalogue = new Catalogue();
+		reservationLog = new  ReservationLog();
 
 		// initial values
 		running = true;
@@ -189,7 +191,7 @@ public class Controller {
 		switch (choice) {
 		// 1 search catalog and reserve if the user is allowed
 		case "1":
-			searchCatalogue();
+			searchAndResrve();
 			break;
 
 		case "2":
@@ -416,33 +418,89 @@ public class Controller {
 	}
 
 	// search catalogue
-	private void searchCatalogue() {
-		// Ask for seach term
-		String searchTerm = userIO.getInput("Please insert a search term: ");
-		//store the results in an array
-		ArrayList<Media> result = catalogue.searchMedia(searchTerm);
-		//create hashMap for passing to menu
-		LinkedHashMap<String,String> menuFormat = new LinkedHashMap<String, String>();
-		//use numbering for key
-		int count = 1;
-		//for each media in result 
-		for (Media media : result) {
-			//extract id, title published and media type
-			String resultString = String.format("%-10s %-40s %-40s %s", media.getStockID(), media.getTitle(),
-					media.getPublisher(), media.getMediaType());
-			//put into hashmap useing count as the idea
-			menuFormat.put(String.valueOf(count), resultString);
-			//increment count
-			count++;
+	private void searchAndResrve() {	
+		//store result of search catalogue
+		ArrayList<Media> result = searchcatalogue();
+		//format result
+		LinkedHashMap<String,String> formattedResult = formatSearchResult(result);
+		if(result.size() == 0 ) {
+			userIO.showMessage("No result found");
+			return;
 		}
-		//display to user 
-		userIO.showMenu(menuFormat);
+		
+		userIO.showMenu(formattedResult);
+		//if user can reserve 
+		if(currentUser.canReserve()) {
+		//ask use to select the number of the media they wish to reserve
+		String userSelected = userIO.getInput("Enter the number of the item you wish to reserve");
+		while(!formattedResult.containsKey(userSelected)) {
+			userSelected = userIO.getInput("invalid selection please try again");
+		}
+		
+		//parse to inr and -1 so user selected number equals the index number
+		int selectedIndex = Integer.parseInt(userSelected) - 1;
+		Media selected = result.get(selectedIndex);
+		reserveMedia(selected);
+	
+		
+			
+		}else {
+			return;
+		}
+		
+		
+		
+		
+	}
+	
+	private void reserveMedia(Media selectedMedia) {
+		String stockID = selectedMedia.getStockID();
+		String title = selectedMedia.getTitle(); 
+		if(reservationLog.isReserved(selectedMedia)) {
+			userIO.showMessage("sorry " + stockID + " " +  title + "is already reserved");
+		}else {
+			String message = "Reservation successful: " + title + " (" + stockID + "). Your reservation number is" ;
+			ReservationRecord record = reservationLog.addReservation(currentUser, selectedMedia);
+			message += record.getReservationID(); 
+			userIO.showMessage(message);
+			
+		}
+				
+		
 	}
 
 	// TODO view load history
 	private void viewLoanHistory() {
-
+		
 	}
+	
+	private ArrayList<Media> searchcatalogue(){
+		// Ask for seach term
+		String searchTerm = userIO.getInput("Please insert a search term: ");
+		// store the results in an array(search in lowercase)
+		ArrayList<Media> searchResult = catalogue.searchMedia(searchTerm.toLowerCase());
+		return searchResult;
+	}
+
+	private LinkedHashMap<String,String>  formatSearchResult(ArrayList <Media> result) {
+		//create hashMap for passing to menu
+				LinkedHashMap<String,String> menuFormat = new LinkedHashMap<String, String>();
+				//use numbering for key
+				int count = 1;
+				//for each media in result 
+				for (Media media : result) {
+					//check if item reserved 
+					String reserved  = reservationLog.isReserved(media) ? "resavrved" :" available";
+					//extract id, title published and media type
+					String resultString = String.format("%-10s %-40s %-40s %-10s %s", media.getStockID(), media.getTitle(),
+							media.getPublisher(), media.getMediaType(), reserved);
+					//put into hashmap using count as the idea
+					menuFormat.put(String.valueOf(count), resultString);
+					//increment count
+					count++;}
+				return  menuFormat;
+	}
+
 
 //===== Admin: users =====
 
