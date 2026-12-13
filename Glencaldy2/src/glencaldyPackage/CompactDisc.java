@@ -19,4 +19,7 @@ public class CompactDisc extends Media {
 		this.storageCaseType = answers.get("storageCaseType");
 	}
 
+	public String getMediaType() {
+		return "cd";
+	}
 }

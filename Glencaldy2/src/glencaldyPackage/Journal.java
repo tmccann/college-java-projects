@@ -16,5 +16,9 @@ public class Journal extends Media {
 		super(stockID,answers);
 		// TODO Auto-generated constructor stub
 	}
+	
+	public String getMediaType() {
+		return "journal";
+	}
 
 }

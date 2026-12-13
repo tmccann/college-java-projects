@@ -2,13 +2,12 @@ package glencaldyPackage;
 
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.TreeMap;
 
 //controls the flow of the application
 //decides what happens next depending on user input and information received
-
-
 
 // ===== fields and constructors =====
 public class Controller {
@@ -22,42 +21,42 @@ public class Controller {
 	private DataStore dataStore;
 	private SessionLog sessionLog;
 	private Catalogue catalogue;
-	
+
 	// current state of session
 	private boolean loggedIn;
 	private boolean running;
 	private SessionRecord currentSession;
-	
+
 	public Controller() {
-		
-		
-		//create objects the controller works with
+
+		// create objects the controller works with
 		register = new UserRegister();
 		menu = new Menu();
 		userIO = new UserIO();
 		form = new Form(userIO);
 		dataStore = new DataStore();
 		sessionLog = new SessionLog();
-		catalogue = new Catalogue();	
-		
+		catalogue = new Catalogue();
+
 		// initial values
 		running = true;
 		loggedIn = false;
 		register.setUsers(dataStore.loadUsers());
-		if(register.getUsers().size() == 0) {
+		if (register.getUsers().size() == 0) {
 			userIO.showMessage("No user records found, loading default users");
 			TestData.loadUsers(register);
 			saveUsers();
 		}
-		System.out.println("-------------------------------List of persistent users for prototype only---------------------------------------------------");
+		System.out.println(
+				"-------------------------------List of persistent users for prototype only---------------------------------------------------");
 		System.out.println(register.getAllUsersDetails());
-		System.out.println("-----------------------------------------------------------------------------------------------------------------------------");
+		System.out.println(
+				"-----------------------------------------------------------------------------------------------------------------------------");
 		TestData.loadMedia(catalogue);
 	}
 
-
 //===== Main loop =====
-	//The main loop that keeps program running 
+	// The main loop that keeps program running
 	public void start() {
 		while (running) {
 			// returns the program to login screen when user logs out
@@ -66,58 +65,56 @@ public class Controller {
 				login();
 
 			}
-			
-			
+
 			handleCurrentMenu();
 		}
 	}
-	
+
 	private void handleCurrentMenu() {
-		//get menu type 
+		// get menu type
 		String currentMenu = menu.getCurrentMenuType();
-		//get menu title 
+		// get menu title
 		String title = menu.getMenuTitle(currentMenu);
-		//show menu header 
-		userIO.showMessage("*********" + title + "*********" );
+		// show menu header
+		userIO.showMessage("*********" + title + "*********");
 		// display menu
 		userIO.showMenu(menu.getOptions());
-		
+
 		// get valid choice from user
 		String menuChoice = getMenuChoice();
 		switch (currentMenu) {
 
 		case "mainMenuOptions":
-			
-			
+
 			handleMainMenuChoice(menuChoice);
 			break;
 
 		case "manageUsers":
-			
+
 			handleUserManagerChoice(menuChoice);
 			break;
 
 		case "userType":
 			handleUserTypeChoice(menuChoice);
 			break;
-			
+
 		case "manageStock":
 			handleStockManagerChoice(menuChoice);
 			break;
-			
+
 		case "stockType":
 			handleStockTypeChoice(menuChoice);
 			break;
 		default:
-			//fail return to main menu display message of which menu failed 
-			
+			// fail return to main menu display message of which menu failed
+
 			userIO.showMessage("something went wrong when trying to reach " + currentMenu);
 			menu.returnToMainMenu();
-			
+
 		}
 
 	}
-	
+
 	// gets user input validates and returns the value
 	private String getMenuChoice() {
 		// ask user to input there choice
@@ -129,9 +126,9 @@ public class Controller {
 		}
 		return choice;
 	}
-	
+
 //===== Login  and logout =====
-	
+
 	/** coordinate login process including build the appropriate menu */
 
 	private void login() {
@@ -151,12 +148,12 @@ public class Controller {
 			// create and store session log for users session
 			currentSession = sessionLog.addSession(currentUser);
 			// display welcome message
-			userIO.showMessage("Welcome to Glencaldy library " + currentUser.getFirstName() + " ( " + currentUser.getUserType()  + " )");
-			
+			userIO.showMessage("Welcome to Glencaldy library " + currentUser.getFirstName() + " ( "
+					+ currentUser.getUserType() + " )");
+
 		}
 	}
-	
-	
+
 	// logout user and close session
 	private void logout() {
 		// to do close Session
@@ -166,8 +163,7 @@ public class Controller {
 		loggedIn = false;
 		currentSession.setLogOutTime();
 	}
-	
-	
+
 	// get users details and validate with stored records
 	private User validateUser() {
 		// ask user to input userID and password
@@ -184,28 +180,26 @@ public class Controller {
 		return null;
 
 	}
-	
-
 
 //===== Menu handlers =====
-	
+
 	// runs the action for the chosen option
 	private void handleMainMenuChoice(String choice) {
-	
+
 		switch (choice) {
 		// 1 search catalog and reserve if the user is allowed
 		case "1":
-			System.out.println("search selected ");
+			searchCatalogue();
 			break;
 
 		case "2":
 			changePassword();
 			break;
-			
+
 		case "3":
 			viewLoginHistory();
 			break;
-			
+
 		case "7":
 
 			menu.buildNumberedMenu("manageUsers");
@@ -214,11 +208,11 @@ public class Controller {
 		case "8":
 			menu.buildNumberedMenu("manageStock");
 			break;
-		
+
 		case "9":
 			userIO.showMessage("Thank you for using Glencaldy Library");
 			logout();
-			
+
 			break;
 		// TODO REMOVE WHEN APPLICATION COMPLETE
 		case "x":
@@ -227,14 +221,14 @@ public class Controller {
 			running = false;
 			break;
 		// default anything else
-		// ************** should never run as validation is done before value reaches switch ********************
+		// ************** should never run as validation is done before value reaches
+		// switch ********************
 		// ************* safety net only********************
 		default:
 			userIO.showMessage("Invalid Choice");
 		}
 	}
-	
-	
+
 	// runs the action for the chosen option
 	private void handleUserManagerChoice(String choice) {
 
@@ -244,31 +238,30 @@ public class Controller {
 
 			menu.buildNumberedMenu("userType");
 			break;
-		
+
 		case "2":
-			//TODO loan record
-			System.out.println("record loan");	
+			// TODO loan record
+			System.out.println("record loan");
 			break;
 		case "3":
-			
-			//TODO record return
+
+			// TODO record return
 			System.out.println("record return");
 			break;
 
 		case "4":
-			//TODO show all users
+			// TODO show all users
 			userIO.showMessage(register.toString());
 			break;
-	
+
 		case "5":
 			menu.returnToMainMenu();
 			break;
-			
+
 		default:
 			userIO.showMessage("Invalid Choice");
 		}
 	}
-	
 
 	// runs the action for the chosen option
 	private void handleStockManagerChoice(String choice) {
@@ -276,18 +269,18 @@ public class Controller {
 		switch (choice) {
 
 		case "1":
-			//TODO add new Stock
+			// TODO add new Stock
 			menu.buildNumberedMenu("stockType");
 			break;
-			//TODO edit stock item
+		// TODO edit stock item
 		case "2":
 			System.out.println("Edit stock item");
 			break;
-			//TODO list all stock items
+		// TODO list all stock items
 		case "3":
 			System.out.println("List all stock");
 			break;
-			
+
 		case "4":
 			menu.returnToMainMenu();
 			break;
@@ -295,12 +288,13 @@ public class Controller {
 			userIO.showMessage("Invalid Choice");
 		}
 	}
+
 	private void handleUserTypeChoice(String choice) {
-		
+
 		switch (choice) {
 		case "1":
 			addUser("member", 0);
-			
+
 			break;
 
 		case "2":
@@ -319,13 +313,13 @@ public class Controller {
 			// do something
 		}
 	}
-	
-private void handleStockTypeChoice(String choice) {
-		
+
+	private void handleStockTypeChoice(String choice) {
+
 		switch (choice) {
 		case "1":
 			addStock("book");
-			
+
 			break;
 
 		case "2":
@@ -345,123 +339,140 @@ private void handleStockTypeChoice(String choice) {
 		}
 	}
 
-
-	
 //===== User functions =====
 
-	// checks current password, then asks for new one twice, password is saved when both match
-	//a maximum of 3 attempts is given to avoid the user getting stuck in this task
+	// checks current password, then asks for new one twice, password is saved when
+	// both match
+	// a maximum of 3 attempts is given to avoid the user getting stuck in this task
 	private void changePassword() {
-		//ask for current password
-		String typedPassword  = userIO.getInput("Please input current password");
-		//if current password doesn't match exit 
-		if(!currentUser.validatePassword(typedPassword)) {
+		// ask for current password
+		String typedPassword = userIO.getInput("Please input current password");
+		// if current password doesn't match exit
+		if (!currentUser.validatePassword(typedPassword)) {
 			userIO.showMessage("Password not changed");
 			return;
 		}
-			//initialize count for 3 tries 
-			int count = 1;
-			//prompt user for new password
-			String typedPassword1 =userIO.getInput("Please input new password");
-			//prompt to retype password	
-			String typedPasswod2 = userIO.getInput("Please re-enter new password");
-			//Initialize count
-		//give the user 3 attempts to get both matching and avoid getting stuck
-		while(count < 3 && !typedPassword1.equals(typedPasswod2)){
-			//increment count
+		// initialize count for 3 tries
+		int count = 1;
+		// prompt user for new password
+		String typedPassword1 = userIO.getInput("Please input new password");
+		// prompt to retype password
+		String typedPasswod2 = userIO.getInput("Please re-enter new password");
+		// Initialize count
+		// give the user 3 attempts to get both matching and avoid getting stuck
+		while (count < 3 && !typedPassword1.equals(typedPasswod2)) {
+			// increment count
 			count++;
-			//prompt user for new password
+			// prompt user for new password
 			userIO.showMessage("Password do not match, please try again");
-			//repeat prompt 
+			// repeat prompt
 			typedPassword1 = userIO.getInput("Please input new password");
 			typedPasswod2 = userIO.getInput("Please re-enter new password");
 		}
-		if(typedPassword1.equals(typedPasswod2)) {
-			//change the password
+		if (typedPassword1.equals(typedPasswod2)) {
+			// change the password
 			currentUser.changePassword(typedPassword1);
-			
-			//display success message
+
+			// display success message
 			userIO.showMessage("Your password has beeen changed");
-			//save changes
+			// save changes
 			saveUsers();
-		}else {
-			//display invalid message
+		} else {
+			// display invalid message
 			userIO.showMessage("Too many atempts password hasnt been changed");
 		}
-	
-		
+
 	}
 
-	
-
-
-
-	
 	private void viewLoginHistory() {
 		TreeMap<String, SessionRecord> usersSession = sessionLog.getAllUserSessions(currentUser);
-		//format time to show hours and minutes only 
+		// format time to show hours and minutes only
 		DateTimeFormatter timeFormat = DateTimeFormatter.ofPattern("HH:mm");
-		//format date 
+		// format date
 		DateTimeFormatter dateFormat = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-		//format string for better layout 
+		// format string for better layout
 		String layout = "%-15s %-15s %-8s\n";
-		//display header that includes user id and first name 
+		// display header that includes user id and first name
 		userIO.showMessage("Login history for " + currentUser.getUserID() + " " + currentUser.getFirstName());
-		//table header  and store all record in a string 
+		// table header and store all record in a string
 		String recordsString = String.format(layout, "Date", "login Time", "Logout Time");
-		//iterate over each record getting login and out time
-		for(SessionRecord record : usersSession.values()) {
-			
+		// iterate over each record getting login and out time
+		for (SessionRecord record : usersSession.values()) {
+
 //			String sessionID = record.getSessionID();
-			String  loginDate = record.getLogInDate().format(dateFormat);
+			String loginDate = record.getLogInDate().format(dateFormat);
 			String loginTime = record.getLogInTime().format(timeFormat);
 			LocalTime logOutTime = record.getLogOutTime();
-			if(logOutTime == null) {
-				recordsString += String.format(layout, loginDate, loginTime,"active");
-		
-			}else {
-	
+			if (logOutTime == null) {
+				recordsString += String.format(layout, loginDate, loginTime, "active");
+
+			} else {
+
 				recordsString += String.format(layout, loginDate, loginTime, logOutTime.format(timeFormat));
 			}
-			
+
 		}
 		userIO.showMessage(recordsString);
 	}
-	
-	//TODO view load history
+
+	// search catalogue
+	private void searchCatalogue() {
+		// Ask for seach term
+		String searchTerm = userIO.getInput("Please insert a search term: ");
+		//store the results in an array
+		ArrayList<Media> result = catalogue.searchMedia(searchTerm);
+		//create hashMap for passing to menu
+		LinkedHashMap<String,String> menuFormat = new LinkedHashMap<String, String>();
+		//use numbering for key
+		int count = 1;
+		//for each media in result 
+		for (Media media : result) {
+			//extract id, title published and media type
+			String resultString = String.format("%-10s %-40s %-40s %s", media.getStockID(), media.getTitle(),
+					media.getPublisher(), media.getMediaType());
+			//put into hashmap useing count as the idea
+			menuFormat.put(String.valueOf(count), resultString);
+			//increment count
+			count++;
+		}
+		//display to user 
+		userIO.showMenu(menuFormat);
+	}
+
+	// TODO view load history
 	private void viewLoanHistory() {
-		
+
 	}
 
 //===== Admin: users =====
-	
-	//retrieves the correct from by type and handles all details 
+
+	// retrieves the correct from by type and handles all details
 	private void addUser(String formType, int maxBorrow) {
-		// get required details for form passing in form type 
+		// get required details for form passing in form type
 		LinkedHashMap<String, String> answers = form.selectForm(formType);
-		// create the user passing formDetails and max borrow value 
+		// create the user passing formDetails and max borrow value
 		User addedUser = register.createUser(answers, maxBorrow);
-		userIO.showMessage(addedUser.getFirstName() +" " + addedUser.getUserID() + " added as " + addedUser.getUserType() + " userID:" + addedUser.getUserID());
+		userIO.showMessage(addedUser.getFirstName() + " " + addedUser.getUserID() + " added as "
+				+ addedUser.getUserType() + " userID:" + addedUser.getUserID());
 		saveUsers();
 		menu.returnToMainMenu();
 	}
-	
-	
+
 //===== Admin: stock =====
-	
+
 	private void addStock(String formType) {
-		// get required details for form passing in form type 
+		// get required details for form passing in form type
 		LinkedHashMap<String, String> answers = form.selectForm(formType);
-		Media currentItem = catalogue.createMedia(formType,answers);
+		Media currentItem = catalogue.createMedia(formType, answers);
 		userIO.showMessage(currentItem.getStockID());
 		menu.returnToMainMenu();
 	}
-	
+
 //===== Helpers =====
 	// loadUser from file
 	private void saveUsers() {
 		dataStore.saveUsers(register.getUsers());
-		
+
 	}
 
 }

@@ -19,5 +19,8 @@ public class Book extends Media {
 		this.numberOfPages = Integer.parseInt(answers.get("numberOfPages"));
 	}
 
+	public String getMediaType() {
+		return "book";
+	}
 
 }

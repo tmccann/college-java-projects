@@ -2,7 +2,7 @@ package glencaldyPackage;
 
 import java.util.LinkedHashMap;
 
-public class Media {
+public abstract  class Media {
 
 	// fields
 	private String stockID;
@@ -33,5 +33,6 @@ public class Media {
 	public int getCostPrice() {
 		return costPrice;
 	}
+	public abstract String getMediaType();
 	
 }

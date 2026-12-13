@@ -112,6 +112,7 @@ public class TestData {
 	
 	public static void loadMedia(Catalogue catalogue) {
 		//books
+											
 		catalogue.createMedia("book",bookDetails("java for beginners","fife press","1499","978-1-23456-789-0","alan reid","computing","320"));
 		catalogue.createMedia("book", bookDetails("gardening through the seasons","kingdom books","2250","978-0-98765-432-1","morag stewart","horticulture","184"));
 		catalogue.createMedia("book", bookDetails("a history of fife","east neuk publishing","1850","978-1-11111-222-3","james laing","history","410"));
@@ -119,17 +120,17 @@ public class TestData {
 		//journals 
 		catalogue.createMedia("journal", journalDetails("computing today","techmedia","650","1234-5678","42","01/11/2026","computing","96"));
 		catalogue.createMedia("journal", journalDetails("scottish history review","heritage press","800","2345-6789","17","15/09/2026","history","120"));
-		catalogue.createMedia("journal", journalDetails("healthy living monthly","wellbeing media","450","3456-7890","88","01/12/2026","health","64"));
+		catalogue.createMedia("journal", journalDetails("fife living monthly","wellbeing media","450","3456-7890","88","01/12/2026","health","64"));
 		
-		//videos
+		//videos	              
 		catalogue.createMedia("video", videoDetails("wildlife of scotland","highland films","1299","95","dvd","documentary","standard case"));
 		catalogue.createMedia("video", videoDetails("learn to cook","kitchen tv","999","120","blu-ray","education","standard case"));
 		catalogue.createMedia("video", videoDetails("the long road north","glen pictures","1499","108","dvd","drama","slim case"));
 		
 		//cd's
-		catalogue.createMedia("video", compactDiskDetails("ceilidh nights","thistle records","999","58","audio","14","the fife fiddlers","jewel case"));
-		catalogue.createMedia("video", compactDiskDetails("french for travellers","language labs","1599","72","audio book","20","marie dubois","double jewel case");
-		catalogue.createMedia("video", compactDiskDetails("piano relaxation","calm sounds","799","61","audio","12","ewan murray","slim case"));
+		catalogue.createMedia("cd", compactDiskDetails("fife ceilidh nights","thistle records","999","58","audio","14","the fife fiddlers","jewel case"));
+		catalogue.createMedia("cd", compactDiskDetails("french for travellers","language labs","1599","72","audio book","20","marie dubois","double jewel case"));
+		catalogue.createMedia("cd", compactDiskDetails("piano relaxation","calm sounds","799","61","audio","12","ewan murray","slim case"));
 		
 	}
 
