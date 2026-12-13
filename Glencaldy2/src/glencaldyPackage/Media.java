@@ -1,5 +1,7 @@
 package glencaldyPackage;
 
+import java.util.LinkedHashMap;
+
 public class Media {
 
 	// fields
@@ -8,14 +10,14 @@ public class Media {
 	private String publisher;
 	private int costPrice;
 
-	public Media(String stockID, String title, String publisher, int costPrice) {
+	public Media(String stockID, LinkedHashMap<String, String> answers) {
 		this.stockID = stockID;
-		this.title = title;
-		this.publisher = publisher;
-		this.costPrice = costPrice;
+		this.title = answers.get("title");
+		this.publisher = answers.get("publisher");
+		this.costPrice = Integer.parseInt(answers.get("costPrice"));
 
 	}
-	
+
 	public String getStockID() {
 		return stockID;
 	}

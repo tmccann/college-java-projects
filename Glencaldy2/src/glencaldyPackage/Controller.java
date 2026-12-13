@@ -52,9 +52,7 @@ public class Controller {
 		System.out.println("-------------------------------List of persistent users for prototype only---------------------------------------------------");
 		System.out.println(register.getAllUsersDetails());
 		System.out.println("-----------------------------------------------------------------------------------------------------------------------------");
-		
-
-
+		TestData.loadMedia(catalogue);
 	}
 
 
@@ -436,6 +434,7 @@ private void handleStockTypeChoice(String choice) {
 	}
 
 //===== Admin: users =====
+	
 	//retrieves the correct from by type and handles all details 
 	private void addUser(String formType, int maxBorrow) {
 		// get required details for form passing in form type 
@@ -453,9 +452,9 @@ private void handleStockTypeChoice(String choice) {
 	private void addStock(String formType) {
 		// get required details for form passing in form type 
 		LinkedHashMap<String, String> answers = form.selectForm(formType);
-		//get details 
-		//pass details
-		
+		Media currentItem = catalogue.createMedia(formType,answers);
+		userIO.showMessage(currentItem.getStockID());
+		menu.returnToMainMenu();
 	}
 	
 //===== Helpers =====

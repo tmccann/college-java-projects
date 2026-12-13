@@ -1,5 +1,7 @@
 package glencaldyPackage;
 
+import java.util.LinkedHashMap;
+
 public class Video extends Media {
 	
 	private int runningTime;
@@ -7,9 +9,12 @@ public class Video extends Media {
 	private String genre;
 	private String storageCaseType;
 
-	public Video(String stockID, String title, String publisher, int costPrice) {
-		super(stockID, title, publisher, costPrice);
-		// TODO Auto-generated constructor stub
+	public Video(String stockID, LinkedHashMap<String, String> answers) {
+		super(stockID,answers);
+		this.runningTime = Integer.parseInt(answers.get(runningTime));
+		this.videoFormat = answers.get("videoFormat");
+		this.genre = answers.get("genre");
+		this.storageCaseType = answers.get("storageCaseType");
 	}
 
 }

@@ -1,6 +1,7 @@
 package glencaldyPackage;
 
 import java.util.LinkedHashMap;
+import java.util.concurrent.Flow.Publisher;
 
 //For Test purposes only 
 public class TestData {
@@ -15,8 +16,7 @@ public class TestData {
 	}
 
 	// member details: the base details plus the member form answers
-	private static LinkedHashMap<String, String> memberDetails(String first, String surname, String password,
-			String dateOfBirth, String address, String town, String postcode, String telephone) {
+	private static LinkedHashMap<String, String> memberDetails(String first, String surname, String password,String dateOfBirth, String address, String town, String postcode, String telephone) {
 		LinkedHashMap<String, String> map = details(first, surname, password); 
 		map.put("dateOfBirth", dateOfBirth);
 		map.put("address", address);
@@ -56,4 +56,83 @@ public class TestData {
 		register.createUser(memberDetails("ruth", "wallace", "casual009", "30/01/1968", "21 church street", "cupar", "ky155ee", "01632960005"), 0);
 		register.createUser(memberDetails("liam", "ferguson", "casual010", "18/05/1999", "6 beach road", "burntisland", "ky36ff", "01632960006"), 0);
 	}
+	
+	private static LinkedHashMap<String, String> mediaDetails(String title, String publisher, String costPrice) {
+		LinkedHashMap<String, String> map = new LinkedHashMap<String, String>();
+		map.put("title", title);
+		map.put("publisher", publisher);
+		map.put("costPrice", costPrice);
+		return map;
+	}
+
+
+	// book details: the base media details plus the book form answers
+	private static LinkedHashMap<String, String> bookDetails(String title, String publisher, String costPrice,String isbn,String author, String subjectArea,String numberOfPages) {
+		LinkedHashMap<String, String> map = mediaDetails(title,publisher,costPrice);
+		map.put("isbn",isbn);
+		map.put("author", author);
+		map.put("subjectArea", subjectArea);
+		map.put("numberOfPages", numberOfPages);
+		return map;
+	}
+	
+	private static LinkedHashMap<String, String> journalDetails(String title, String publisher, String costPrice,String issn,String issueNumber, String dateIssued,String subjectArea, String numberOfPages) {
+		LinkedHashMap<String, String> map = mediaDetails(title,publisher,costPrice);
+		map.put("issn",issn);
+		map.put("issueNumber", issueNumber);
+		map.put("dateIssued", dateIssued);
+		map.put("subjectArea", subjectArea);
+		map.put("numberOfPages", numberOfPages);
+
+		return map;
+	}
+	
+	private static LinkedHashMap<String, String> videoDetails(String title, String publisher, String costPrice,String runningTime,String videoFormat, String genre,String storageCaseType) {
+		LinkedHashMap<String, String> map = mediaDetails(title,publisher,costPrice);
+		map.put("runningTime",runningTime);
+		map.put("videoFormat", videoFormat);
+		map.put("genre",genre);
+		map.put("storageCaseType",storageCaseType);
+
+		return map;
+	}
+	
+	private static LinkedHashMap<String, String> compactDiskDetails(String title, String publisher, String costPrice,String runningTime,String cdType, String numberOfTracks,String artist, String storageCaseType) {
+		LinkedHashMap<String, String> map = mediaDetails(title,publisher,costPrice);
+		map.put("runningTime",runningTime);
+		map.put("cdType", cdType);
+		map.put("numberOfTracks", numberOfTracks);
+		map.put("artist", artist);
+		map.put("storageCaseType", storageCaseType);
+
+		return map;
+	}
+	
+	
+	
+	public static void loadMedia(Catalogue catalogue) {
+		//books
+		catalogue.createMedia("book",bookDetails("java for beginners","fife press","1499","978-1-23456-789-0","alan reid","computing","320"));
+		catalogue.createMedia("book", bookDetails("gardening through the seasons","kingdom books","2250","978-0-98765-432-1","morag stewart","horticulture","184"));
+		catalogue.createMedia("book", bookDetails("a history of fife","east neuk publishing","1850","978-1-11111-222-3","james laing","history","410"));
+		
+		//journals 
+		catalogue.createMedia("journal", journalDetails("computing today","techmedia","650","1234-5678","42","01/11/2026","computing","96"));
+		catalogue.createMedia("journal", journalDetails("scottish history review","heritage press","800","2345-6789","17","15/09/2026","history","120"));
+		catalogue.createMedia("journal", journalDetails("healthy living monthly","wellbeing media","450","3456-7890","88","01/12/2026","health","64"));
+		
+		//videos
+		catalogue.createMedia("video", videoDetails("wildlife of scotland","highland films","1299","95","dvd","documentary","standard case"));
+		catalogue.createMedia("video", videoDetails("learn to cook","kitchen tv","999","120","blu-ray","education","standard case"));
+		catalogue.createMedia("video", videoDetails("the long road north","glen pictures","1499","108","dvd","drama","slim case"));
+		
+		//cd's
+		catalogue.createMedia("video", compactDiskDetails("ceilidh nights","thistle records","999","58","audio","14","the fife fiddlers","jewel case"));
+		catalogue.createMedia("video", compactDiskDetails("french for travellers","language labs","1599","72","audio book","20","marie dubois","double jewel case");
+		catalogue.createMedia("video", compactDiskDetails("piano relaxation","calm sounds","799","61","audio","12","ewan murray","slim case"));
+		
+	}
+
+	
+	
 }

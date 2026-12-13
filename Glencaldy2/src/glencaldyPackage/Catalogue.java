@@ -1,6 +1,7 @@
 package glencaldyPackage;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.TreeMap;
 
 public class Catalogue {
@@ -13,21 +14,36 @@ public class Catalogue {
 		media = new TreeMap<String, Media>();
 	}
 
-	public void addBook(String title, String publisher, int costPrice) {
+	public Media createMedia(String formType, LinkedHashMap<String, String> answers) {
 		String stockID = generateID();
-		Media newMedia = new Book(stockID, title, publisher, costPrice);
+		Media newMedia = null;
+		switch (formType) {
+
+		case "book":
+			newMedia = new Book(stockID, answers);
+			break;
+		
+		case "journal":
+			newMedia = new Journal(stockID, answers);
+			break;
+		
+		case "video":
+			newMedia = new Video(stockID, answers);
+			break;
+			
+		case "cd":
+			newMedia = new CompactDisc(stockID, answers);
+			break;
+		default:
+			System.out.println("unable to add media");
+		}
 		media.put(stockID, newMedia);
+		return newMedia;
 	}
 
-	public void addVideo(String title, String publisher, int costPrice) {
-		String stockID = generateID();
-		Media newMedia = new Video(stockID, title, publisher, costPrice);
-		media.put(stockID, newMedia);
-	}
-	
-	
+
 	public Media findMedia(String stockID) {
-		Media item= media.get(stockID);
+		Media item = media.get(stockID);
 		return item;
 	}
 
@@ -38,21 +54,19 @@ public class Catalogue {
 		return stockID;
 
 	}
-	
+
 	public ArrayList<Media> searchMedia(String searchTerm) {
-		
+
 		ArrayList<Media> searchResult = new ArrayList<Media>();
-		for(Media item : media.values()) {
-			
+		for (Media item : media.values()) {
+
 			String currentItem = item.getTitle();
-			if(currentItem.contains(searchTerm)) {
+			if (currentItem.contains(searchTerm)) {
 				searchResult.add(item);
-			}	
-			
+			}
+
 		}
 		return searchResult;
 	}
-
-
 
 }
