@@ -253,7 +253,7 @@ public class Controller {
 			break;
 		case "3":
 
-			
+			returnItem();
 			break;
 
 		case "4":
@@ -529,14 +529,14 @@ public class Controller {
 
 		// find member
 		User foundUser = findUser();
-		if (foundUser== null) {
+		if (foundUser == null) {
 			return;
 		}
 		if (!canBorrow(foundUser)) {
 			return;
 		}
 		Media selectedMedia = findItem();
-		if(selectedMedia == null) {
+		if (selectedMedia == null) {
 			return;
 		}
 		// is there already an open loan on item
@@ -561,13 +561,44 @@ public class Controller {
 		// display success message
 		userIO.showMessage("Loan " + loanRecord.getLoanID() + ": " + selectedMedia.getTitle() + " loaned to "
 				+ foundUser.getUserID() + " due back " + loanRecord.getDueDate().format(DATE_FORMAT));
-		//if item is reserved by foundUser close reservation
-		if(reservation != null ) {
-			
+		// if item is reserved by foundUser close reservation
+		if (reservation != null) {
+
 			reservation.setFulfilled();
-			userIO.showMessage("reservation " + reservation.getReservationID() + " closed " + reservation.getFulfilled().format(DATE_FORMAT));
+			userIO.showMessage("reservation " + reservation.getReservationID() + " closed "
+					+ reservation.getFulfilled().format(DATE_FORMAT));
 		}
-			
+
+	}
+
+	private void returnItem() {
+		User foundUser = findUser();
+		if (foundUser == null) {
+			return;
+		}
+		Media selectedMedia = findItem();
+		if (selectedMedia == null) {
+			return;
+		}
+		// is there an open loan on item
+		LoanRecord loan = loanLog.getOpenLoanForItem(selectedMedia);
+		if (loan == null) {
+			userIO.showMessage("no open loans for " + selectedMedia.getStockID());
+			return;
+		}
+		// get all users open loans
+		ArrayList<LoanRecord> usersOpenLoans = loanLog.getAllOpenLoans(foundUser);
+		for (LoanRecord record : usersOpenLoans) {
+			if (record.getLoanID() == loan.getLoanID()) {
+				loan.setReturnDate();
+				userIO.showMessage(selectedMedia.getStockID() + " " + selectedMedia.getTitle() + " returned by "
+						+ foundUser.getUserID() + " on " + loan.getReturnDate().format(DATE_FORMAT));
+			} else {
+
+				userIO.showMessage(selectedMedia.getStockID() + " is not on loan to " + foundUser.getUserID());
+			}
+		}
+
 	}
 
 	private User findUser() {

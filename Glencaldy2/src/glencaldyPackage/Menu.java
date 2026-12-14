@@ -22,7 +22,7 @@ public class Menu {
 		menuTitle = new LinkedHashMap<String, String>();
 		
 		menuTitle.put("mainMenuOptions", "Main menu");
-		menuTitle.put("manageUsers", "User and LoanManagement");
+		menuTitle.put("manageUsers", "User and Loan Management");
 		menuTitle.put("manageStock", "Stock Management");
 		menuTitle.put("userType", "User Type");
 		menuTitle.put("stockType", "User Type");

@@ -41,6 +41,10 @@ public class LoanRecord {
 	public LocalDate getDueDate() {
 		return dueDate;
 	}
+	
+	public LocalDate getReturnDate () {
+		return returnedDate;
+	}
 
 
 
