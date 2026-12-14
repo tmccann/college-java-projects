@@ -76,17 +76,17 @@ public class TestData {
 		return map;
 	}
 	
-	private static LinkedHashMap<String, String> journalDetails(String title, String publisher, String costPrice,String issn,String issueNumber, String dateIssued,String subjectArea, String numberOfPages) {
+	private static LinkedHashMap<String, String> journalDetails(String title, String publisher, String costPrice,String issn,String issueNumber, String dateOfIssue,String subjectArea, String numberOfPages) {
 		LinkedHashMap<String, String> map = mediaDetails(title,publisher,costPrice);
 		map.put("issn",issn);
 		map.put("issueNumber", issueNumber);
-		map.put("dateIssued", dateIssued);
+		map.put("dateOfIssue", dateOfIssue);
 		map.put("subjectArea", subjectArea);
 		map.put("numberOfPages", numberOfPages);
 
 		return map;
 	}
-	
+	 
 	private static LinkedHashMap<String, String> videoDetails(String title, String publisher, String costPrice,String runningTime,String videoFormat, String genre,String storageCaseType) {
 		LinkedHashMap<String, String> map = mediaDetails(title,publisher,costPrice);
 		map.put("runningTime",runningTime);

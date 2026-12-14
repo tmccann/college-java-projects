@@ -1,5 +1,6 @@
 package glencaldyPackage;
 
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Scanner;
 import java.util.Set;
@@ -36,14 +37,14 @@ public class UserIO {
 	}
 
 	// display each option using maps key and value
-	public void showMenu(LinkedHashMap<String, String> userMenu) {
+	public void showMenu(HashMap<String, String> menu) {
 
 		// get all options keys from the map
-		Set<String> keys = userMenu.keySet();
+		Set<String> keys = menu.keySet();
 		// for each key get its value
 		for (String key : keys) {
 			// display key value pair
-			System.out.println(key + ": " + userMenu.get(key));
+			System.out.println(key + ": " + menu.get(key));
 
 		}
 		// extra lines for consistent formatting

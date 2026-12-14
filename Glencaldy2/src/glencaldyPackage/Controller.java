@@ -1,10 +1,12 @@
 package glencaldyPackage;
 
-import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Set;
 import java.util.TreeMap;
 
 //controls the flow of the application
@@ -14,8 +16,9 @@ import java.util.TreeMap;
 public class Controller {
 
 	// reusable display formats
-	private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+	private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd/MM/uuuu");
 	private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("HH:mm");
+	private static final String USER_LAYOUT = "%-20s %-20s %-20s %-20s";
 
 	// Objects the controller uses
 	private UserRegister register;
@@ -281,7 +284,7 @@ public class Controller {
 			break;
 		// TODO edit stock item
 		case "2":
-			System.out.println("Edit stock item");
+			editExistingStock();
 			break;
 		// TODO list all stock items
 		case "3":
@@ -515,6 +518,38 @@ public class Controller {
 		menu.returnToMainMenu();
 	}
 
+	private User findUser() {
+		// ask for usersID
+		String userIDInput = userIO.getInput("Enter the members user ID");
+		// find user
+		User foundUser = register.findUser(userIDInput);
+		// if not found end
+		if (foundUser == null) {
+			// user not found message and return
+			userIO.showMessage("user with ID: " + userIDInput + " not found");
+		}
+		return foundUser;
+	}
+
+	private boolean canBorrow(User user) {
+		if (!user.canBorrow()) {
+			// message and return
+			userIO.showMessage(user.getUserID() + " is a casual member and cant borrow items");
+
+			return false;
+		} else {
+			// get open loans
+			ArrayList<LoanRecord> openLoans = loanLog.getAllOpenLoans(user);
+			// get max borrow
+			int maxBorrow = user.getMaxBorrow();
+			if (maxBorrow - openLoans.size() == 0) {
+				userIO.showMessage(user.getUserID() + " has reached their limit of " + maxBorrow);
+				return false;
+			}
+		}
+		return true;
+	}
+
 //===== Admin: stock =====
 
 	private void addStock(String formType) {
@@ -601,37 +636,45 @@ public class Controller {
 
 	}
 
-	private User findUser() {
-		// ask for usersID
-		String userIDInput = userIO.getInput("Enter the members user ID");
-		// find user
-		User foundUser = register.findUser(userIDInput);
-		// if not found end
-		if (foundUser == null) {
-			// user not found message and return
-			userIO.showMessage("user with ID: " + userIDInput + " not found");
-		}
-		return foundUser;
-	}
-
-	private boolean canBorrow(User user) {
-		if (!user.canBorrow()) {
-			// message and return
-			userIO.showMessage(user.getUserID() + " is a casual member and cant borrow items");
-
-			return false;
-		} else {
-			// get open loans
-			ArrayList<LoanRecord> openLoans = loanLog.getAllOpenLoans(user);
-			// get max borrow
-			int maxBorrow = user.getMaxBorrow();
-			if (maxBorrow - openLoans.size() == 0) {
-				userIO.showMessage(user.getUserID() + " has reached their limit of " + maxBorrow);
-				return false;
+		private void editExistingStock() {
+			// fin item to be edited
+			Media selectedMedia = findItem();
+			if (selectedMedia == null) {
+				userIO.showMessage("invalid item");
+				return;
 			}
+			userIO.showMessage(selectedMedia.getDetails());
+			// get attributes in form from form store in array
+			List<String> fields = form.getFormFields(selectedMedia.getMediaType());
+			// covert to hashMap so it has keys
+			LinkedHashMap<String, String> optionsList = menu.numberOptions(fields);
+			//add cancel
+			optionsList.put("0", "cancel");
+			//show menu
+			userIO.showMenu(optionsList);
+			String choice = userIO.getInput("Enter the number of the detail you wish to change");
+		
+			while (!optionsList.containsKey(choice)) {
+				choice = userIO.getInput("Invalid choice please try again : ");
+			}
+			String keyValue = optionsList.get(choice);
+			String key = form.formatKey(keyValue);
+			String newValue  = userIO.getInput("Enter the new " + keyValue + ": ");
+			while(newValue.isBlank()) {
+				 newValue = userIO.getInput("Value can't be blank, please enter the new " + keyValue + ": ");
+			}
+			if(choice.equals("0")) {
+				return;
+			}
+			if(keyValue.contains("date")) {
+				   while (!Form.isValidDate(newValue)) {
+				        newValue = userIO.getInput("Invalid date, please use dd/mm/yyyy: ");
+				    }
+			}
+			userIO.showMessage(selectedMedia.getStockID() + " " + keyValue + " updated to " + newValue);
+			selectedMedia.updateField(key, newValue);
 		}
-		return true;
-	}
+		
 
 	private Media findItem() {
 		// ask for item wish to borrow

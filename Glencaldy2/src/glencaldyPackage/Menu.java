@@ -1,7 +1,9 @@
 package glencaldyPackage;
 
 
+import java.util.Arrays;
 import java.util.LinkedHashMap;
+import java.util.List;
 
 public class Menu {
 
@@ -9,10 +11,10 @@ public class Menu {
 	private LinkedHashMap<String, String> mainMenuOptions;
 	private LinkedHashMap<String, String> currentMenu;
 	private LinkedHashMap<String, String> menuTitle;
-	private String[] manageUserOptions = { "Add new user", "Record loan", "Record return", "List all users", "back" };
-	private String[] manageStockOptions = { "Add new stock item", "Edit stock item", "List all stock", "back" };
-	private String[] userType = { "casual", "full", "staff", "admin" };
-	private String[] stockType= {"book", "journal", "video", "cd"};
+	private List<String> manageUserOptions = List.of("Add new user", "Record loan", "Record return", "List all users", "back" );
+	private List<String> manageStockOptions = List.of( "Add new stock item", "Edit stock item", "List all stock", "back" );
+	private List<String>  userType =List.of("casual", "full", "staff", "admin" );
+	private List<String> stockType= List.of("book", "journal", "video", "cd");
 	private String currentMenuType;
 
 	public Menu() {
@@ -88,48 +90,50 @@ public class Menu {
 
 	public void buildNumberedMenu(String type) {
 		// use type string to select desired options
-		String[] selectedOptions = null;
 		currentMenu = new LinkedHashMap<String, String>();
 		switch (type) {
 
 		case "manageUsers":
-			selectedOptions = manageUserOptions;
+			currentMenu = numberOptions(manageUserOptions);
 			currentMenuType = "manageUsers";
 			break;
 		case "manageStock":
-			selectedOptions = manageStockOptions;
+			currentMenu = numberOptions(manageStockOptions);
 			currentMenuType = "manageStock";
 			break;
 
 		case "userType":
-			selectedOptions = userType;
+			currentMenu = numberOptions(userType);
 			currentMenuType = "userType";
-			break;
 			
 		case "stockType":
-			selectedOptions = stockType;
+			currentMenu = numberOptions(stockType);
 			currentMenuType = "stockType";
 			break;
 
 		default:
-			selectedOptions = manageUserOptions;
+			currentMenu = numberOptions(manageUserOptions);
 			currentMenuType = "manageUsers";
 		   
 			break;
 		}
-			
-			// key for numbering the keys
-			int key = 1;
-			// loop over array and place in to Link hash map with numbered keys
-			for (String option : selectedOptions) {
-				currentMenu.put(String.valueOf(key), option);
-				// increment key
-				key++;
-			}
-
 	}
 	
-
+	
+	public LinkedHashMap<String, String> numberOptions(List<String> options){
+		//store options in hash map with key
+		LinkedHashMap<String, String> numberedOptions = new LinkedHashMap<String, String>() ;
+		// key for numbering the keys
+		int key = 1;
+		// loop over array and place in to Link hash map with numbered keys
+		for (String option : options) {
+			numberedOptions.put(String.valueOf(key), option);
+			// increment key
+			key++;
+		}
+		return numberedOptions;
+		
+	}
 			
 	
 	public void returnToMainMenu() {

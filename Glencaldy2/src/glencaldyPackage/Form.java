@@ -4,7 +4,10 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
+import java.util.List;
 
 public class Form {
 
@@ -12,13 +15,13 @@ public class Form {
 	private String[] userBase = { "first name", "surname" };
 	private String[] member = { "date of birth", "address", "town", "postcode", "telephone", "password" };
 	private String[] staff = { "staff ID", "staff Email", "internal extention", "isAdmin", "password" };
-	private String[] stockBase = { "title", "publisher", "cost Price" };
+	private String[] stockBase = { "title", "publisher", "cost price" };
 	private String[] book = { "isbn", "author", "subject area", "number of pages" };
 	private String[] journal = { "issn", "issue number", "date of issue", "subject area", "number of pages" };
 	private String[] video = { "running time", "video format", "genre", "storage case type" };
 	private String[] compactDisc = { "running time", "cd type", "number of tracks", "artist", "storage case type" };
 	private UserIO userIO;
-
+ 
 	public Form(UserIO userIO) {
 
 		answers = new LinkedHashMap<String, String>();
@@ -77,6 +80,29 @@ public class Form {
 
 		}
 
+	}
+	
+	public List<String> getFormFields(String type){
+		List<String> fields = new ArrayList<String>(Arrays.asList(stockBase));
+		
+		switch(type) {
+		 
+		case "book":
+			fields.addAll(Arrays.asList(book));
+			break;
+			
+		case "journal":
+			fields.addAll(Arrays.asList(journal));
+			break;
+		case "video":
+			fields.addAll(Arrays.asList(video));
+			break;
+		case "compactDisc":
+			fields.addAll(Arrays.asList(compactDisc));
+			break;
+		}
+		
+		return fields;
 	}
 
 	public void askQuestions(String[] questions, String prompt) {

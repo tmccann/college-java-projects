@@ -45,7 +45,7 @@ public class Member extends User {
 	
 	@Override
 	public String getDetails() {
-		return "Member [" + super.getDetails() + dateOfBirth+ " | " + address + " | " + town +
+		return "[ " + getUserType() + " "+ super.getDetails() + dateOfBirth+ " | " + address + " | " + town +
 				" | " + postcode + " | "  + telephone;
 	}
 	

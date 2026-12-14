@@ -62,7 +62,7 @@ public abstract class User implements Serializable {
 			return true;
 		}
 		return false;
-	}
+	}	
 
 	public abstract String getUserType();
 
@@ -71,7 +71,7 @@ public abstract class User implements Serializable {
 
 	public String getDetails() {
 
-		return userID + " | " + firstName + " | " + surname + " | " + maxBorrow + " | ";
+		return userID + " ] " + firstName + " | " + surname + " | " + maxBorrow + " | ";
 
 	}
 

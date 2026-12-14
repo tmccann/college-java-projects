@@ -22,4 +22,27 @@ public class CompactDisc extends Media {
 	public String getMediaType() {
 		return "cd";
 	}
+	
+	@Override
+	public void updateField(String key, String value) {
+		switch (key) {
+		case "runningTime":
+			this.runningTime = Integer.parseInt(value);
+			break;
+		case "cdType":
+			this.cdType = value;
+			break;
+		case "numberOfTracks":
+			this.numberOfTracks = Integer.parseInt(value);
+			break;
+		case "artist":
+			this.artist = value;
+		case "storageCaseType":
+			this.storageCaseType = value;
+		default:
+			super.updateField(key, value);
+
+		}
+	}
+
 }

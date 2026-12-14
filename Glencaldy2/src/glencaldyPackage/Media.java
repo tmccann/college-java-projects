@@ -1,6 +1,7 @@
 package glencaldyPackage;
 
 import java.util.LinkedHashMap;
+import java.util.concurrent.Flow.Publisher;
 
 public abstract  class Media {
 
@@ -33,6 +34,29 @@ public abstract  class Media {
 	public int getCostPrice() {
 		return costPrice;
 	}
+	
+	public String getDetails() {
+
+		return stockID+ " ] " + title + " | " + publisher + " | " + costPrice + " | ";
+
+	}
+	
+	public void updateField(String key, String value) {
+		switch(key) {
+		case "title":
+			this.title = value;
+			break;
+		case "publisher":
+			this.publisher = value;
+			break;
+		case "costPrice":
+			this.costPrice = Integer.parseInt(value);
+			break;
+		default:
+			System.out.println("unknown field " + key);		
+		}
+	}
 	public abstract String getMediaType();
 	
 }
+

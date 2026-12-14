@@ -35,9 +35,11 @@ public class Staff extends User {
 	}
 	
 
-	@Override
+	@Override 
 	public String getDetails() {
-		return "Staff[" + super.getDetails() + staffID + " | " + staffEmail + " | " + internalExtention + " | " + isAdmin;
+		
+		return  "[ " +  getUserType() + " " +  super.getDetails() + staffID + " | " + staffEmail + " | " + internalExtention + " | " + isAdmin;
+	
 	}
 
 }
