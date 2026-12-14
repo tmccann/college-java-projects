@@ -35,14 +35,8 @@ public class Member extends User {
 
 	}
 
-	@Override
-	public boolean canReserve() {
-		if(getMaxBorrow() > 0) {
-			return true;
-		}
-		return false;
-	}
 
+	
 	@Override
 	public boolean isAdmin() {
 		

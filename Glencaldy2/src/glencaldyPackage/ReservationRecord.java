@@ -30,6 +30,16 @@ public class ReservationRecord {
 		return fulfilledDate == null;
 	}
 
+	public User getUser() {
+		return user;
+	}
 	
+	public LocalDate getFulfilled() {
+		return fulfilledDate;
+	}
+	
+	public void setFulfilled() {
+		fulfilledDate = LocalDate.now();
+	}
 	
 }

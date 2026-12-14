@@ -1,5 +1,6 @@
 package glencaldyPackage;
 
+import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -12,6 +13,10 @@ import java.util.TreeMap;
 // ===== fields and constructors =====
 public class Controller {
 
+	// reusable display formats
+	private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+	private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("HH:mm");
+
 	// Objects the controller uses
 	private UserRegister register;
 	private User currentUser;
@@ -22,6 +27,7 @@ public class Controller {
 	private SessionLog sessionLog;
 	private Catalogue catalogue;
 	private ReservationLog reservationLog;
+	private LoanLog loanLog;
 
 	// current state of session
 	private boolean loggedIn;
@@ -38,7 +44,8 @@ public class Controller {
 		dataStore = new DataStore();
 		sessionLog = new SessionLog();
 		catalogue = new Catalogue();
-		reservationLog = new  ReservationLog();
+		reservationLog = new ReservationLog();
+		loanLog = new LoanLog();
 
 		// initial values
 		running = true;
@@ -242,13 +249,11 @@ public class Controller {
 			break;
 
 		case "2":
-			// TODO loan record
-			System.out.println("record loan");
+			recordLoan();
 			break;
 		case "3":
 
-			// TODO record return
-			System.out.println("record return");
+			
 			break;
 
 		case "4":
@@ -418,63 +423,57 @@ public class Controller {
 	}
 
 	// search catalogue
-	private void searchAndResrve() {	
-		//store result of search catalogue
+	private void searchAndResrve() {
+		// store result of search catalogue
 		ArrayList<Media> result = searchcatalogue();
-		//format result
-		LinkedHashMap<String,String> formattedResult = formatSearchResult(result);
-		if(result.size() == 0 ) {
+		// format result
+		LinkedHashMap<String, String> formattedResult = formatSearchResult(result);
+		if (result.size() == 0) {
 			userIO.showMessage("No result found");
 			return;
 		}
-		
+
 		userIO.showMenu(formattedResult);
-		//if user can reserve 
-		if(currentUser.canReserve()) {
-		//ask use to select the number of the media they wish to reserve
-		String userSelected = userIO.getInput("Enter the number of the item you wish to reserve");
-		while(!formattedResult.containsKey(userSelected)) {
-			userSelected = userIO.getInput("invalid selection please try again");
-		}
-		
-		//parse to inr and -1 so user selected number equals the index number
-		int selectedIndex = Integer.parseInt(userSelected) - 1;
-		Media selected = result.get(selectedIndex);
-		reserveMedia(selected);
-	
-		
-			
-		}else {
+		// if user can reserve
+		if (currentUser.canReserve()) {
+			// ask use to select the number of the media they wish to reserve
+			String userSelected = userIO.getInput("Enter the number of the item you wish to reserve");
+			while (!formattedResult.containsKey(userSelected)) {
+				userSelected = userIO.getInput("invalid selection please try again");
+			}
+
+			// parse to int and -1 so user selected number equals the index number
+			int selectedIndex = Integer.parseInt(userSelected) - 1;
+			Media selected = result.get(selectedIndex);
+			reserveMedia(selected);
+
+		} else {
 			return;
 		}
-		
-		
-		
-		
+
 	}
-	
+
 	private void reserveMedia(Media selectedMedia) {
 		String stockID = selectedMedia.getStockID();
-		String title = selectedMedia.getTitle(); 
-		if(reservationLog.isReserved(selectedMedia)) {
-			userIO.showMessage("sorry " + stockID + " " +  title + "is already reserved");
-		}else {
-			String message = "Reservation successful: " + title + " (" + stockID + "). Your reservation number is" ;
+		String title = selectedMedia.getTitle();
+		if (reservationLog.isReserved(selectedMedia)) {
+			userIO.showMessage("sorry " + stockID + " " + title + "is already reserved");
+		} else {
+			String message = "Reservation successful: " + title + " (" + stockID + "). Your reservation number is";
 			ReservationRecord record = reservationLog.addReservation(currentUser, selectedMedia);
-			message += record.getReservationID(); 
+			message += record.getReservationID();
 			userIO.showMessage(message);
-			
+
 		}
-				
-		
+
 	}
 
 	// TODO view load history
 	private void viewLoanHistory() {
-		
+
 	}
-	
-	private ArrayList<Media> searchcatalogue(){
+
+	private ArrayList<Media> searchcatalogue() {
 		// Ask for seach term
 		String searchTerm = userIO.getInput("Please insert a search term: ");
 		// store the results in an array(search in lowercase)
@@ -482,25 +481,25 @@ public class Controller {
 		return searchResult;
 	}
 
-	private LinkedHashMap<String,String>  formatSearchResult(ArrayList <Media> result) {
-		//create hashMap for passing to menu
-				LinkedHashMap<String,String> menuFormat = new LinkedHashMap<String, String>();
-				//use numbering for key
-				int count = 1;
-				//for each media in result 
-				for (Media media : result) {
-					//check if item reserved 
-					String reserved  = reservationLog.isReserved(media) ? "resavrved" :" available";
-					//extract id, title published and media type
-					String resultString = String.format("%-10s %-40s %-40s %-10s %s", media.getStockID(), media.getTitle(),
-							media.getPublisher(), media.getMediaType(), reserved);
-					//put into hashmap using count as the idea
-					menuFormat.put(String.valueOf(count), resultString);
-					//increment count
-					count++;}
-				return  menuFormat;
+	private LinkedHashMap<String, String> formatSearchResult(ArrayList<Media> result) {
+		// create hashMap for passing to menu
+		LinkedHashMap<String, String> menuFormat = new LinkedHashMap<String, String>();
+		// use numbering for key
+		int count = 1;
+		// for each media in result
+		for (Media media : result) {
+			// check if item reserved
+			String reserved = reservationLog.isReserved(media) ? "resavrved" : " available";
+			// extract id, title published and media type
+			String resultString = String.format("%-10s %-40s %-40s %-10s %s", media.getStockID(), media.getTitle(),
+					media.getPublisher(), media.getMediaType(), reserved);
+			// put into hashmap using count as the idea
+			menuFormat.put(String.valueOf(count), resultString);
+			// increment count
+			count++;
+		}
+		return menuFormat;
 	}
-
 
 //===== Admin: users =====
 
@@ -524,6 +523,97 @@ public class Controller {
 		Media currentItem = catalogue.createMedia(formType, answers);
 		userIO.showMessage(currentItem.getStockID());
 		menu.returnToMainMenu();
+	}
+
+	private void recordLoan() {
+
+		// find member
+		User foundUser = findUser();
+		if (foundUser== null) {
+			return;
+		}
+		if (!canBorrow(foundUser)) {
+			return;
+		}
+		Media selectedMedia = findItem();
+		if(selectedMedia == null) {
+			return;
+		}
+		// is there already an open loan on item
+		LoanRecord loan = loanLog.getOpenLoanForItem(selectedMedia);
+		// yes end
+		if (loan != null) {
+			userIO.showMessage(selectedMedia.getStockID() + " is already on loan");
+			return;
+		}
+
+		// is it already reserved and not by
+		ReservationRecord reservation = reservationLog.getOpenReservations(selectedMedia);
+
+		if (reservation != null && reservation.getUser() != foundUser) {
+
+			userIO.showMessage(selectedMedia.getStockID() + " is resrved by another member");
+			return;
+		}
+
+		// record loan
+		LoanRecord loanRecord = loanLog.addLoan(foundUser, selectedMedia);
+		// display success message
+		userIO.showMessage("Loan " + loanRecord.getLoanID() + ": " + selectedMedia.getTitle() + " loaned to "
+				+ foundUser.getUserID() + " due back " + loanRecord.getDueDate().format(DATE_FORMAT));
+		//if item is reserved by foundUser close reservation
+		if(reservation != null ) {
+			
+			reservation.setFulfilled();
+			userIO.showMessage("reservation " + reservation.getReservationID() + " closed " + reservation.getFulfilled().format(DATE_FORMAT));
+		}
+			
+	}
+
+	private User findUser() {
+		// ask for usersID
+		String userIDInput = userIO.getInput("Enter the members user ID");
+		// find user
+		User foundUser = register.findUser(userIDInput);
+		// if not found end
+		if (foundUser == null) {
+			// user not found message and return
+			userIO.showMessage("user with ID: " + userIDInput + " not found");
+		}
+		return foundUser;
+	}
+
+	private boolean canBorrow(User user) {
+		if (!user.canBorrow()) {
+			// message and return
+			userIO.showMessage(user.getUserID() + " is a casual member and cant borrow items");
+
+			return false;
+		} else {
+			// get open loans
+			ArrayList<LoanRecord> openLoans = loanLog.getAllOpenLoans(user);
+			// get max borrow
+			int maxBorrow = user.getMaxBorrow();
+			if (maxBorrow - openLoans.size() == 0) {
+				userIO.showMessage(user.getUserID() + " has reached their limit of " + maxBorrow);
+				return false;
+			}
+		}
+		return true;
+	}
+
+	private Media findItem() {
+		// ask for item wish to borrow
+		String stockID = userIO.getInput("Enter stockID of the item");
+		// find item by stock id
+		Media selectedMedia = catalogue.findMedia(stockID);
+		// doesn't exist
+		if (selectedMedia == null) {
+			// display item not found
+			userIO.showMessage("No item found with stock ID:" + stockID);
+			return selectedMedia;
+		}
+		return selectedMedia;
 	}
 
 //===== Helpers =====

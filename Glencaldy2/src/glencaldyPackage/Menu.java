@@ -22,7 +22,7 @@ public class Menu {
 		menuTitle = new LinkedHashMap<String, String>();
 		
 		menuTitle.put("mainMenuOptions", "Main menu");
-		menuTitle.put("manageUsers", "User Management");
+		menuTitle.put("manageUsers", "User and LoanManagement");
 		menuTitle.put("manageStock", "Stock Management");
 		menuTitle.put("userType", "User Type");
 		menuTitle.put("stockType", "User Type");
@@ -48,7 +48,7 @@ public class Menu {
 
 		// if the user is admin have manage stock and manage user the menu
 		if (isAdmin) {
-			mainMenuOptions.put("7", "Manage Users");
+			mainMenuOptions.put("7", "Manage Users and Loans");
 			mainMenuOptions.put("8", "Manage Stock"); // for testing only
 		}
 		mainMenuOptions.put("9", "logout");

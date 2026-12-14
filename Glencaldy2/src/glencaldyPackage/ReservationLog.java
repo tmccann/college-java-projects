@@ -27,22 +27,27 @@ public class ReservationLog {
 		String reservationID = "T" + String.format("%08d", records.size() + 1);
 
 		return reservationID;
-
 	}
+	
 
 	public ReservationRecord findRecord(String reservationID) {
 		ReservationRecord record = records.get(reservationID);
 		return record;
 	}
-
-	public boolean isReserved (Media selectedMedia) {
-
+	
+	public ReservationRecord getOpenReservations(Media selectedMedia) {
 		for (ReservationRecord record : records.values()) {
 			if (record.getMedia() == selectedMedia && record.isOpen()) {
-				return true;
+				return record;
 			}
 		}
-		return false;
+		return null;
 	}
 
+	public boolean isReserved(Media selectedMedia) {
+
+		return getOpenReservations(selectedMedia) != null;
+	}
+
+	
 }

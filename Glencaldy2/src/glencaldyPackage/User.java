@@ -47,10 +47,25 @@ public abstract class User implements Serializable {
 	public void changePassword(String typedPassword) {
 		this.password = typedPassword;
 	}
+	
+
+	public boolean canReserve() {
+		if(getMaxBorrow() > 0) {
+			return true;
+		}
+		return false;
+	}
+	
+
+	public boolean canBorrow() {
+		if(getMaxBorrow() > 0) {
+			return true;
+		}
+		return false;
+	}
 
 	public abstract String getUserType();
 
-	public abstract boolean canReserve();
 
 	public abstract boolean isAdmin();
 

@@ -27,18 +27,13 @@ public class Staff extends User {
 	}
 
 	@Override
-	public boolean canReserve() {
-		// TODO Auto-generated method stub
-		return true;
-	}
-
-	@Override
 	public boolean isAdmin() {
 		if (isAdmin) {
 			return true;
 		}
 		return false;
 	}
+	
 
 	@Override
 	public String getDetails() {
