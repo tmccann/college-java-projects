@@ -48,7 +48,7 @@ public class Menu {
 		
 		mainMenuOptions.put("3", "View Login History");
 		if(canReserve) {
-			mainMenuOptions.put("4",  "Veiw Loan History");
+			mainMenuOptions.put("4",  "View Loan History");
 
 		}
 	

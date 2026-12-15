@@ -11,13 +11,13 @@ public class Journal extends Media {
 	private LocalDate dateOfIssue;
 	private String subjectArea;
 	private int numberOfPages;
-	
+
 	
 	public Journal(String stockID, LinkedHashMap<String, String> answers) {
 		super(stockID,answers);
 		this.issn = answers.get("issn");
 		this.issueNumber = Integer.parseInt(answers.get("issueNumber"));
-		this.dateOfIssue =  LocalDate.parse(answers.get("dateOfIssue"), DateTimeFormatter.ofPattern("dd/MM/uuuu"));
+		this.dateOfIssue =  LocalDate.parse(answers.get("dateOfIssue"), DateTimeFormatter.ofPattern("dd/MM/yyyy"));
 		this.subjectArea = answers.get("subjectArea");
 		this.numberOfPages = Integer.parseInt(answers.get("numberOfPages"));
 	}
@@ -37,7 +37,7 @@ public class Journal extends Media {
 			this.issueNumber = Integer.parseInt(value);
 			break;
 		case "dateOfIssue":
-			this.dateOfIssue = LocalDate.parse(value, DateTimeFormatter.ofPattern("dd/MM/uuuu"));
+			this.dateOfIssue = LocalDate.parse(value, DateTimeFormatter.ofPattern("dd/MM/yyyy"));
 			break;
 		case "subjectArea":
 			this.subjectArea = value;
@@ -51,10 +51,11 @@ public class Journal extends Media {
 		}
 	}
 	
+
 	@Override 
 	public String getDetails() {
-		
+	
 		return  "[ " +  getMediaType() + " " +  super.getDetails() + issn + " | " + issueNumber
-				+ " | " + dateOfIssue + " | " + subjectArea + " | " + numberOfPages;
+				+ " | " + dateOfIssue.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) + " | " + subjectArea + " | " + numberOfPages;
 	}
 }

@@ -31,7 +31,6 @@ public class Form {
 	}
 
 	public LinkedHashMap<String, String> selectForm(String formType) {
-		System.out.println(formType);
 		if (formType.equals("member") || formType.equals("staff")) {
 			getUserDetails(formType);
 

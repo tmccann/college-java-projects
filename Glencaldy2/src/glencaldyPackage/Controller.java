@@ -502,7 +502,7 @@ public class Controller {
 		// for each media in result
 		for (Media media : result) {
 			// check if item reserved
-			String reserved = reservationLog.isReserved(media) ? "resavrved" : "available";
+			String reserved = reservationLog.isReserved(media) ? "reserved" : "available";
 			// extract id, title published and media type
 			String resultString = String.format("%-8s %-40s %-40s %-10s %s", media.getStockID(), media.getTitle(),
 					media.getPublisher(), media.getMediaType(), reserved);
@@ -578,7 +578,7 @@ public class Controller {
 		// get required details for form passing in form type
 		LinkedHashMap<String, String> answers = form.selectForm(formType);
 		Media currentItem = catalogue.createMedia(formType, answers);
-		userIO.showMessage(currentItem.getStockID());
+		userIO.showMessage(currentItem.getMediaType() + " " + currentItem.getStockID() + " " + currentItem.getTitle() + " " + "added to stock");
 		menu.returnToMainMenu();
 	}
 
@@ -609,7 +609,7 @@ public class Controller {
 
 		if (reservation != null && reservation.getUser() != foundUser) {
 
-			userIO.showMessage(selectedMedia.getStockID() + " is resrved by another member");
+			userIO.showMessage(selectedMedia.getStockID() + " is reserved by another member");
 			return;
 		}
 
