@@ -27,7 +27,7 @@ public class Menu {
 		menuTitle.put("manageUsers", "User and Loan Management");
 		menuTitle.put("manageStock", "Stock Management");
 		menuTitle.put("userType", "User Type");
-		menuTitle.put("stockType", "User Type");
+		menuTitle.put("stockType", "Stock Type");
 		
 
 	}
@@ -109,7 +109,7 @@ public class Menu {
 		case "userType":
 			currentMenu = numberOptions(userType);
 			currentMenuType = "userType";
-			
+			break;
 		case "stockType":
 			currentMenu = numberOptions(stockType);
 			currentMenuType = "stockType";

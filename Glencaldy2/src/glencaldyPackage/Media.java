@@ -15,7 +15,8 @@ public abstract  class Media {
 		this.stockID = stockID;
 		this.title = answers.get("title");
 		this.publisher = answers.get("publisher");
-		this.costPrice = Integer.parseInt(answers.get("costPrice"));
+		this.costPrice = (int) Math.round(Double.parseDouble(answers.get("costPrice")) * 100);
+	
 
 	}
 

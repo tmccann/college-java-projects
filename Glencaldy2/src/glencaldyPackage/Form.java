@@ -20,6 +20,7 @@ public class Form {
 	private String[] journal = { "issn", "issue number", "date of issue", "subject area", "number of pages" };
 	private String[] video = { "running time", "video format", "genre", "storage case type" };
 	private String[] compactDisc = { "running time", "cd type", "number of tracks", "artist", "storage case type" };
+
 	private UserIO userIO;
  
 	public Form(UserIO userIO) {
@@ -41,7 +42,7 @@ public class Form {
 	}
 
 	public void getUserDetails(String formType) {
-		String prompt = "Enter the user's";
+		String prompt = "Enter the user's ";
 		answers.clear();
 		askQuestions(userBase, prompt);
 		if (formType.equals("member") || formType.equals("casual")) {
@@ -108,24 +109,36 @@ public class Form {
 	public void askQuestions(String[] questions, String prompt) {
 		String questionToKey;
 		String answer;
+	
+	
 		for (String question : questions) {
-			// isDmin works as a key but need clearer question
+			// isAdmin works as a key but need clearer question
 			if (question.equals("isAdmin")) {
 				answer = userIO.getInput("Is the new user an admin? (yes/no)");
 				while (!answer.equals("yes") && !answer.equals("no")) {
 					answer = userIO.getInput("Invalid please enter yes or no");
 				}
 			} else {
+				if(question.contains("date")) {
+					answer = userIO.getInput(prompt + question  +  "(dd/mm/yyyy)");
+				}else {
 				answer = userIO.getInput(prompt + question);
+				}
 			}
 			while (answer.length() == 0) {
 				userIO.showMessage("invalid input");
 				answer = userIO.getInput(prompt + question);
 			}
-			while (question.contains("date") && !isValidDate(answer)) {
-				userIO.showMessage("invalid input");
-				answer = userIO.getInput(prompt + question);
+			while((question.contains("number") || question.contains("time")) && !isValidNumber(answer)){
+				answer = userIO.getInput("Invalid input please enter a whole number (no letter or decimals)");
 			}
+			while(question.contains("cost") && !isValidPrice(answer)) {
+				answer = userIO.getInput("Invalid input please enter price in pounds e.g. 15.99");
+			}
+			while (question.contains("date") && !isValidDate(answer)) {
+
+					answer = userIO.getInput("Invalid input please enter date using dd/mm/yyyy format");
+				}
 			if (question.contains(" ")) {
 				questionToKey = formatKey(question);
 			} else {
@@ -154,5 +167,18 @@ public class Form {
 		} catch (DateTimeParseException e) {
 			return false;
 		}
+	}
+	
+	public static boolean isValidNumber(String num) {
+		try {
+			Integer.parseInt(num);
+			return true;
+		}catch(NumberFormatException e){
+			return false;
+		}
+	}
+	
+	public static boolean isValidPrice(String text) {
+		   return text.matches("\\d+(\\.\\d{1,2})?");
 	}
 }
