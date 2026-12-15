@@ -2,6 +2,7 @@ package glencaldyPackage;
 
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.TreeMap;
 
@@ -68,18 +69,23 @@ public class UserRegister implements Serializable {
 	public TreeMap<String, User> getUsers() {
 		return users;
 	}
+	
+	public ArrayList<User> getAllUsers() {
 
-	public String getAllUsersDetails() {
-		String data = "";
-		
-		//iterates over the tree handing over the object inside 
-		//in this case the user object 
-		for (User user : users.values()) {
-			//get userDetauls
-			data += user.getDetails() + "\n";
-		}
-		return data;
+		return new  ArrayList<User>(users.values());
 	}
+
+//	public String getAllUsersDetails() {
+//		String data = "";
+//		
+//		//iterates over the tree handing over the object inside 
+//		//in this case the user object 
+//		for (User user : users.values()) {
+//			//get userDetauls
+//			data += user.getDetails() + "\n";
+//		}
+//		return data;
+//	}
 
 	@Override
 	public String toString() {

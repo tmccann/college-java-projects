@@ -68,5 +68,12 @@ public class Catalogue {
 		}
 		return searchResult;
 	}
+	
 
+	public ArrayList<Media> getAllMedia() {
+
+		return new  ArrayList<Media>(media.values());
+	}
+
+	
 }

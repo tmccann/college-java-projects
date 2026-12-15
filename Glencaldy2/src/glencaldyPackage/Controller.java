@@ -3,10 +3,8 @@ package glencaldyPackage;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Set;
 import java.util.TreeMap;
 
 //controls the flow of the application
@@ -16,10 +14,9 @@ import java.util.TreeMap;
 public class Controller {
 
 	// reusable display formats
-	private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd/MM/uuuu");
+	private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 	private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("HH:mm");
-	private static final String USER_LAYOUT = "%-20s %-20s %-20s %-20s";
-
+	private static final String USER_LAYOUT = "%-6s %-12s %-12s %-8s";
 	// Objects the controller uses
 	private UserRegister register;
 	private User currentUser;
@@ -61,7 +58,7 @@ public class Controller {
 		}
 		System.out.println(
 				"-------------------------------List of persistent users for prototype only---------------------------------------------------");
-		System.out.println(register.getAllUsersDetails());
+		getAllUsers();
 		System.out.println(
 				"-----------------------------------------------------------------------------------------------------------------------------");
 		TestData.loadMedia(catalogue);
@@ -260,8 +257,7 @@ public class Controller {
 			break;
 
 		case "4":
-			// TODO show all users
-			userIO.showMessage(register.toString());
+			getAllUsers();
 			break;
 
 		case "5":
@@ -282,13 +278,12 @@ public class Controller {
 			// TODO add new Stock
 			menu.buildNumberedMenu("stockType");
 			break;
-		// TODO edit stock item
 		case "2":
 			editExistingStock();
 			break;
 		// TODO list all stock items
 		case "3":
-			System.out.println("List all stock");
+			listAllMedia();
 			break;
 
 		case "4":
@@ -362,13 +357,13 @@ public class Controller {
 			userIO.showMessage("Password not changed");
 			return;
 		}
-		// initialize count for 3 tries
+		// Initialise count for 3 tries
 		int count = 1;
 		// prompt user for new password
 		String typedPassword1 = userIO.getInput("Please input new password");
 		// prompt to retype password
 		String typedPasswod2 = userIO.getInput("Please re-enter new password");
-		// Initialize count
+		// Initialise count
 		// give the user 3 attempts to get both matching and avoid getting stuck
 		while (count < 3 && !typedPassword1.equals(typedPasswod2)) {
 			// increment count
@@ -396,10 +391,10 @@ public class Controller {
 
 	private void viewLoginHistory() {
 		TreeMap<String, SessionRecord> usersSession = sessionLog.getAllUserSessions(currentUser);
-		// format time to show hours and minutes only
-		DateTimeFormatter timeFormat = DateTimeFormatter.ofPattern("HH:mm");
-		// format date
-		DateTimeFormatter dateFormat = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+//		// format time to show hours and minutes only
+//		DateTimeFormatter timeFormat = DateTimeFormatter.ofPattern("HH:mm");
+//		// format date
+//		DateTimeFormatter dateFormat = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 		// format string for better layout
 		String layout = "%-15s %-15s %-8s\n";
 		// display header that includes user id and first name
@@ -408,17 +403,16 @@ public class Controller {
 		String recordsString = String.format(layout, "Date", "login Time", "Logout Time");
 		// iterate over each record getting login and out time
 		for (SessionRecord record : usersSession.values()) {
-
 //			String sessionID = record.getSessionID();
-			String loginDate = record.getLogInDate().format(dateFormat);
-			String loginTime = record.getLogInTime().format(timeFormat);
+			String loginDate = record.getLogInDate().format(DATE_FORMAT);
+			String loginTime = record.getLogInTime().format(TIME_FORMAT);
 			LocalTime logOutTime = record.getLogOutTime();
 			if (logOutTime == null) {
 				recordsString += String.format(layout, loginDate, loginTime, "active");
 
 			} else {
 
-				recordsString += String.format(layout, loginDate, loginTime, logOutTime.format(timeFormat));
+				recordsString += String.format(layout, loginDate, loginTime, logOutTime.format(TIME_FORMAT));
 			}
 
 		}
@@ -492,9 +486,9 @@ public class Controller {
 		// for each media in result
 		for (Media media : result) {
 			// check if item reserved
-			String reserved = reservationLog.isReserved(media) ? "resavrved" : " available";
+			String reserved = reservationLog.isReserved(media) ? "resavrved" : "available";
 			// extract id, title published and media type
-			String resultString = String.format("%-10s %-40s %-40s %-10s %s", media.getStockID(), media.getTitle(),
+			String resultString = String.format("%-8s %-40s %-40s %-10s %s", media.getStockID(), media.getTitle(),
 					media.getPublisher(), media.getMediaType(), reserved);
 			// put into hashmap using count as the idea
 			menuFormat.put(String.valueOf(count), resultString);
@@ -548,6 +542,17 @@ public class Controller {
 			}
 		}
 		return true;
+	}
+	
+	private void getAllUsers () {
+		
+		ArrayList<User> allUsers = register.getAllUsers();
+		String result = String.format(USER_LAYOUT + "\n", "ID", "FirstName", "SurName", "Type");
+		for(User user: allUsers) {
+			result += String.format(USER_LAYOUT + "\n",user.getUserID(), user.getFirstName(), user.getsurname(), user.getUserType());
+		}
+		
+		userIO.showMessage(result);
 	}
 
 //===== Admin: stock =====
@@ -635,6 +640,7 @@ public class Controller {
 		}
 
 	}
+	
 
 		private void editExistingStock() {
 			// fin item to be edited
@@ -675,6 +681,11 @@ public class Controller {
 			selectedMedia.updateField(key, newValue);
 		}
 		
+	
+		private void listAllMedia() {
+			
+			userIO.showMenu(formatSearchResult(catalogue.getAllMedia()));
+		}
 
 	private Media findItem() {
 		// ask for item wish to borrow

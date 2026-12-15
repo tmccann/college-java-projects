@@ -43,8 +43,8 @@ public class UserIO {
 		Set<String> keys = menu.keySet();
 		// for each key get its value
 		for (String key : keys) {
-			// display key value pair
-			System.out.println(key + ": " + menu.get(key));
+			// display key value pair)
+			System.out.println(String.format("%3s: %s", key, menu.get(key)));
 
 		}
 		// extra lines for consistent formatting
