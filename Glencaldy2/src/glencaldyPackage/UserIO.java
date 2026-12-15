@@ -27,6 +27,11 @@ public class UserIO {
 		System.out.println("");
 		return input;
 	}
+	
+	// prints a line with no blank line after, for table headers
+	public void showLine(String text) {
+	    System.out.println(text);
+	}
 
 	// display a message to user, a blank line added for consistent format
 	public void showMessage(String outputMessage) {

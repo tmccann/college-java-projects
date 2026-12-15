@@ -1,7 +1,6 @@
 package glencaldyPackage;
 
 
-import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 
@@ -13,7 +12,7 @@ public class Menu {
 	private LinkedHashMap<String, String> menuTitle;
 	private List<String> manageUserOptions = List.of("Add new user", "Record loan", "Record return", "List all users", "back" );
 	private List<String> manageStockOptions = List.of( "Add new stock item", "Edit stock item", "List all stock", "back" );
-	private List<String>  userType =List.of("casual", "full", "staff", "admin" );
+	private List<String>  userType =List.of("casual", "full", "staffI just need causl ful " );
 	private List<String> stockType= List.of("book", "journal", "video", "cd");
 	private String currentMenuType;
 
