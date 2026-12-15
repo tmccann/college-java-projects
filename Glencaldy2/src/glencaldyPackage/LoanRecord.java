@@ -34,10 +34,17 @@ public class LoanRecord {
 	public String getLoanID() {
 		return loanID;
 	}
+	
+	public User getUser() {
+		return user;
+	}
 	public boolean isOpen() {
 		return returnedDate == null;
 	}
 	
+	public LocalDate getStartDate() {
+		return startDate;
+	}
 	public LocalDate getDueDate() {
 		return dueDate;
 	}
@@ -45,6 +52,10 @@ public class LoanRecord {
 	public LocalDate getReturnDate () {
 		return returnedDate;
 	}
+
+
+
+
 
 
 

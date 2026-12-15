@@ -51,10 +51,22 @@ public class LoanLog {
 		return openLoans;
 	}
 	
+	public ArrayList<LoanRecord> getAllLoans(User user){
+		 ArrayList<LoanRecord>  records =new ArrayList<LoanRecord>();
+		for(LoanRecord record: loanRecords.values()) {
+			if(record.getUser() == user) {
+				records.add(record);
+			}
+		}
+		return records;
+	}
+	
 	public boolean isLoaned(Media selectedMedia) {
 
 		return getOpenLoanForItem(selectedMedia) != null;
 	}
+	
+	
 
 
 }

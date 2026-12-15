@@ -133,6 +133,31 @@ public class TestData {
 		catalogue.createMedia("cd", compactDiskDetails("piano relaxation","calm sounds","799","61","audio","12","ewan murray","slim case"));
 		
 	}
+	
+	// loans: open, returned and another member's, to test loan history
+	public static void loadLoans(LoanLog loanLog, UserRegister register, Catalogue catalogue) {
+	    User sarah = register.findUser("T005");   // full member
+	    User fiona = register.findUser("T006");   // full member
+	    User john  = register.findUser("T002");   // staff
+
+	    loanLog.addLoan(sarah, catalogue.findMedia("S00001"));
+	    loanLog.addLoan(sarah, catalogue.findMedia("S00004"));
+	    LoanRecord returned = loanLog.addLoan(sarah, catalogue.findMedia("S00007"));
+	    returned.setReturnDate();                  // one returned loan in sarah's history
+
+	    loanLog.addLoan(fiona, catalogue.findMedia("S00010"));   // must not appear in sarah's history
+	    loanLog.addLoan(john, catalogue.findMedia("S00002"));
+	}
+
+	// past logins, so login history has more than the current session
+	public static void loadSessions(SessionLog sessionLog, UserRegister register) {
+	    User sarah = register.findUser("T005");
+	    User fiona = register.findUser("T006");
+
+	    sessionLog.addSession(sarah).setLogOutTime();
+	    sessionLog.addSession(sarah).setLogOutTime();
+	    sessionLog.addSession(fiona).setLogOutTime();
+	}
 
 	
 	

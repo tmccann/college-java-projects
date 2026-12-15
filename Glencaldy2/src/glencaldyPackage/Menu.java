@@ -47,7 +47,11 @@ public class Menu {
 		mainMenuOptions.put("2", "Change Password");
 		
 		mainMenuOptions.put("3", "View Login History");
+		if(canReserve) {
+			mainMenuOptions.put("4",  "Veiw Loan History");
 
+		}
+	
 		// if the user is admin have manage stock and manage user the menu
 		if (isAdmin) {
 			mainMenuOptions.put("7", "Manage Users and Loans");

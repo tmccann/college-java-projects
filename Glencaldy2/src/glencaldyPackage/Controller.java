@@ -17,6 +17,7 @@ public class Controller {
 	private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 	private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("HH:mm");
 	private static final String USER_LAYOUT = "%-6s %-12s %-12s %-8s";
+	private static final String LOAN_LAYOUT = "%-10s %-35s %-12s %-12s %-12s";
 	// Objects the controller uses
 	private UserRegister register;
 	private User currentUser;
@@ -56,12 +57,15 @@ public class Controller {
 			TestData.loadUsers(register);
 			saveUsers();
 		}
+		TestData.loadMedia(catalogue);
+		TestData.loadLoans(loanLog, register, catalogue);
+		TestData.loadSessions(sessionLog, register);
 		System.out.println(
 				"-------------------------------List of persistent users for prototype only---------------------------------------------------");
 		getAllUsers();
 		System.out.println(
 				"-----------------------------------------------------------------------------------------------------------------------------");
-		TestData.loadMedia(catalogue);
+		
 	}
 
 //===== Main loop =====
@@ -207,6 +211,10 @@ public class Controller {
 
 		case "3":
 			viewLoginHistory();
+			break;
+			
+		case "4":
+			viewLoanHistory();
 			break;
 
 		case "7":
@@ -467,7 +475,15 @@ public class Controller {
 
 	// TODO view load history
 	private void viewLoanHistory() {
-
+		ArrayList<LoanRecord> allLoans = loanLog.getAllLoans(currentUser);
+		String result = String.format(LOAN_LAYOUT + "\n", "Loan ID", "Title", "Loaned", "Due", "Returned" );
+		for(LoanRecord loan : allLoans) {
+			String returned = loan.getReturnDate() == null ? "on loan" : loan.getReturnDate().format(DATE_FORMAT);
+			result += String.format(LOAN_LAYOUT + "\n",loan.getLoanID(), loan.getMedia().getTitle(), loan.getStartDate().format(DATE_FORMAT), 
+					loan.getDueDate().format(DATE_FORMAT), returned);
+		}
+		
+		userIO.showMessage(result);
 	}
 
 	private ArrayList<Media> searchcatalogue() {
@@ -555,6 +571,7 @@ public class Controller {
 		userIO.showMessage(result);
 	}
 
+	
 //===== Admin: stock =====
 
 	private void addStock(String formType) {
