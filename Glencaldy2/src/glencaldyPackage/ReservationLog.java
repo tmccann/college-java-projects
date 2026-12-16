@@ -3,11 +3,13 @@ package glencaldyPackage;
 import java.io.Serializable;
 import java.util.TreeMap;
 
+
+
 public class ReservationLog implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	// TreeMap used over hashMap as it keeps the list order in tack
+	//record stored in tree map to preserve order by ID
 	private TreeMap<String, ReservationRecord> records;
 
 	public ReservationLog() {
@@ -15,7 +17,8 @@ public class ReservationLog implements Serializable {
 		records = new TreeMap<String, ReservationRecord>();
 
 	}
-
+	
+	
 	public ReservationRecord addReservation(User user, Media media) {
 		String reservationID = generateID();
 		// generate a unique ID for a new user
@@ -24,7 +27,7 @@ public class ReservationLog implements Serializable {
 		return newReservation;
 	}
 
-	// generate ID private method as only used by ReservationLog
+	//only addReservation needs it. size() + 1 is safe because sessions are never deleted
 	private String generateID() {
 
 		String reservationID = "T" + String.format("%08d", records.size() + 1);

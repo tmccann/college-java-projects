@@ -5,6 +5,7 @@ import java.util.LinkedHashMap;
 //a type of Media for books; holds the attributes only a book has and passes the shared ones up to Media
 public class Book extends Media {
 	
+	
 	private static final long serialVersionUID = 1L;
 	
 	//The attributes  that only Book can create, update and store

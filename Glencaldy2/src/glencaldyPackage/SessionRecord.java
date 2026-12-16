@@ -4,6 +4,8 @@ import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+
+//stores when a user logs in and out 
 public class SessionRecord implements Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -18,6 +20,7 @@ public class SessionRecord implements Serializable {
 		
 		this.sessionID = sessionID;
 		this.user = user;
+		//Automatically populate on instance creation
 		this.logInDate = LocalDate.now();
 		this.logInTime = LocalTime.now();
 
@@ -40,6 +43,7 @@ public class SessionRecord implements Serializable {
 		return logInTime;
 	}
 	
+	//null until user logs out, so null reply mean user is still active
 	public LocalTime getLogOutTime() {
 		return logOutTime;
 	}

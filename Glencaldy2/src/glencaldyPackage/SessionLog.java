@@ -3,6 +3,7 @@ package glencaldyPackage;
 import java.io.Serializable;
 import java.util.TreeMap;
 
+//creates and stores all session records. finds users session record for login history
 public class SessionLog implements Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -15,19 +16,21 @@ public class SessionLog implements Serializable {
 		
 	}
 	
+	
+	// creates a session with a new ID and returns so it can be used to record logout later
 	public SessionRecord addSession(User user) {
 		String sessionID = generateID();
-		// generate a unique ID for a new user
+	
 		SessionRecord newSession  = new SessionRecord(sessionID, user);
 		sessionRecords.put(sessionID, newSession);
 		return newSession;
 		
 	}
 	
-	// generate ID private method as only used by ReservationLog
+	//only addSession needs it. size() + 1 is safe because sessions are never deleted
 	private String generateID() {
 
-		String sessionID = "S" + String.format("%08d", sessionRecords.size() + 1);
+		String sessionID = "LG" + String.format("%08d", sessionRecords.size() + 1);
 
 		return sessionID;
 
@@ -38,6 +41,8 @@ public class SessionLog implements Serializable {
 		return sessionRecord;
 	}
 	
+	
+	//searches record and return any that belong to the user
 	public TreeMap<String, SessionRecord> getAllUserSessions(User user){
 		//create treeMao to store records
 		TreeMap<String, SessionRecord> records = new TreeMap<String, SessionRecord>();

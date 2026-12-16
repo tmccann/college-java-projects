@@ -8,14 +8,17 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.TreeMap;
 
+//saves and loads all library data to one file (library.ser
 public class DataStore {
-
+	 
+	
+	
 	public DataStore() {
 
 	}
 
 	
-	//save data to file
+	//saves everything in one go so a links between classes survive
 	public void saveData(LibraryData data) {
 
 		try {
@@ -25,6 +28,7 @@ public class DataStore {
 			objOut.writeObject(data);
 			objOut.close();
 			fileOut.close();
+			//testing only confirms each save visually 
 			System.out.println("Data Saved");
 
 		} catch (IOException e1) {
@@ -33,7 +37,7 @@ public class DataStore {
 		}
 	}
 
-	// load data from file
+	//return null if no data 
 	public LibraryData loadData() {
 		
 		LibraryData data = null;

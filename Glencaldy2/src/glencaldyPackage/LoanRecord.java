@@ -4,6 +4,9 @@ import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+//stores loanId,user and media when a loan is successful 
+//loans last for 10 days
+
 public class LoanRecord implements Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -12,7 +15,6 @@ public class LoanRecord implements Serializable {
 	private User user;
 	private Media media;
 	private LocalDate startDate;
-	private LocalDate dueDate;
 	private LocalDate returnedDate;
 
 	public LoanRecord(String loanID, User user, Media media) {
@@ -20,7 +22,6 @@ public class LoanRecord implements Serializable {
 		this.user = user;
 		this.media = media;
 		this.startDate = LocalDate.now();
-		this.dueDate = startDate.plusDays(10);
 	}
 	
 	
@@ -35,6 +36,7 @@ public class LoanRecord implements Serializable {
 		return media;
 	}
 	
+	
 	public String getLoanID() {
 		return loanID;
 	}
@@ -42,6 +44,8 @@ public class LoanRecord implements Serializable {
 	public User getUser() {
 		return user;
 	}
+	
+	//return date of null mean item is still on loan
 	public boolean isOpen() {
 		return returnedDate == null;
 	}
@@ -49,8 +53,10 @@ public class LoanRecord implements Serializable {
 	public LocalDate getStartDate() {
 		return startDate;
 	}
+	
+	//calculated not stored  start date  plus 10
 	public LocalDate getDueDate() {
-		return dueDate;
+		return startDate.plusDays(10);
 	}
 	
 	public LocalDate getReturnDate () {

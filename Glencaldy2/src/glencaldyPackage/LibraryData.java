@@ -2,10 +2,13 @@ package glencaldyPackage;
 
 import java.io.Serializable;
 
+
+//holds everything that get saved (users,stock,loans,reservations and session) as one object ensure link between classes survive
+
 public class LibraryData implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-
+	
 	private UserRegister register;
 	private Catalogue catalogue;
 	private LoanLog loanLog;
