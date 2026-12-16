@@ -2,7 +2,7 @@ package glencaldyPackage;
 
 import java.util.LinkedHashMap;
 
-//creates a book from form answers, media fills it fields first then book add its own
+//a type of Media for book holds the attributes only a book has and passes the shared ones up to Media
 public class Book extends Media {
 	
 	

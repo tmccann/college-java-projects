@@ -2,7 +2,7 @@ package glencaldyPackage;
 
 import java.util.LinkedHashMap;
 
-//creates a compact disc from form answers, media fills it fields first then compact disc add its own
+//a type of Media for compact disc holds the attributes only a compact disc has and passes the shared ones up to Media
 public class CompactDisc extends Media {
 
 	private static final long serialVersionUID = 1L;
@@ -13,8 +13,8 @@ public class CompactDisc extends Media {
 	private String artist;
 	private String storageCaseType;
 
-	/// creates a compact disc from form answers, media fills it fields first then
-	/// journal add its own
+	// creates a compact disc from form answers, media fills it fields first then
+	// compact disc  add its own
 	public CompactDisc(String stockID, LinkedHashMap<String, String> answers) {
 
 		super(stockID, answers);
@@ -66,8 +66,8 @@ public class CompactDisc extends Media {
 	@Override
 	public String getDetails() {
 
-		return "[ " + getMediaType() + " " + super.getDetails() + runningTime + " | " + cdType + " | "
-				+ Integer.toString(runningTime) + " | " + artist  + " | " + storageCaseType
+		return "[ " + getMediaType() + " " + super.getDetails() + Integer.toString(runningTime) + " | " + cdType + " | "
+				+ Integer.toString(numberOfTracks) + " | " + artist  + " | " + storageCaseType;
 	}
 
 }

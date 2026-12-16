@@ -3,7 +3,7 @@ package glencaldyPackage;
 
 import java.util.LinkedHashMap;
 
-//creates a video from form answers, media fills it fields first then video add its own
+//a type of Media for video holds the attributes only a video has and passes the shared ones up to Media
 public class Video extends Media {
 
 	private static final long serialVersionUID = 1L;
@@ -13,7 +13,7 @@ public class Video extends Media {
 	private String genre;
 	private String storageCaseType;
 
-	/// creates a video from form answers, media fills it fields first then journal
+	/// creates a video from form answers, media fills it fields first then video
 	/// add its own
 	public Video(String stockID, LinkedHashMap<String, String> answers) {
 		super(stockID, answers);
@@ -25,7 +25,7 @@ public class Video extends Media {
 		this.storageCaseType = answers.get("storageCaseType");
 	}
 
-	// identifies the item as a journal, as multiple format could share a title
+	// identifies the item as a video, as multiple format could share a title
 	// tells Form which fields to show when editing
 	public String getMediaType() {
 		return "video";
@@ -46,6 +46,7 @@ public class Video extends Media {
 		case "storageCaseType":
 			this.storageCaseType = value;
 			// Attributes that belong to media are passed up to be changed
+			break;
 		default:
 			super.updateField(key, value);
 

@@ -5,7 +5,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.LinkedHashMap;
 
 //a type of Media for journal holds the attributes only a journal has and passes the shared ones up to Media
-
 public class Journal extends Media {
 
 	private static final long serialVersionUID = 1L;
@@ -17,7 +16,7 @@ public class Journal extends Media {
 	private String subjectArea;
 	private int numberOfPages;
 
-	// creates a journal from form answers, media fills it fields first then book
+	// creates a journal from form answers, media fills it fields first then journal
 	// add its own
 	public Journal(String stockID, LinkedHashMap<String, String> answers) {
 		super(stockID, answers);
