@@ -633,7 +633,7 @@ public class Controller {
 		// header added for readability
 		String result = String.format(USER_LAYOUT + "\n", "ID", "FirstName", "Surname", "Type");
 		for (User user : allUsers) {
-			result += String.format(USER_LAYOUT + "\n", user.getUserID(), user.getFirstName(), user.getsurname(),
+			result += String.format(USER_LAYOUT + "\n", user.getUserID(), user.getFirstName(), user.getSurname(),
 					user.getUserType());
 		}
 
@@ -756,7 +756,7 @@ public class Controller {
 			userIO.showMessage("invalid item");
 			return;
 		}
-		userIO.showMessage(selectedMedia.getDetails());
+		userIO.showMessage(selectedMedia.toString());
 
 		// feild names come from form so adding and editing use the list and keys
 		List<String> fields = form.getFormFields(selectedMedia.getMediaType());

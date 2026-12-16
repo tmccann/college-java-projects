@@ -66,9 +66,9 @@ public class Journal extends Media {
 	// return string with its type, then Media's shared details, then the journal's
 	// own fields
 	@Override
-	public String getDetails() {
+	public String toString() {
 
-		return "[ " + getMediaType() + " " + super.getDetails() + issn + " | " + issueNumber + " | "
+		return "[ " + getMediaType() + " " + super.toString() + issn + " | " + issueNumber + " | "
 				+ dateOfIssue.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) + " | " + subjectArea + " | "
 				+ numberOfPages;
 	}

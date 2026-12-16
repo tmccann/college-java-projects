@@ -2,6 +2,8 @@ package glencaldyPackage;
 
 import java.util.LinkedHashMap;
 
+//a type of User for centre staff holds the attributes only a staff has and passes the shared ones up to User
+
 public class Staff extends User {
 
 	private static final long serialVersionUID = 1L;
@@ -18,6 +20,7 @@ public class Staff extends User {
 		this.internalExtention = answers.get("internalExtention");
 	}
 
+	
 	@Override
 	public String getUserType() {
 		if (isAdmin) {
@@ -36,9 +39,9 @@ public class Staff extends User {
 	
 	//return string with its type, then users shared details, then the staff's own fields
 	@Override 
-	public String getDetails() {
+	public String toString() {
 		
-		return  "[ " +  getUserType() + " " +  super.getDetails() + staffID + " | " + staffEmail + " | " + internalExtention + " | " + isAdmin;
+		return  "[ " +  getUserType() + " " +  super.toString() + staffID + " | " + staffEmail + " | " + internalExtention + " | " + isAdmin;
 	
 	}
 

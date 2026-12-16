@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.TreeMap;
 
-//implement serializable to enable saving 
+//holds ever user type and only place new ones can be created
 public class UserRegister implements Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -20,10 +20,8 @@ public class UserRegister implements Serializable {
 
 	}
 
-	public void setUsers(TreeMap<String, User> users) {
-		this.users = users;
-	}
-
+	 // builds the right type of user using the admin key to identify staff
+    // stores it and returns it so controller can use it 
 	public  User createUser(LinkedHashMap<String, String> answers, int maxBorrow) {
 		String userID = generateID();
 		User addedUser;
@@ -64,28 +62,11 @@ public class UserRegister implements Serializable {
 		return userID;
 
 	}
-
-	// get users
-	public TreeMap<String, User> getUsers() {
-		return users;
-	}
 	
 	public ArrayList<User> getAllUsers() {
 
 		return new  ArrayList<User>(users.values());
 	}
-
-//	public String getAllUsersDetails() {
-//		String data = "";
-//		
-//		//iterates over the tree handing over the object inside 
-//		//in this case the user object 
-//		for (User user : users.values()) {
-//			//get userDetauls
-//			data += user.getDetails() + "\n";
-//		}
-//		return data;
-//	}
 
 	@Override
 	public String toString() {
@@ -93,7 +74,6 @@ public class UserRegister implements Serializable {
 		output += "currently register users:\n";
 		for (User user : users.values()) {
 			output += user + "\n";
-			;
 		}
 		return output;
 	}

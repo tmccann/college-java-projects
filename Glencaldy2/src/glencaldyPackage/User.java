@@ -3,17 +3,20 @@ package glencaldyPackage;
 
 import java.io.Serializable;
 
+//abstract parent of all types of user holds the share fields(userID, firstName surname password and max borrow) never created on its own.
+//only used to create staff or member 
 public abstract class User implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	// fields
+
 	private String userID;
 	private String firstName;
 	private String surname;
 	private String password;
 	private int maxBorrow;
-
+	
+	//fills the share from forms answers each child class adds its own
 	protected User(String userID, String firstName, String surname, String password, int maxBorrow) {
 		this.userID = userID;
 		this.firstName = firstName;
@@ -31,7 +34,7 @@ public abstract class User implements Serializable {
 		return firstName;
 	}
 
-	public String getsurname() {
+	public String getSurname() {
 		return surname;
 	}
 
@@ -39,6 +42,7 @@ public abstract class User implements Serializable {
 		return maxBorrow;
 	}
 
+	//password is not accessible an only ever answers true or false for security reasons
 	public boolean validatePassword(String typedPassword) {
 
 		return typedPassword.equals(password);
@@ -48,7 +52,8 @@ public abstract class User implements Serializable {
 		this.password = typedPassword;
 	}
 	
-
+	
+	
 	public boolean canReserve() {
 		if(getMaxBorrow() > 0) {
 			return true;
@@ -56,7 +61,7 @@ public abstract class User implements Serializable {
 		return false;
 	}
 	
-
+	//used to identify casual user 
 	public boolean canBorrow() {
 		if(getMaxBorrow() > 0) {
 			return true;
@@ -69,7 +74,9 @@ public abstract class User implements Serializable {
 
 	public abstract boolean isAdmin();
 
-	public String getDetails() {
+	//builds the shared part of the display line each child fills in its own fields
+	@Override
+	public String toString() {
 
 		return userID + " ] " + firstName + " | " + surname + " | " + maxBorrow + " | ";
 

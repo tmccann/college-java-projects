@@ -43,13 +43,14 @@ public abstract  class Media implements Serializable {
 	}
 	
 	//builds the shared part of the display line each child fills in its own fields
-	public String getDetails() {
+	@Override
+	public String toString() {
 
 		return stockID+ " ] " + title + " | " + publisher + " | " + String.format("£%.2f", costPrice) + " | ";
 
 	}
 	
-	//updates a shared firld by key, child classes fill their own first
+	//updates a shared field by key, child classes fill their own first
 	public void updateField(String key, String value) {
 		switch(key) {
 		case "title":

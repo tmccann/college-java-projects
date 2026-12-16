@@ -56,9 +56,9 @@ public class Video extends Media {
 	// return string with its type, then Media's shared details, then the video's
 	// own fields
 	@Override
-	public String getDetails() {
+	public String toString() {
 
-		return "[ " + getMediaType() + " " + super.getDetails() + runningTime + " | " + videoFormat + " | " + genre
+		return "[ " + getMediaType() + " " + super.toString() + runningTime + " | " + videoFormat + " | " + genre
 				+ " | " + storageCaseType;
 	}
 }

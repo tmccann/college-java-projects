@@ -56,9 +56,9 @@ public class Book extends Media {
 	
 	//return string with its type, then Media's shared details, then the book's own fields
 	@Override
-	public String getDetails() {
+	public String toString() {
 
-		return "[ " + getMediaType() + " " + super.getDetails() + isbn + " | " + author + " | "
+		return "[ " + getMediaType() + " " + super.toString() + isbn + " | " + author + " | "
 				+ subjectArea + " | " + numberOfPages;
 	}
 	

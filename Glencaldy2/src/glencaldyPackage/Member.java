@@ -1,6 +1,8 @@
 package glencaldyPackage;
 import java.util.LinkedHashMap;
 
+
+//a type of User for centre members holds the attributes only a member has and passes the shared ones up to User
 public class Member extends User {
 	
 	
@@ -34,8 +36,6 @@ public class Member extends User {
 		return "casual";
 
 	}
-
-
 	
 	@Override
 	public boolean isAdmin() {
@@ -43,9 +43,10 @@ public class Member extends User {
 		return false;
 	}
 	
+	//return string with its type, then users shared details, then the members's own fields
 	@Override
-	public String getDetails() {
-		return "[ " + getUserType() + " "+ super.getDetails() + dateOfBirth+ " | " + address + " | " + town +
+	public String toString() {
+		return "[ " + getUserType() + " "+ super.toString() + dateOfBirth+ " | " + address + " | " + town +
 				" | " + postcode + " | "  + telephone;
 	}
 	

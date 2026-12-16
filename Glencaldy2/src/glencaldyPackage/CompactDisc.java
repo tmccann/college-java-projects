@@ -64,9 +64,9 @@ public class CompactDisc extends Media {
 	// return string with its type, then Media's shared details, then the compact
 	// disc's own fields
 	@Override
-	public String getDetails() {
+	public String toString() {
 
-		return "[ " + getMediaType() + " " + super.getDetails() + Integer.toString(runningTime) + " | " + cdType + " | "
+		return "[ " + getMediaType() + " " + super.toString() + Integer.toString(runningTime) + " | " + cdType + " | "
 				+ Integer.toString(numberOfTracks) + " | " + artist  + " | " + storageCaseType;
 	}
 
