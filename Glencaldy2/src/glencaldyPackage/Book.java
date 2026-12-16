@@ -1,8 +1,9 @@
 package glencaldyPackage;
 
+import java.time.format.DateTimeFormatter;
 import java.util.LinkedHashMap;
 
-//a type of Media for books; holds the attributes only a book has and passes the shared ones up to Media
+//creates a book from form answers, media fills it fields first then book add its own
 public class Book extends Media {
 	
 	
@@ -14,10 +15,8 @@ public class Book extends Media {
 	private String subjectArea;
 	private int numberOfPages;
 
-	//Creates a new book with the specified isbn, author, subject area and number pages.
+	// creates a book from form answers, media fills it fields first then book add its own
 	public Book(String stockID, LinkedHashMap<String, String> answers) {
-		// Book is a subclass of Media, so super passes answers up to Media to fill
-		//in the inherited attributes (stockID, title, publisher, costPrice)
 		super(stockID, answers);
 		this.isbn = answers.get("isbn");
 		this.author = answers.get("author");
@@ -54,5 +53,15 @@ public class Book extends Media {
 
 		}
 	}
+
+	
+	//return string with its type, then Media's shared details, then the book's own fields
+	@Override
+	public String getDetails() {
+
+		return "[ " + getMediaType() + " " + super.getDetails() + isbn + " | " + author + " | "
+				+ subjectArea + " | " + numberOfPages;
+	}
+	
 
 }

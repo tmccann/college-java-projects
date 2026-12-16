@@ -649,6 +649,12 @@ public class Controller {
 		LinkedHashMap<String, String> answers = form.selectForm(formType);
 
 		Media currentItem = catalogue.createMedia(formType, answers);
+		
+		//safety net unlikely to be trigger but it covers create medias default of null 
+		if (currentItem == null) { 
+			userIO.showMessage("Item could not be added"); 
+			return; 
+			}
 
 		userIO.showMessage(currentItem.getMediaType() + " " + currentItem.getStockID() + " " + currentItem.getTitle()
 				+ " " + "added to stock");

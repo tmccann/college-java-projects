@@ -1,24 +1,27 @@
 package glencaldyPackage;
 
+
 import java.io.Serializable;
 import java.util.LinkedHashMap;
-import java.util.concurrent.Flow.Publisher;
 
+
+//abstract parent of all types of media holds the share fields( stockId, title publisher and cost price) never created on its own.
+//only used to create book, compact disc, journal and video
 public abstract  class Media implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	// fields
 	private String stockID;
 	private String title;
 	private String publisher;
-	private int costPrice;
+	private double costPrice;
 
+	//fills the share from forms answers each child class adds its own
 	public Media(String stockID, LinkedHashMap<String, String> answers) {
 		this.stockID = stockID;
 		this.title = answers.get("title");
 		this.publisher = answers.get("publisher");
-		this.costPrice = (int) Math.round(Double.parseDouble(answers.get("costPrice")) * 100);
+		this.costPrice = Double.parseDouble(answers.get("costPrice"));
 	
 
 	}
@@ -35,16 +38,18 @@ public abstract  class Media implements Serializable {
 		return publisher;
 	}
 	
-	public int getCostPrice() {
+	public double getCostPrice() {
 		return costPrice;
 	}
 	
+	//builds the shared part of the display line each child fills in its own fields
 	public String getDetails() {
 
-		return stockID+ " ] " + title + " | " + publisher + " | " + costPrice + " | ";
+		return stockID+ " ] " + title + " | " + publisher + " | " + String.format("£%.2f", costPrice) + " | ";
 
 	}
 	
+	//updates a shared firld by key, child classes fill their own first
 	public void updateField(String key, String value) {
 		switch(key) {
 		case "title":
@@ -54,12 +59,14 @@ public abstract  class Media implements Serializable {
 			this.publisher = value;
 			break;
 		case "costPrice":
-			this.costPrice = Integer.parseInt(value);
+			this.costPrice = Double.parseDouble(value);
 			break;
 		default:
 			System.out.println("unknown field " + key);		
 		}
 	}
+	
+	//abstract every child uses to return its type
 	public abstract String getMediaType();
 	
 }

@@ -1,11 +1,11 @@
 package glencaldyPackage;
 
 import java.io.Serializable;
-//holds every media item and only place new ones can be created
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.TreeMap;
 
+//holds every media item and only place new ones can be created
 public class Catalogue implements Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -42,7 +42,9 @@ public class Catalogue implements Serializable {
 			newMedia = new CompactDisc(stockID, answers);
 			break;
 		default:
+			// safety net only media types are hard code  
 			System.out.println("unable to add media");
+			return null;
 		}
 		media.put(stockID, newMedia);
 		return newMedia;

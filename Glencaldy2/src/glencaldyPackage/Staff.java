@@ -34,7 +34,7 @@ public class Staff extends User {
 		return false;
 	}
 	
-
+	//return string with its type, then users shared details, then the staff's own fields
 	@Override 
 	public String getDetails() {
 		
