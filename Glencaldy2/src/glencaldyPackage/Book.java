@@ -2,25 +2,36 @@ package glencaldyPackage;
 
 import java.util.LinkedHashMap;
 
+//a type of Media for books; holds the attributes only a book has and passes the shared ones up to Media
 public class Book extends Media {
-
+	
+	private static final long serialVersionUID = 1L;
+	
+	//The attributes  that only Book can create, update and store
 	private String isbn;
 	private String author;
 	private String subjectArea;
 	private int numberOfPages;
 
+	//Creates a new book with the specified isbn, author, subject area and number pages.
 	public Book(String stockID, LinkedHashMap<String, String> answers) {
+		// Book is a subclass of Media, so super passes answers up to Media to fill
+		//in the inherited attributes (stockID, title, publisher, costPrice)
 		super(stockID, answers);
 		this.isbn = answers.get("isbn");
 		this.author = answers.get("author");
 		this.subjectArea = answers.get("subjectArea");
+		//all form answers are receive as string so we have to parse to int to hold number value
 		this.numberOfPages = Integer.parseInt(answers.get("numberOfPages"));
 	}
 
+	// identifies the item as a book, as multiple format could share a title 
+	//tells Form which fields to show when editing
 	public String getMediaType() {
 		return "book";
 	}
-
+	
+	//selects the attribute that needs to be updated and updates
 	@Override
 	public void updateField(String key, String value) {
 		switch (key) {
@@ -36,6 +47,7 @@ public class Book extends Media {
 		case "numberOfPages":
 			this.numberOfPages = Integer.parseInt(value);
 			break;
+		//Attributes that belong to media are passed up to be changed
 		default:
 			super.updateField(key, value);
 

@@ -1,8 +1,11 @@
 package glencaldyPackage;
 
+import java.io.Serializable;
 import java.util.TreeMap;
 
-public class ReservationLog {
+public class ReservationLog implements Serializable {
+
+	private static final long serialVersionUID = 1L;
 
 	// TreeMap used over hashMap as it keeps the list order in tack
 	private TreeMap<String, ReservationRecord> records;

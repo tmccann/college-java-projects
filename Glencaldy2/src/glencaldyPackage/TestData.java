@@ -159,6 +159,13 @@ public class TestData {
 	    sessionLog.addSession(fiona).setLogOutTime();
 	}
 
-	
+	// reservations: one free item, one item that's out on loan
+	public static void loadReservations(ReservationLog reservationLog, UserRegister register, Catalogue catalogue) {
+	    User fiona = register.findUser("T006");
+	    User david = register.findUser("T007");
+
+	    reservationLog.addReservation(fiona, catalogue.findMedia("S00003"));  // free item, reserved
+	    reservationLog.addReservation(david, catalogue.findMedia("S00010"));  // on loan to fiona, reserved by david
+	}
 	
 }

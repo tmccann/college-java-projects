@@ -1,9 +1,12 @@
 package glencaldyPackage;
 
+import java.io.Serializable;
 import java.util.LinkedHashMap;
 import java.util.concurrent.Flow.Publisher;
 
-public abstract  class Media {
+public abstract  class Media implements Serializable {
+
+	private static final long serialVersionUID = 1L;
 
 	// fields
 	private String stockID;

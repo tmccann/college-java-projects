@@ -1,9 +1,11 @@
 package glencaldyPackage;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 
-public class ReservationRecord {
-	
+public class ReservationRecord implements Serializable {
+
+	private static final long serialVersionUID = 1L;
 	private String reservationID;
 	private User user;
 	private Media media;

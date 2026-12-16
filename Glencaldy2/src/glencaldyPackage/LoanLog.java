@@ -1,10 +1,13 @@
 package glencaldyPackage;
 
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.TreeMap;
 
-public class LoanLog {
+public class LoanLog implements Serializable {
+
+	private static final long serialVersionUID = 1L;
 	
 	
 	
@@ -22,6 +25,7 @@ public class LoanLog {
 		LoanRecord newLoan = new LoanRecord(loanID, user, media);
 		loanRecords.put(loanID, newLoan);
 		return newLoan;
+		
 	}
 	
 	

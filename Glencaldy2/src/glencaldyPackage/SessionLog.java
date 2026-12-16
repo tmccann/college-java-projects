@@ -1,9 +1,11 @@
 package glencaldyPackage;
 
+import java.io.Serializable;
 import java.util.TreeMap;
 
-public class SessionLog {
-	
+public class SessionLog implements Serializable {
+
+	private static final long serialVersionUID = 1L;
 	//session records
 	private TreeMap<String, SessionRecord> sessionRecords;
 	

@@ -1,9 +1,13 @@
 package glencaldyPackage;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-public class LoanRecord {
+public class LoanRecord implements Serializable {
+
+	private static final long serialVersionUID = 1L;
+	
 	private String loanID;
 	private User user;
 	private Media media;

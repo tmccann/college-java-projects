@@ -18,7 +18,7 @@ public class Controller {
 	private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("HH:mm");
 	private static final String USER_LAYOUT = "%-6s %-12s %-12s %-8s";
 	private static final String LOAN_LAYOUT = "%-10s %-35s %-12s %-12s %-12s";
-	private static final String SEARCH_LAYOUT = "%-12s %-40s %-40s %-10s %s";
+	private static final String SEARCH_LAYOUT = "%-12s %-40s %-40s %-10s %-20s %s";
 	private static final String HISTORY_LAYOUT = "%-15s %-15s %-8s\n";
 
 	// Objects the controller uses
@@ -37,33 +37,47 @@ public class Controller {
 	private boolean loggedIn;
 	private boolean running;
 	private SessionRecord currentSession;
+	private LibraryData data;
 
 	public Controller() {
 
 		// create objects the controller works with
-		register = new UserRegister();
+//		register = new UserRegister();
 		menu = new Menu();
 		userIO = new UserIO();
 		form = new Form(userIO);
 		dataStore = new DataStore();
-		sessionLog = new SessionLog();
-		catalogue = new Catalogue();
-		reservationLog = new ReservationLog();
-		loanLog = new LoanLog();
+//		sessionLog = new SessionLog();
+//		catalogue = new Catalogue();
+//		reservationLog = new ReservationLog();
+//		loanLog = new LoanLog();
 
 		// initial values
 		running = true;
 		loggedIn = false;
-		register.setUsers(dataStore.loadUsers());
-		if (register.getUsers().size() == 0) {
-			userIO.showMessage("No user records found, loading default users");
-			TestData.loadUsers(register);
-			saveUsers();
+
+		// load saved data, or build the default data on first run
+		data = dataStore.loadData();
+
+		// no saved file: first run, so build the default data and save it straight away
+		if (data == null) {
+			userIO.showMessage("No data saved , loading default data");
+			data = new LibraryData();
+			TestData.loadUsers(data.getRegister());
+			TestData.loadMedia(data.getCatalogue());
+			TestData.loadLoans(data.getLoanLog(), data.getRegister(), data.getCatalogue());
+			TestData.loadSessions(data.getSessionLog(), data.getRegister());
+			TestData.loadReservations(data.getReservationLog(), data.getRegister(), data.getCatalogue());
+			dataStore.saveData(data);
 		}
-		// for testing only
-		TestData.loadMedia(catalogue);
-		TestData.loadLoans(loanLog, register, catalogue);
-		TestData.loadSessions(sessionLog, register);
+
+		// Controller work on the objects that get saved
+		register = data.getRegister();
+		catalogue = data.getCatalogue();
+		loanLog = data.getLoanLog();
+		reservationLog = data.getReservationLog();
+		sessionLog = data.getSessionLog();
+
 		// for Testing only
 		System.out.println(
 				"-------------------------------List of persistent users for prototype only---------------------------------------------------");
@@ -169,8 +183,9 @@ public class Controller {
 
 			userIO.showMessage("Welcome to Glencaldy library " + currentUser.getFirstName() + " ( "
 					+ currentUser.getUserType() + " )");
-
+			saveData();
 		}
+		
 	}
 
 	// logs out user and updates SesionRecord with logout time
@@ -181,6 +196,7 @@ public class Controller {
 
 		loggedIn = false;
 		currentSession.setLogOutTime();
+		saveData();
 	}
 
 	// Asks user for ID and password. if both match return the user otherwise return
@@ -399,7 +415,7 @@ public class Controller {
 
 			userIO.showMessage("Your password has beeen changed");
 			// saved straight away so new password not lost if program improperly shut down
-			saveUsers();
+			saveData();
 		} else {
 			userIO.showMessage("Too many atempts password hasnt been changed");
 		}
@@ -409,11 +425,11 @@ public class Controller {
 	// show current users session history
 	private void viewLoginHistory() {
 		TreeMap<String, SessionRecord> usersSession = sessionLog.getAllUserSessions(currentUser);
-		
+
 		// header show whos history is being displayed
 		userIO.showMessage("Login history for " + currentUser.getUserID() + " " + currentUser.getFirstName());
 
-		//table header added for readability 
+		// table header added for readability
 		String recordsString = String.format(HISTORY_LAYOUT, "Date", "login Time", "Logout Time");
 		for (SessionRecord record : usersSession.values()) {
 
@@ -450,10 +466,11 @@ public class Controller {
 			userIO.showMessage("No result found");
 			return;
 		}
-		
-		//header for readability
-		//5 spaces added to compensate for the numbers "  1:" that are included as part of string 
-		userIO.showLine(String.format("     " + SEARCH_LAYOUT, "Stock ID", "Title", "Publisher", "Type", "Reservation Status"));
+
+		// header for readability
+		// 5 spaces added to compensate for the numbers " 1:" that are included as part
+		// of string
+		showSearchHeader();
 		userIO.showMenu(formattedResult);
 
 		// casual member can't reserve so will only see the results
@@ -489,7 +506,7 @@ public class Controller {
 
 		// checked reserved status again thats is just confirmation nothing changed
 		if (reservationLog.isReserved(selectedMedia)) {
-			userIO.showMessage("sorry " + stockID + " " + title + "is already reserved");
+			userIO.showMessage("sorry " + stockID + " " + title + " is already reserved");
 
 		} else {
 
@@ -500,7 +517,7 @@ public class Controller {
 			userIO.showMessage(message);
 
 		}
-
+		saveData();
 	}
 
 	// displays all loan history for current user
@@ -540,17 +557,13 @@ public class Controller {
 
 		// use numbering for key
 		int count = 1;
-		
-		//header for readability
-		//5 spaces added to compensate for the numbers "  1:" that are included as part of string 
-		userIO.showLine(String.format("     " + SEARCH_LAYOUT, "Stock ID", "Title", "Publishe", "Type","Reservation Status"));
-		
 		for (Media media : result) {
 			// add reservation status to result
-			String reserved = reservationLog.isReserved(media) ? "reserved" : "available";			
-			
+			String reserved = reservationLog.isReserved(media) ? "reserved" : "available";
+			String onLoan = loanLog.isLoaned(media) ? "out on loan" : "available";
+
 			String resultString = String.format(SEARCH_LAYOUT, media.getStockID(), media.getTitle(),
-					media.getPublisher(), media.getMediaType(), reserved);
+					media.getPublisher(), media.getMediaType(), reserved, onLoan);
 
 			menuFormat.put(String.valueOf(count), resultString);
 			count++;
@@ -563,15 +576,16 @@ public class Controller {
 	// Asks the form for new users details , creates the user saving there details
 	// and displays their new ID
 	private void addUser(String formType, int maxBorrow) {
-		
+
 		LinkedHashMap<String, String> answers = form.selectForm(formType);
-		
+
 		User addedUser = register.createUser(answers, maxBorrow);
 
-		userIO.showMessage(addedUser.getFirstName() + " " + addedUser.getUserID() + " added as "+ addedUser.getUserType() + " userID:" + addedUser.getUserID());
-		
+		userIO.showMessage(addedUser.getFirstName() + " " + addedUser.getUserID() + " added as "
+				+ addedUser.getUserType() + " userID:" + addedUser.getUserID());
+
 		// saved straight away so the new user isn't lost if the program is shut down
-		saveUsers();
+		saveData();
 		menu.returnToMainMenu();
 	}
 
@@ -589,10 +603,10 @@ public class Controller {
 		return foundUser;
 	}
 
-	//checks if a user can borrow and if they have still have loans left
+	// checks if a user can borrow and if they have still have loans left
 	private boolean canBorrow(User user) {
 		if (!user.canBorrow()) {
-	
+
 			userIO.showMessage(user.getUserID() + " is a casual member and can't borrow items");
 
 			return false;
@@ -601,8 +615,8 @@ public class Controller {
 			ArrayList<LoanRecord> openLoans = loanLog.getAllOpenLoans(user);
 
 			int maxBorrow = user.getMaxBorrow();
-			
-			//loans available is calculate  as it is never stored 
+
+			// loans available is calculate as it is never stored
 			if (maxBorrow - openLoans.size() == 0) {
 				userIO.showMessage(user.getUserID() + " has reached their limit of " + maxBorrow);
 				return false;
@@ -610,13 +624,13 @@ public class Controller {
 		}
 		return true;
 	}
-	
-	//shows a table of all registered users (id name and type)
+
+	// shows a table of all registered users (id name and type)
 	private void getAllUsers() {
 
 		ArrayList<User> allUsers = register.getAllUsers();
-		
-		//header added for readability 
+
+		// header added for readability
 		String result = String.format(USER_LAYOUT + "\n", "ID", "FirstName", "Surname", "Type");
 		for (User user : allUsers) {
 			result += String.format(USER_LAYOUT + "\n", user.getUserID(), user.getFirstName(), user.getsurname(),
@@ -628,23 +642,25 @@ public class Controller {
 
 //===== Admin: stock =====
 
-	// Asks the form for new stock details , creates  new stock item and displays its new ID
+	// Asks the form for new stock details , creates new stock item and displays its
+	// new ID
 	private void addStock(String formType) {
-		
+
 		LinkedHashMap<String, String> answers = form.selectForm(formType);
-		
+
 		Media currentItem = catalogue.createMedia(formType, answers);
-		
-		userIO.showMessage(currentItem.getMediaType() + " " + currentItem.getStockID() + " " + currentItem.getTitle() + " " + "added to stock");
+
+		userIO.showMessage(currentItem.getMediaType() + " " + currentItem.getStockID() + " " + currentItem.getTitle()
+				+ " " + "added to stock");
+		saveData();
 		menu.returnToMainMenu();
 	}
 
-	
-	//records a loan after checking users user exist and can borrow, item exists,
-	//item isn't already on loan or reserved by another user. closes there borrower reservation if it exists
+	// records a loan after checking users user exist and can borrow, item exists,
+	// item isn't already on loan or reserved by another user. closes there borrower
+	// reservation if it exists
 	private void recordLoan() {
 
-		
 		User foundUser = findUser();
 		if (foundUser == null) {
 			return;
@@ -664,7 +680,7 @@ public class Controller {
 			return;
 		}
 
-		//reserved by another user loan refused
+		// reserved by another user loan refused
 		ReservationRecord reservation = reservationLog.getOpenReservations(selectedMedia);
 
 		if (reservation != null && reservation.getUser() != foundUser) {
@@ -674,21 +690,22 @@ public class Controller {
 		}
 
 		LoanRecord loanRecord = loanLog.addLoan(foundUser, selectedMedia);
-	
-		userIO.showMessage("Loan " + loanRecord.getLoanID() + ": " + selectedMedia.getTitle() + " loaned to " + foundUser.getUserID() + " due back " + loanRecord.getDueDate().format(DATE_FORMAT));
-		
-		//reserved by this borrower fulfil reservation
+
+		userIO.showMessage("Loan " + loanRecord.getLoanID() + ": " + selectedMedia.getTitle() + " loaned to "
+				+ foundUser.getUserID() + " due back " + loanRecord.getDueDate().format(DATE_FORMAT));
+
+		// reserved by this borrower fulfil reservation
 		if (reservation != null) {
-			
+
 			reservation.setFulfilled();
 			userIO.showMessage("reservation " + reservation.getReservationID() + " closed "
 					+ reservation.getFulfilled().format(DATE_FORMAT));
 		}
-
+		saveData();
 	}
 
-	
-	//checks the item is on loan to this member, then sets return date closing the loan
+	// checks the item is on loan to this member, then sets return date closing the
+	// loan
 	private void returnItem() {
 		User foundUser = findUser();
 		if (foundUser == null) {
@@ -704,26 +721,28 @@ public class Controller {
 			userIO.showMessage("no open loans for " + selectedMedia.getStockID());
 			return;
 		}
-		// retrieves the members list of outstanding loans if item is on list the admin can proceed with the return 
+		// retrieves the members list of outstanding loans if item is on list the admin
+		// can proceed with the return
 		ArrayList<LoanRecord> usersOpenLoans = loanLog.getAllOpenLoans(foundUser);
-		
+
 		for (LoanRecord record : usersOpenLoans) {
-			
+
 			if (record.getLoanID() == loan.getLoanID()) {
 				loan.setReturnDate();
-				//confirmation message of the return 
-				userIO.showMessage(selectedMedia.getStockID() + " " + selectedMedia.getTitle() + " returned by "+ foundUser.getUserID() + " on " + loan.getReturnDate().format(DATE_FORMAT));
-				
+				// confirmation message of the return
+				userIO.showMessage(selectedMedia.getStockID() + " " + selectedMedia.getTitle() + " returned by "
+						+ foundUser.getUserID() + " on " + loan.getReturnDate().format(DATE_FORMAT));
+
 			} else {
 
 				userIO.showMessage(selectedMedia.getStockID() + " is not on loan to " + foundUser.getUserID());
 			}
 		}
-
+		saveData();
 	}
 
-	//find an item, lets admin pick what field to update and enter a new value 
-	//then update item
+	// find an item, lets admin pick what field to update and enter a new value
+	// then update item
 	private void editExistingStock() {
 		// fin item to be edited
 		Media selectedMedia = findItem();
@@ -732,16 +751,16 @@ public class Controller {
 			return;
 		}
 		userIO.showMessage(selectedMedia.getDetails());
-		
-		//feild names come from form so adding and editing use the list and keys
+
+		// feild names come from form so adding and editing use the list and keys
 		List<String> fields = form.getFormFields(selectedMedia.getMediaType());
-		
+
 		// covert to hashMap so it has keys
 		LinkedHashMap<String, String> optionsList = menu.numberOptions(fields);
-		
+
 		// add cancel
 		optionsList.put("0", "cancel");
-		
+
 		userIO.showMenu(optionsList);
 		String choice = userIO.getInput("Enter the number of the detail you wish to change");
 
@@ -749,12 +768,12 @@ public class Controller {
 			choice = userIO.getInput("Invalid choice please try again : ");
 		}
 		String keyValue = optionsList.get(choice);
-		
+
 		// turns any key with spaces into camelCase the same key the constructors use
 		String key = form.formatKey(keyValue);
-		
+
 		String newValue = userIO.getInput("Enter the new " + keyValue + ": ");
-		
+
 		while (newValue.isBlank()) {
 			newValue = userIO.getInput("Value can't be blank, please enter the new " + keyValue + ": ");
 		}
@@ -766,38 +785,46 @@ public class Controller {
 				newValue = userIO.getInput("Invalid date, please use dd/mm/yyyy: ");
 			}
 		}
-		//updated in place so loans and reservation still work
+		// updated in place so loans and reservation still work
 		selectedMedia.updateField(key, newValue);
-		
+
 		userIO.showMessage(selectedMedia.getStockID() + " " + keyValue + " updated to " + newValue);
-	
+		saveData();
 	}
 
-	
-	//list all stock with its status 
+	// list all stock with its status
 	private void listAllMedia() {
-
+		showSearchHeader();
 		userIO.showMenu(formatSearchResult(catalogue.getAllMedia()));
 	}
 
-	//finds stock item by stock ID return media record if found, null if not 
+	// finds stock item by stock ID return media record if found, null if not
 	private Media findItem() {
-		
+
 		String stockID = userIO.getInput("Enter stockID of the item");
-	
+
 		Media selectedMedia = catalogue.findMedia(stockID);
-	
+
 		if (selectedMedia == null) {
-		
+
 			userIO.showMessage("No item found with stock ID:" + stockID);
 		}
 		return selectedMedia;
 	}
 
 //===== Helpers =====
-	// saves all users to file; called after every change so nothing is lost
-	private void saveUsers() {
-		dataStore.saveUsers(register.getUsers());
+	// saves all everything to file; called after every change so nothing is lost
+	private void saveData() {
+		dataStore.saveData(data);
+
+	}
+
+	// display header for search results
+	private void showSearchHeader() {
+		// 5 spaces added to compensate for the numbers " 1:" that are included as part
+		// of string
+		userIO.showLine(String.format("     " + SEARCH_LAYOUT, "Stock ID", "Title", "Publisher", "Type",
+				"Reservation Status", "Loan Status"));
 
 	}
 

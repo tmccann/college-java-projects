@@ -14,18 +14,18 @@ public class DataStore {
 
 	}
 
-	// load
-
-	public void saveUsers(TreeMap<String, User> users) {
+	
+	//save data to file
+	public void saveData(LibraryData data) {
 
 		try {
-			FileOutputStream fileOut = new FileOutputStream("users.ser");
+			FileOutputStream fileOut = new FileOutputStream("library.ser");
 			ObjectOutputStream objOut = new ObjectOutputStream(fileOut);
 
-			objOut.writeObject(users);
+			objOut.writeObject(data);
 			objOut.close();
 			fileOut.close();
-			System.out.println("users saved");
+			System.out.println("Data Saved");
 
 		} catch (IOException e1) {
 
@@ -33,25 +33,26 @@ public class DataStore {
 		}
 	}
 
-	// load users from file
-	public TreeMap<String, User> loadUsers() {
-		TreeMap<String, User> users = new TreeMap<String, User>();
+	// load data from file
+	public LibraryData loadData() {
+		
+		LibraryData data = null;
 		try {
-			FileInputStream fileIn = new FileInputStream("users.ser");
+			FileInputStream fileIn = new FileInputStream("library.ser");
 			ObjectInputStream objIn = new ObjectInputStream(fileIn);
 
-			users = (TreeMap<String, User>) objIn.readObject();
+			data = (LibraryData) objIn.readObject();
 
 			objIn.close();
 			fileIn.close();
-			return users;
+			return data;
 
 		} catch (FileNotFoundException e) {
-			//An empty map will be returned, controller loads default users.
+			//if no data null will be returned, controller loads testData.
 		} catch (IOException | ClassNotFoundException e) {
 			e.printStackTrace();
 		}
-		return users;
+		return data;
 
 	}
 

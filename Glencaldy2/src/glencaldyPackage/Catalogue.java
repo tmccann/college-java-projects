@@ -1,19 +1,26 @@
 package glencaldyPackage;
 
+import java.io.Serializable;
+//holds every media item and only place new ones can be created
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.TreeMap;
 
-public class Catalogue {
+public class Catalogue implements Serializable {
 
-	// TreeMap used over has as it keeps the list order in tack
+	private static final long serialVersionUID = 1L;
+
+	// keep items order by id so item come out in order
 	private TreeMap<String, Media> media;
 
 	public Catalogue() {
-		// TreeMap used over has as it keeps the list order in tack
+		//starts empty media is added through create media
 		media = new TreeMap<String, Media>();
 	}
+	
 
+    // builds the right type of media from the form answers, gives it an ID,
+    // stores it and returns it so the caller can confirm what was added.
 	public Media createMedia(String formType, LinkedHashMap<String, String> answers) {
 		String stockID = generateID();
 		Media newMedia = null;
@@ -41,12 +48,14 @@ public class Catalogue {
 		return newMedia;
 	}
 
-
+	//returns media object or null
 	public Media findMedia(String stockID) {
 		Media item = media.get(stockID);
 		return item;
 	}
 
+	
+	//generates an unique id using the size of media as nothing is deleted this works
 	private String generateID() {
 
 		String stockID = "S" + String.format("%05d", media.size() + 1);
@@ -55,6 +64,7 @@ public class Catalogue {
 
 	}
 
+	// returns any media containing the search term in the title
 	public ArrayList<Media> searchMedia(String searchTerm) {
 
 		ArrayList<Media> searchResult = new ArrayList<Media>();
@@ -69,11 +79,11 @@ public class Catalogue {
 		return searchResult;
 	}
 	
-
+	
+	// return the individual items in a list not access to where they are stored
 	public ArrayList<Media> getAllMedia() {
 
 		return new  ArrayList<Media>(media.values());
 	}
 
-	
 }

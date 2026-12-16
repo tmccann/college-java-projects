@@ -6,6 +6,8 @@ import java.util.LinkedHashMap;
 
 public class Journal extends Media {
 
+	private static final long serialVersionUID = 1L;
+	
 	private String issn;
 	private int issueNumber;
 	private LocalDate dateOfIssue;
