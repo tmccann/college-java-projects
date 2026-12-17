@@ -61,6 +61,7 @@ public class Menu {
 		
 		mainMenuOptions.put("9", "logout");
 		
+		//only staff can shut down, to keep the system active and prevent user getting access to the underlying system
 		if(userType.equals("admin") || userType.equals("staff") ) {
 		mainMenuOptions.put("x", "Exit");
 		}
