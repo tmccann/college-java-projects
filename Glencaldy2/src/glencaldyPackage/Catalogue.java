@@ -57,7 +57,7 @@ public class Catalogue implements Serializable {
 	}
 
 	
-	//generates an unique id using the size of media as nothing is deleted this works
+	//generates an unique id using the size of media map + 1 as nothing is deleted this is safe
 	private String generateID() {
 
 		String stockID = "S" + String.format("%05d", media.size() + 1);

@@ -14,6 +14,7 @@ public class UserRegister implements Serializable {
 	// so users are listed in ID order
 	private TreeMap<String, User> users;
 
+// starts with an empty register ready for users to be added
 	public UserRegister() {
 
 		users = new TreeMap<String, User>();
@@ -36,12 +37,14 @@ public class UserRegister implements Serializable {
 		return addedUser;
 	}
 
+// creates a member and stores it in the register
 	private User  addUser(String userID, LinkedHashMap<String, String> answers, int maxBorrow) {
 		User newUser = new Member(userID, maxBorrow, answers);
 		users.put(userID, newUser);
 		return newUser;
 	}
 
+// creates a staff user and stores it in the register
 	private User addUser(String userID, LinkedHashMap<String, String> answers, int maxBorrow, boolean isAdmin) {
 		User newUser = new Staff(userID, isAdmin, answers, maxBorrow);
 		users.put(userID, newUser);
@@ -49,12 +52,13 @@ public class UserRegister implements Serializable {
 		return newUser;
 	}
 
+// searches for a user by ID and returns null if they are not found
 	public User findUser(String userID) {
 		User user = users.get(userID);
 		return user;
 	}
 
-	// generate ID private method as only used by UserRegister
+	//generates an unique id using the size of users map + 1 as nothing is deleted this is safe
 	private String generateID() {
 
 		String userID = "T" + String.format("%03d", users.size() + 1);
@@ -63,6 +67,7 @@ public class UserRegister implements Serializable {
 
 	}
 	
+// returns all users as a list so the register itself cannot be changed
 	public ArrayList<User> getAllUsers() {
 
 		return new  ArrayList<User>(users.values());

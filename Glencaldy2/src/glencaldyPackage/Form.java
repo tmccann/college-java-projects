@@ -9,9 +9,14 @@ import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 
-public class Form {
+//askes the question for user and stock and hand back the answer back as a map
 
+public class Form {
+	
 	private LinkedHashMap<String, String> answers;
+	
+	//used to build the form, each String holds the field required by an item or user
+	//password was moved into member and staff as it felt the more natural position
 	private String[] userBase = { "first name", "surname" };
 	private String[] member = { "date of birth", "address", "town", "postcode", "telephone", "password" };
 	private String[] staff = { "staff ID", "staff Email", "internal extention", "isAdmin", "password" };
@@ -29,7 +34,8 @@ public class Form {
 		this.userIO = userIO;
 
 	}
-
+	
+	//selects the correct form and returns the answer
 	public LinkedHashMap<String, String> selectForm(String formType) {
 		if (formType.equals("member") || formType.equals("staff")) {
 			getUserDetails(formType);
@@ -40,6 +46,7 @@ public class Form {
 		return answers;
 	}
 
+	//ask base questions then the fields for user type 
 	public void getUserDetails(String formType) {
 		String prompt = "Enter the user's ";
 		answers.clear();
@@ -52,7 +59,9 @@ public class Form {
 		}
 
 	}
-
+	
+	
+	//selects the form to be used by type
 	public void getStockDetails(String formType) {
 		String prompt = "Enter the " + formType + "'s ";
 		answers.clear();
@@ -82,6 +91,7 @@ public class Form {
 
 	}
 	
+	//uses the arrays to grab the correct fields for editExistingStock 
 	public List<String> getFormFields(String type){
 		List<String> fields = new ArrayList<String>(Arrays.asList(stockBase));
 		
@@ -105,6 +115,7 @@ public class Form {
 		return fields;
 	}
 
+	//asks each question and checks the answer is valid, validation is selected by containing word (number, date, time and cost)
 	public void askQuestions(String[] questions, String prompt) {
 		String questionToKey;
 		String answer;
@@ -119,7 +130,7 @@ public class Form {
 				}
 			} else {
 				if(question.contains("date")) {
-					answer = userIO.getInput(prompt + question  +  "(dd/mm/yyyy)");
+					answer = userIO.getInput(prompt + question  +  " (dd/mm/yyyy)");
 				}else {
 				answer = userIO.getInput(prompt + question);
 				}
@@ -148,6 +159,7 @@ public class Form {
 		}
 	}
 
+	//turns any question with spaces into camelCase for use as a key
 	public String formatKey(String key) {
 
 		String[] splitWords = key.split(" ");
@@ -159,6 +171,7 @@ public class Form {
 		return formatKey;
 	}
 
+	//checks the date is real and has correct format
 	public static boolean isValidDate(String dateStr) {
 		try {
 			LocalDate.parse(dateStr, DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT));
@@ -168,6 +181,8 @@ public class Form {
 		}
 	}
 	
+	
+	//checks the answers is a number
 	public static boolean isValidNumber(String num) {
 		try {
 			Integer.parseInt(num);
@@ -177,6 +192,7 @@ public class Form {
 		}
 	}
 	
+	//checks the price is and number and up to 2 decimal places
 	public static boolean isValidPrice(String text) {
 		   return text.matches("\\d+(\\.\\d{1,2})?");
 	}

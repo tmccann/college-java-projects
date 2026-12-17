@@ -1,9 +1,9 @@
 package glencaldyPackage;
 
 import java.util.LinkedHashMap;
-import java.util.concurrent.Flow.Publisher;
 
-//For Test purposes only 
+
+//Add test data, uses the code own add method to insure that data is handled in the same way as adding manually
 public class TestData {
 
 	// builds a details map the same shape the form produces
@@ -37,6 +37,7 @@ public class TestData {
 		return map;
 	}
 
+	//adds users using the existing create method
 	public static void loadUsers(UserRegister register) {
 		// admin
 		register.createUser(staffDetails("tommy", "mccann", "admin001", "S001", "tommy.mccann@glencaldy.ac.uk", "2201", "yes"), 6);
@@ -57,6 +58,8 @@ public class TestData {
 		register.createUser(memberDetails("liam", "ferguson", "casual010", "18/05/1999", "6 beach road", "burntisland", "ky36ff", "01632960006"), 0);
 	}
 	
+	
+	// builds a details map the same shape the form produces
 	private static LinkedHashMap<String, String> mediaDetails(String title, String publisher, String costPrice) {
 		LinkedHashMap<String, String> map = new LinkedHashMap<String, String>();
 		map.put("title", title);
@@ -76,6 +79,7 @@ public class TestData {
 		return map;
 	}
 	
+	// journal details: the base media details plus the journal form answers
 	private static LinkedHashMap<String, String> journalDetails(String title, String publisher, String costPrice,String issn,String issueNumber, String dateOfIssue,String subjectArea, String numberOfPages) {
 		LinkedHashMap<String, String> map = mediaDetails(title,publisher,costPrice);
 		map.put("issn",issn);
@@ -87,6 +91,7 @@ public class TestData {
 		return map;
 	}
 	 
+	// video details: the base media details plus the video form answers
 	private static LinkedHashMap<String, String> videoDetails(String title, String publisher, String costPrice,String runningTime,String videoFormat, String genre,String storageCaseType) {
 		LinkedHashMap<String, String> map = mediaDetails(title,publisher,costPrice);
 		map.put("runningTime",runningTime);
@@ -97,6 +102,7 @@ public class TestData {
 		return map;
 	}
 	
+	// compact disc  details: the base media details plus the compactDidc form answers
 	private static LinkedHashMap<String, String> compactDiskDetails(String title, String publisher, String costPrice,String runningTime,String cdType, String numberOfTracks,String artist, String storageCaseType) {
 		LinkedHashMap<String, String> map = mediaDetails(title,publisher,costPrice);
 		map.put("runningTime",runningTime);
@@ -110,6 +116,7 @@ public class TestData {
 	
 	
 	
+	//adds loan using the existing create method
 	public static void loadMedia(Catalogue catalogue) {
 		//books
 											
@@ -143,9 +150,9 @@ public class TestData {
 	    loanLog.addLoan(sarah, catalogue.findMedia("S00001"));
 	    loanLog.addLoan(sarah, catalogue.findMedia("S00004"));
 	    LoanRecord returned = loanLog.addLoan(sarah, catalogue.findMedia("S00007"));
-	    returned.setReturnDate();                  // one returned loan in sarah's history
+	    returned.setReturnDate();      
 
-	    loanLog.addLoan(fiona, catalogue.findMedia("S00010"));   // must not appear in sarah's history
+	    loanLog.addLoan(fiona, catalogue.findMedia("S00010")); 
 	    loanLog.addLoan(john, catalogue.findMedia("S00002"));
 	}
 
@@ -164,8 +171,8 @@ public class TestData {
 	    User fiona = register.findUser("T006");
 	    User david = register.findUser("T007");
 
-	    reservationLog.addReservation(fiona, catalogue.findMedia("S00003"));  // free item, reserved
-	    reservationLog.addReservation(david, catalogue.findMedia("S00010"));  // on loan to fiona, reserved by david
+	    reservationLog.addReservation(fiona, catalogue.findMedia("S00003"));
+	    reservationLog.addReservation(david, catalogue.findMedia("S00010"));  
 	}
 	
 }

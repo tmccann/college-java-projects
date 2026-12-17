@@ -42,13 +42,7 @@ public abstract  class Media implements Serializable {
 		return costPrice;
 	}
 	
-	//builds the shared part of the display line each child fills in its own fields
-	@Override
-	public String toString() {
-
-		return stockID+ " ] " + title + " | " + publisher + " | " + String.format("£%.2f", costPrice) + " | ";
-
-	}
+	
 	
 	//updates a shared field by key, child classes fill their own first
 	public void updateField(String key, String value) {
@@ -69,6 +63,13 @@ public abstract  class Media implements Serializable {
 	
 	//abstract every child uses to return its type
 	public abstract String getMediaType();
-	
+	//builds the shared part of the display line each child fills in its own fields
+		@Override
+		public String toString() {
+
+			return stockID+ " ] " + title + " | " + publisher + " | " + String.format("£%.2f", costPrice) + " | ";
+
+		}	
 }
+
 
