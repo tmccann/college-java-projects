@@ -168,7 +168,7 @@ public class Controller {
 		// for security reasons
 		currentUser = validateUser();
 		if (currentUser == null) {
-			userIO.showMessage("invalid details");
+			userIO.showMessage("Invalid userID or password. Both are case sensitive");
 		} else {
 
 			// set logged in to true to exit login loop
@@ -185,7 +185,7 @@ public class Controller {
 					+ currentUser.getUserType() + " )");
 			saveData();
 		}
-		
+
 	}
 
 	// logs out user and updates SesionRecord with logout time
@@ -413,7 +413,7 @@ public class Controller {
 
 			currentUser.changePassword(typedPassword1);
 
-			userIO.showMessage("Your password has beeen changed");
+			userIO.showMessage("Your password has been changed");
 			// saved straight away so new password not lost if program improperly shut down
 			saveData();
 		} else {
@@ -454,8 +454,13 @@ public class Controller {
 	// Searches titles for a key word, numbers each result with there status
 	// and lets members reserve using the number
 	private void searchAndResrve() {
-
-		ArrayList<Media> result = searchcatalogue();
+		// Ask for search term
+		String searchTerm = userIO.getInput("Please insert a search term (or * to go back): ");
+		// if "*" is enter exit
+		if (searchTerm.equals("*")) {
+			return;
+		}
+		ArrayList<Media> result = searchcatalogue(searchTerm);
 
 		// linked hash map use as it allows for numbered keys and preserves the order of
 		// the array list
@@ -484,14 +489,18 @@ public class Controller {
 
 				userSelected = userIO.getInput("invalid selection please try again");
 			}
+			if(userSelected.equals("0")) {
+				return;
+			}else {
+				// parse to int and -1 so user selected number equals the index number
+				int selectedIndex = Integer.parseInt(userSelected) - 1;
 
-			// parse to int and -1 so user selected number equals the index number
+				Media selected = result.get(selectedIndex);
+				reserveMedia(selected);
 
-			int selectedIndex = Integer.parseInt(userSelected) - 1;
-
-			Media selected = result.get(selectedIndex);
-			reserveMedia(selected);
-
+				
+			}
+			
 		} else {
 			return;
 		}
@@ -510,7 +519,7 @@ public class Controller {
 
 		} else {
 
-			String message = "Reservation successful: " + title + " (" + stockID + "). Your reservation number is";
+			String message = "Reservation successful: " + title + " (" + stockID + "). Your reservation number is ";
 			ReservationRecord record = reservationLog.addReservation(currentUser, selectedMedia);
 
 			message += record.getReservationID();
@@ -538,10 +547,7 @@ public class Controller {
 	}
 
 	// Asks for search term and returns matching results
-	private ArrayList<Media> searchcatalogue() {
-
-		// Ask for seach term
-		String searchTerm = userIO.getInput("Please insert a search term: ");
+	private ArrayList<Media> searchcatalogue(String searchTerm) {
 
 		// store the results in an array(search in lowercase)
 		ArrayList<Media> searchResult = catalogue.searchMedia(searchTerm.toLowerCase());
@@ -554,7 +560,7 @@ public class Controller {
 		// linked hash map use as it allows for numbered keys and preserves the order of
 		// the array list
 		LinkedHashMap<String, String> menuFormat = new LinkedHashMap<String, String>();
-
+		
 		// use numbering for key
 		int count = 1;
 		for (Media media : result) {
@@ -568,6 +574,7 @@ public class Controller {
 			menuFormat.put(String.valueOf(count), resultString);
 			count++;
 		}
+		if(currentUser.canReserve()) {menuFormat.put("0", "Return to main menu");}
 		return menuFormat;
 	}
 
@@ -649,12 +656,12 @@ public class Controller {
 		LinkedHashMap<String, String> answers = form.selectForm(formType);
 
 		Media currentItem = catalogue.createMedia(formType, answers);
-		
-		//safety net unlikely to be trigger but it covers create medias default of null 
-		if (currentItem == null) { 
-			userIO.showMessage("Item could not be added"); 
-			return; 
-			}
+
+		// safety net unlikely to be trigger but it covers create medias default of null
+		if (currentItem == null) {
+			userIO.showMessage("Item could not be added");
+			return;
+		}
 
 		userIO.showMessage(currentItem.getMediaType() + " " + currentItem.getStockID() + " " + currentItem.getTitle()
 				+ " " + "added to stock");

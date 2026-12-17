@@ -61,7 +61,7 @@ public class UserRegister implements Serializable {
 	//generates an unique id using the size of users map + 1 as nothing is deleted this is safe
 	private String generateID() {
 
-		String userID = "T" + String.format("%03d", users.size() + 1);
+		String userID = "U" + String.format("%03d", users.size() + 1);
 
 		return userID;
 

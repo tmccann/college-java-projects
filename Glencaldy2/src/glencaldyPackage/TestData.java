@@ -141,12 +141,15 @@ public class TestData {
 		
 	}
 	
-	// loans: open, returned and another member's, to test loan history
+	// loans: open, returned. 5 loans in total 
 	public static void loadLoans(LoanLog loanLog, UserRegister register, Catalogue catalogue) {
-	    User sarah = register.findUser("T005");   // full member
-	    User fiona = register.findUser("T006");   // full member
-	    User john  = register.findUser("T002");   // staff
+		
+		//full member and staff an extra to confirm open loans on user only show the current users loans no cross over
+	    User sarah = register.findUser("U005");   // full member
+	    User fiona = register.findUser("U006");   // full member
+	    User john  = register.findUser("U002");   // staff
 
+	    
 	    loanLog.addLoan(sarah, catalogue.findMedia("S00001"));
 	    loanLog.addLoan(sarah, catalogue.findMedia("S00004"));
 	    LoanRecord returned = loanLog.addLoan(sarah, catalogue.findMedia("S00007"));
@@ -158,8 +161,8 @@ public class TestData {
 
 	// past logins, so login history has more than the current session
 	public static void loadSessions(SessionLog sessionLog, UserRegister register) {
-	    User sarah = register.findUser("T005");
-	    User fiona = register.findUser("T006");
+	    User sarah = register.findUser("U005");
+	    User fiona = register.findUser("U006");
 
 	    sessionLog.addSession(sarah).setLogOutTime();
 	    sessionLog.addSession(sarah).setLogOutTime();
@@ -168,8 +171,8 @@ public class TestData {
 
 	// reservations: one free item, one item that's out on loan
 	public static void loadReservations(ReservationLog reservationLog, UserRegister register, Catalogue catalogue) {
-	    User fiona = register.findUser("T006");
-	    User david = register.findUser("T007");
+	    User fiona = register.findUser("U006");
+	    User david = register.findUser("U007");
 
 	    reservationLog.addReservation(fiona, catalogue.findMedia("S00003"));
 	    reservationLog.addReservation(david, catalogue.findMedia("S00010"));  
