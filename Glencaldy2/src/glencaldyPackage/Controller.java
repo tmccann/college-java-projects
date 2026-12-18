@@ -80,11 +80,14 @@ public class Controller {
 
 		// for Testing only
 		System.out.println(
-				"-------------------------------List of persistent users for prototype only---------------------------------------------------");
+				"-------------------------------List of persistent users for prototype use only---------------------------------------------------\n");
 		getAllUsers();
-		System.out.println(
-				"-----------------------------------------------------------------------------------------------------------------------------");
-
+	
+		
+		System.out.println("-------------------------------List of persistent stock for prototype use only-----------------------------------------------------------------------\n");
+		listAllMedia();
+		System.out.println("-----------------------------------------------------------------------------------------------------------------------------------------------------\n");
+		
 	}
 
 //===== Main loop =====
@@ -116,7 +119,7 @@ public class Controller {
 		String menuChoice = getMenuChoice();
 		switch (currentMenu) {
 
-		case "mainMenuOptions":
+			case "mainMenuOptions":
 
 			handleMainMenuChoice(menuChoice);
 			break;
@@ -464,7 +467,7 @@ public class Controller {
 
 		// linked hash map use as it allows for numbered keys and preserves the order of
 		// the array list
-		LinkedHashMap<String, String> formattedResult = formatSearchResult(result);
+		LinkedHashMap<String, String> formattedResult = formatSearchResult(result,true);
 
 		// exits if not results returned
 		if (result.size() == 0) {
@@ -555,7 +558,7 @@ public class Controller {
 	}
 
 	// builds the number lists for use with show menu
-	private LinkedHashMap<String, String> formatSearchResult(ArrayList<Media> result) {
+	private LinkedHashMap<String, String> formatSearchResult(ArrayList<Media> result,boolean forSelection) {
 
 		// linked hash map use as it allows for numbered keys and preserves the order of
 		// the array list
@@ -574,7 +577,7 @@ public class Controller {
 			menuFormat.put(String.valueOf(count), resultString);
 			count++;
 		}
-		if(currentUser.canReserve()) {menuFormat.put("0", "Return to main menu");}
+		if(forSelection) {menuFormat.put("0", "Return to main menu");}
 		return menuFormat;
 	}
 
@@ -724,34 +727,42 @@ public class Controller {
 		if (foundUser == null) {
 			return;
 		}
-		Media selectedMedia = findItem();
-		if (selectedMedia == null) {
-			return;
-		}
-		// checks if item has an open loan
-		LoanRecord loan = loanLog.getOpenLoanForItem(selectedMedia);
-		if (loan == null) {
-			userIO.showMessage("no open loans for " + selectedMedia.getStockID());
-			return;
-		}
-		// retrieves the members list of outstanding loans if item is on list the admin
-		// can proceed with the return
+		
 		ArrayList<LoanRecord> usersOpenLoans = loanLog.getAllOpenLoans(foundUser);
-
-		for (LoanRecord record : usersOpenLoans) {
-
-			if (record.getLoanID() == loan.getLoanID()) {
-				loan.setReturnDate();
-				// confirmation message of the return
-				userIO.showMessage(selectedMedia.getStockID() + " " + selectedMedia.getTitle() + " returned by "
-						+ foundUser.getUserID() + " on " + loan.getReturnDate().format(DATE_FORMAT));
-
-			} else {
-
-				userIO.showMessage(selectedMedia.getStockID() + " is not on loan to " + foundUser.getUserID());
-			}
+		
+		if(usersOpenLoans.isEmpty()) {
+			
+			userIO.showMessage(foundUser.getUserID() + " " + foundUser.getFirstName() + " " + "has no open loans");
+			return;
 		}
+		
+		List<String> openLoans = new ArrayList<>();
+		for (LoanRecord record : usersOpenLoans) {
+		    openLoans.add(record.getMedia().getStockID() + " " + record.getMedia().getTitle());
+		}
+		
+		LinkedHashMap<String, String> loanMenu = menu.numberOptions(openLoans);
+		loanMenu.put("0","back");
+		userIO.showMenu(loanMenu);
+		
+		String choice = userIO.getInput("please select the number of the item being returned");
+		
+		if(choice == "0") {
+			return;
+		}
+		
+		while(!loanMenu.containsKey(choice)) {
+			 userIO.showMessage("Invalid selection, please enter the number of the item to be returned");
+		}
+		
+		LoanRecord loan = usersOpenLoans.get(Integer.parseInt(choice)-1);
+		Media returnedItem = loan.getMedia();
+		loan.setReturnDate();
+		
+		userIO.showMessage(returnedItem.getStockID() + " " + returnedItem.getTitle() + " returned by "
+		        + foundUser.getUserID() + " on " + loan.getReturnDate().format(DATE_FORMAT));
 		saveData();
+		
 	}
 
 	// find an item, lets admin pick what field to update and enter a new value
@@ -808,7 +819,7 @@ public class Controller {
 	// list all stock with its status
 	private void listAllMedia() {
 		showSearchHeader();
-		userIO.showMenu(formatSearchResult(catalogue.getAllMedia()));
+		userIO.showMenu(formatSearchResult(catalogue.getAllMedia(),false));
 	}
 
 	// finds stock item by stock ID return media record if found, null if not
