@@ -125,7 +125,7 @@ public class Form {
 			// isAdmin works as a key but need clearer question
 			if (question.equals("isAdmin")) {
 				answer = userIO.getInput("Is the new user an admin? (yes/no)");
-				while (!answer.equals("yes") && !answer.equals("no")) {
+				while (!answer.equalsIgnoreCase("yes") && !answer.equalsIgnoreCase("no")) {
 					answer = userIO.getInput("Invalid please enter yes or no");
 				}
 			} else {
@@ -138,6 +138,12 @@ public class Form {
 			while (answer.length() == 0) {
 				userIO.showMessage("invalid input");
 				answer = userIO.getInput(prompt + question);
+			}
+			while(question.contains("telephone") && !isValidTelephone(answer)) {
+				answer = userIO.getInput("Invalid input please enter a 11 didgit telephone number no spaces e.g 07712345678");
+			}
+			while(question.contains("password") && (answer.contains(" ")|| answer.trim().length() == 0)) {
+				answer = userIO.getInput("Invalid input please enter a password with no spaces");
 			}
 			while((question.contains("number") || question.contains("time")) && !isValidNumber(answer)){
 				answer = userIO.getInput("Invalid input please enter a whole number (no letter or decimals)");
@@ -195,5 +201,10 @@ public class Form {
 	//checks the price is and number and up to 2 decimal places
 	public static boolean isValidPrice(String text) {
 		   return text.matches("\\d+(\\.\\d{1,2})?");
+	}
+	
+	//check telephone number is 11 digits
+	public static boolean isValidTelephone(String text) {
+		   return text.matches("\\d{11}");
 	}
 }
