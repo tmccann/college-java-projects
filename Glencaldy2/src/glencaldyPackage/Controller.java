@@ -458,7 +458,7 @@ public class Controller {
 	// and lets members reserve using the number
 	private void searchAndResrve() {
 		// Ask for search term
-		String searchTerm = userIO.getInput("Please insert a search term (or * to go back): ");
+		String searchTerm = userIO.getInput("Please enter a search term (or * to go back): ");
 		// if "*" is enter exit
 		if (searchTerm.equals("*")) {
 			return;
@@ -467,7 +467,7 @@ public class Controller {
 
 		// linked hash map use as it allows for numbered keys and preserves the order of
 		// the array list
-		LinkedHashMap<String, String> formattedResult = formatSearchResult(result,true);
+		LinkedHashMap<String, String> formattedResult = formatSearchResult(result, currentUser.canReserve());
 
 		// exits if not results returned
 		if (result.size() == 0) {
@@ -596,7 +596,7 @@ public class Controller {
 
 		// saved straight away so the new user isn't lost if the program is shut down
 		saveData();
-		menu.returnToMainMenu();
+		menu.buildNumberedMenu("manageUsers");
 	}
 
 	// finds user by ID returns null if user Id not found
@@ -668,8 +668,11 @@ public class Controller {
 
 		userIO.showMessage(currentItem.getMediaType() + " " + currentItem.getStockID() + " " + currentItem.getTitle()
 				+ " " + "added to stock");
+		
 		saveData();
-		menu.returnToMainMenu();
+		menu.buildNumberedMenu("manageStock");
+	
+		
 	}
 
 	// records a loan after checking users user exist and can borrow, item exists,
@@ -747,14 +750,13 @@ public class Controller {
 		
 		String choice = userIO.getInput("please select the number of the item being returned");
 		
-		if(choice == "0") {
-			return;
+		while (!loanMenu.containsKey(choice)) {
+		    choice = userIO.getInput("Invalid selection, please enter the number of the item to be returned");
 		}
-		
-		while(!loanMenu.containsKey(choice)) {
-			 userIO.showMessage("Invalid selection, please enter the number of the item to be returned");
+
+		if (choice.equals("0")) {
+		    return;
 		}
-		
 		LoanRecord loan = usersOpenLoans.get(Integer.parseInt(choice)-1);
 		Media returnedItem = loan.getMedia();
 		loan.setReturnDate();

@@ -82,7 +82,7 @@ public class Form {
 
 			askQuestions(video, prompt);
 			break;
-		case "compactDisc":
+		case "cd":
 
 			askQuestions(compactDisc, prompt);
 			break;
@@ -107,7 +107,7 @@ public class Form {
 		case "video":
 			fields.addAll(Arrays.asList(video));
 			break;
-		case "compactDisc":
+		case "cd":
 			fields.addAll(Arrays.asList(compactDisc));
 			break;
 		}

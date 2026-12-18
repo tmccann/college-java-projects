@@ -22,13 +22,13 @@ public class CompactDisc extends Media {
 		// number value
 		this.runningTime = Integer.parseInt(answers.get("runningTime"));
 		this.cdType = answers.get("cdType");
+		
 		// all form answers are receive as string so we have to parse to int to hold
 		// number value
 		this.numberOfTracks = Integer.parseInt(answers.get("numberOfTracks"));
 		this.artist = answers.get("artist");
 		this.storageCaseType = answers.get("storageCaseType");
 	}
-
 	// identifies the item as a compact disc, as multiple format could share a title
 	// tells Form which fields to show when editing
 	public String getMediaType() {
